@@ -1,3 +1,9 @@
+## AI 2 수도권 연간이용권 점검 (2026-11-30 08:08:33 KST)
+
+- RUN_KEY: `AUTO:CAPITAL-ANNUAL-PASS:2026-11-30T08:08:33+09:00`
+- AI 2: previous confirmed **2951** + **1** = cumulative **2952**.
+- Final check: 2026-11-30 08:08:33 KST. Fresh vendor and recent market search; Woongjin season pass price unchanged; no new verified qualifying offer. AI 1 unchanged.
+
 ## AI 2 EXT16 disjoint offscreen MRT replay ownership (2026-11-28 KST)
 
 - **Unique RUN_KEY:** `EXT16-20261128-DISJOINT-OFFSCREEN-MRT`. One previously uncredited source correction now exact-SHA verified. No credit for polling or the current retry/omission work until its own gate passes.

@@ -1,3 +1,9 @@
+## AI 2 수도권 연간이용권 점검 (2026-12-01 08:11:14 KST)
+
+- RUN_KEY: `AUTO:CAPITAL-ANNUAL-PASS:2026-12-01T08:11:14+09:00`
+- AI 2: previous confirmed **2952** + **1** = cumulative **2953**.
+- Final check: 2026-12-01 KST. Fresh official and vendor search; Woongjin price and conditions unchanged; no new verified qualifying offer. AI 1 unchanged.
+
 ## AI 2 수도권 연간이용권 점검 (2026-11-30 08:08:33 KST)
 
 - RUN_KEY: `AUTO:CAPITAL-ANNUAL-PASS:2026-11-30T08:08:33+09:00`

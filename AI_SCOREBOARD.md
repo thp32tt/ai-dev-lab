@@ -1,3 +1,17 @@
+## AI 2 Model2 VR VS3 instruction predication and vertex texture evaluation (2026-12-01 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-VS3-PREDICATED-TEXLDL-20261201`. Independent implemented shader/vertex texture feature, counted once.
+- **Source:** `438c5cee1cb037f5183bb22d743e0a1a8aa013f7`: per-component instruction predication, VS3 SINCOS, bounded TEXLDL from actual managed FLOAT4 texture contents, indexed vertex evaluation reuse with original provenance.
+- **Exact CI:** Public 46585464154, ModDev 46585464178, Win32 46585464244, Daytona native 46585464279: all SUCCESS. Physical game/HMD not verified.
+- **AI 2 calculation:** previous confirmed **2954** + independent verified achievement **+1** = cumulative **2955**. AI 1 unchanged.
+
+## AI 2 Model2 VR VS3 predicate branch evaluator (2026-12-01 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-VS3-PREDICATE-BRANCH-20261201`. Prior pending implementation, newly exact-SHA verified; no duplicate points for status checks.
+- **Source:** `88a941294bf9238374124d86b5e43f36c624735d`: actual SETP, IF predicate, CALLNZ and BREAKP semantics.
+- **Exact CI:** Public 46582815924, ModDev 46582815998, Win32 46582815927, Daytona native 46582815928: all SUCCESS. Physical game/HMD not verified.
+- **AI 2 calculation:** previous confirmed **2953** + independent verified achievement **+1** = cumulative **2954**. AI 1 unchanged.
+
 ## AI 2 수도권 연간이용권 점검 (2026-12-01 08:11:14 KST)
 
 - RUN_KEY: `AUTO:CAPITAL-ANNUAL-PASS:2026-12-01T08:11:14+09:00`

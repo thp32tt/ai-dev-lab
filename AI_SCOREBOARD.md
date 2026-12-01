@@ -1,3 +1,24 @@
+## AI 2 MAME independent native D3D11 stereo preview (2026-12-01 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME0289-D3D11-PREVIEW-20261201`. Independent new verified source achievement.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` `59b7647d871799d7e129c6773e567f9ddcccdd8f`. Native dedicated-context two-eye color/stencil rendering; Windows WARP actual readback 6/6 visible synthetic pixels, distinct eyes, first-writer overlap, failed-pair isolation PASS. Full material/HUD and real game/Quest absent.
+- **Exact CI:** Public tools 46596677000; MAME scene tap research 46596677052 (scene-tap and windows-native-preview SUCCESS): all SUCCESS. Full MAME compilation, live Daytona scene and physical headset validation are not established.
+- **AI 2 calculation:** previous confirmed **2958** + independent verified achievement **+1** = cumulative **2959**. AI 1 unchanged.
+
+## AI 2 MAME calibrated two-eye homogeneous geometry packet (2026-12-01 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME0289-STEREO-PACKET-20261201`. Independent new verified source achievement.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` `7bfc36bc5a1e58e591a9dc8dd06859d6b4b5346f`. Independent explicit eye poses, signed axes, metric scale, asymmetric frusta and native validated material/order-bearing triangle packet. Synthetic projection and C++ decoder regression.
+- **Exact CI:** Public tools 46596423869; MAME scene tap 46596424278: all SUCCESS. Full MAME compilation, live Daytona scene and physical headset validation are not established.
+- **AI 2 calculation:** previous confirmed **2957** + independent verified achievement **+1** = cumulative **2958**. AI 1 unchanged.
+
+## AI 2 MAME per-polygon HLE geometry attribution (2026-12-01 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME0289-GEOMETRY-FOCUS-20261201`. Independent new verified source achievement.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` `07e0187a3e8c90e9a7bd473b14ded4465f2f8eaf`. Pinned driver/header patch associates object focus and transform at the actual synchronous polygon creation site; distinct direct/unknown metadata, scoped provenance, V2 and legacy V1 parsing.
+- **Exact CI:** Public tools 46596084272; MAME scene tap 46596084438: all SUCCESS. Full MAME compilation, live Daytona scene and physical headset validation are not established.
+- **AI 2 calculation:** previous confirmed **2956** + independent verified achievement **+1** = cumulative **2957**. AI 1 unchanged.
+
 ## AI 2 independent MAME 0.289 preprojection scene tap (2026-12-01 KST)
 
 - **Unique RUN_KEY:** `MODEL2VR-MAME0289-PREPROJECTION-SCENE-TAP-20261201`. New implementation with exact upstream patch check and synthetic C++ producer/parser regression; private APK inspection alone not scored.

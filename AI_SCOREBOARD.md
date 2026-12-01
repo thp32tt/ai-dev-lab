@@ -1,3 +1,9 @@
+## AI 2 independent MAME 0.289 preprojection scene tap (2026-12-01 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME0289-PREPROJECTION-SCENE-TAP-20261201`. New implementation with exact upstream patch check and synthetic C++ producer/parser regression; private APK inspection alone not scored.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` commit `98e43ab04b92fb0759f1aab8e2b76a702b0c1c39`. Opt-in bounded preprojection scene tap, original polygon traversal and metadata, complete-record validation. Public tools 46591513092 and MAME scene tap 46591513291 SUCCESS at exact SHA. Full MAME compilation, live ROM, VR renderer and HMD not tested.
+- **AI 2 calculation:** previous confirmed **2955** + independent verified achievement **+1** = cumulative **2956**. AI 1 unchanged.
+
 ## AI 2 Model2 VR VS3 instruction predication and vertex texture evaluation (2026-12-01 KST)
 
 - **Unique RUN_KEY:** `MODEL2VR-VS3-PREDICATED-TEXLDL-20261201`. Independent implemented shader/vertex texture feature, counted once.

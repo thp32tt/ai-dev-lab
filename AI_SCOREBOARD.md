@@ -1,3 +1,38 @@
+## AI 2 MAME native tile composition around stereo world (2026-12-03 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME0289-TILE-COMPOSE-20261203`. Independent verified source achievement.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` `e22523e2b343c6baab5ed857fd4421865b98b153`. Opt-in independent GPU background/geometry/foreground passes, exact WARP pixel checks and invalid plane atomic rejection. Flat diagnostic, not calibrated spatial HUD.
+- **Exact CI:** Public tools 47020613872; MAME scene tap research 47020613891 (Linux and Windows native preview): SUCCESS. Full MAME compilation, live Daytona and physical HMD remain unverified.
+- **AI 2 calculation:** previous confirmed **2963** + independent verified achievement **+1** = cumulative **2964**. AI 1 unchanged.
+
+## AI 2 MAME original background and foreground tile capture (2026-12-03 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME0289-TILE-CAPTURE-20261203`. Independent verified source achievement.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` `8aea80e953cc038c043179006f75f3a63a061d98`. Pinned screen_update capture before and after geometry, bounded coherent RGBA planes, parser and native packet validation.
+- **Exact CI:** Public tools 47020363488; MAME scene tap research 47020363532 (Linux and Windows native preview): SUCCESS. Full MAME compilation, live Daytona and physical HMD remain unverified.
+- **AI 2 calculation:** previous confirmed **2962** + independent verified achievement **+1** = cumulative **2963**. AI 1 unchanged.
+
+## AI 2 MAME source-depth mip and microtexture (2026-12-03 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME0289-SOURCE-LOD-20261203`. Independent verified source achievement.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` `b566d921d5a9552dee7d14c9a552f309266bec53`. Per-vertex original depth separate from eye clip coordinates, board log table, mip selection, trilinear and microtexture. WARP exact pixel tests PASS.
+- **Exact CI:** Public tools 47019883216; MAME scene tap research 47019883166 (Linux and Windows native preview): SUCCESS. Full MAME compilation, live Daytona and physical HMD remain unverified.
+- **AI 2 calculation:** previous confirmed **2961** + independent verified achievement **+1** = cumulative **2962**. AI 1 unchanged.
+
+## AI 2 MAME original material GPU rendering (2026-12-03 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME0289-MATERIAL-GPU-20261203`. Independent verified source achievement.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` `8c9443a932c5405cefa6fbcc725abaa879bb56ec`. Actual WARP pixel regression for exact solid and base-mip indexed texture colors, checker, transparent discard and stencil order.
+- **Exact CI:** Public tools 47019540386; MAME scene tap research 47019540369 (Linux and Windows native preview): SUCCESS. Full MAME compilation, live Daytona and physical HMD remain unverified.
+- **AI 2 calculation:** previous confirmed **2960** + independent verified achievement **+1** = cumulative **2961**. AI 1 unchanged.
+
+## AI 2 MAME frame-coherent board material snapshot (2026-12-03 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME0289-MATERIAL-SNAPSHOT-20261203`. Independent verified source achievement.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` `e19a001ab11fb71aaa7b1f4b51a7b0e44d31f50b`. Bounded original palette, color translation, luma/gamma and two texture RAM sheets in scene/packet, exact LE bytes and incomplete frame rejection.
+- **Exact CI:** Public tools 47019313950; MAME scene tap research 47019313801 (Linux and Windows native preview): SUCCESS. Full MAME compilation, live Daytona and physical HMD remain unverified.
+- **AI 2 calculation:** previous confirmed **2959** + independent verified achievement **+1** = cumulative **2960**. AI 1 unchanged.
+
 ## AI 2 MAME independent native D3D11 stereo preview (2026-12-01 KST)
 
 - **Unique RUN_KEY:** `MODEL2VR-MAME0289-D3D11-PREVIEW-20261201`. Independent new verified source achievement.

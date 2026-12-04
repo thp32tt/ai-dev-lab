@@ -1,3 +1,10 @@
+## AI 2 Daytona OpenXR tracked frame submission (2026-12-04 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-XR-FRAME-20261204-2D8BFB4D`.
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `2d8bfb4dbffca2c299191168a904c3bdfc2f6134`. Native tracked predicted-time OpenXR frame calls, coherent two-eye D3D11 swapchain copy, wait/release and failure isolation; SDK mock-call and WARP pixel verification.
+- **Exact CI:** Public tools 47246166300 and Daytona standalone scene integration 47246166271 SUCCESS. No physical HMD, MAME game-loop, or wheel validation.
+- **AI 2 calculation:** previous confirmed **2967** + independent verified achievement **+1** = cumulative **2968**. AI 1 unchanged.
+
 ## AI 2 Daytona native live stereo rendering (2026-12-04 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-LIVE-NATIVE-STEREO-20261204-70570732`.

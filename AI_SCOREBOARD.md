@@ -1,3 +1,10 @@
+## AI 2 Daytona independent F11 and selected-wheel native integration batch (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER2-NATIVE-20261205-FD821E2E` (DAYTONA-PCVR-001 iteration 2, new verified scope only).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `fd821e2eda22398d62c6b5ca7d796f2f819ec11d`. Native XR F11 quad menu, preclip staging and exact DirectInput device selection/calibration, cabinet ADC/gear trace, stale/loss neutral path. No torque generated.
+- **Exact CI:** Public tools 47368212362 and Daytona standalone scene integration 47368212543 SUCCESS. Full game build and actual Quest3/MOZA R3 remain unverified. Later camera probe commit not included in this award.
+- **AI 2 calculation:** previous confirmed **2970** + independent verified batch **+1** = cumulative **2971**. AI 1 unchanged.
+
 ## AI 2 Daytona actual MAME caller and native renderer DLL bridge (2026-12-04 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-MAME-DLL-BRIDGE-20261204-7263A61C`.

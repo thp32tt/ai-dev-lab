@@ -1,3 +1,10 @@
+## AI 2 Daytona projection evidence and shared camera preflight (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER6-PROJECTION-CAMERA-EE17B1CE` (iteration 6 independent implementation, verified during iteration 7; not another award for first package).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `ee17b1ce15084ba9b379d10665c6390be02f1ee5`. Actual XR projection vs menu-only reporting, persistent verbose capture, common camera profile validator used by native MAME and packaged launcher, malformed/oversized/Unicode-path rejection tests.
+- **Exact CI:** Public 47441752394, native 47441752433, whole Windows game/package 47441752355 SUCCESS; artifact 15897879731 (24772784 bytes, sha256:18b3bc89114eb8cf42645758d80d7834477e8add336ce01b62c03ac5ed8097d9). Actual ROM play, camera calibration, HMD and FFB remain UNTESTED. ITER7 not scored pending integrated validation.
+- **AI 2 calculation:** previous confirmed **2972** + distinct verified ITER6 production batch **+1** = cumulative **2973**. AI 1 unchanged.
+
 ## AI 2 Daytona first complete Windows developer test package (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER5-WINDOWS-PACKAGE-FC1859B4` (iteration 5 distinct first integrated package; confirmed during iteration 6, not a repeated CI award).

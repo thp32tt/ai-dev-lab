@@ -1,3 +1,10 @@
+## AI 2 Daytona first complete Windows developer test package (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER5-WINDOWS-PACKAGE-FC1859B4` (iteration 5 distinct first integrated package; confirmed during iteration 6, not a repeated CI award).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `fc1859b49538670cb822deaaaf23a84f66276596`. Actual restricted MAME 0.289 Windows x64 executable, shared OpenXR loader, renderer DLL, selected-wheel calibration executable and F11 settings persistence shipped together. No ROMs or motor torque included.
+- **Exact CI:** Public 47423159556, native 47423159558, full game/package 47423159764 SUCCESS; artifact 15893120209 (24698282 bytes, sha256:2f3e6e3aa200165b5c5df9fbc9c57210d3a1f951ce7af45c3df92a42567dace0). Actual ROM play, Quest3 and MOZA R3 remain UNTESTED. New iteration 6 changes not scored pending integration.
+- **AI 2 calculation:** previous confirmed **2971** + distinct verified first full Windows game/package **+1** = cumulative **2972**. AI 1 unchanged.
+
 ## AI 2 Daytona independent F11 and selected-wheel native integration batch (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER2-NATIVE-20261205-FD821E2E` (DAYTONA-PCVR-001 iteration 2, new verified scope only).

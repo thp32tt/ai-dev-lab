@@ -1,3 +1,17 @@
+## AI 2 Daytona actual MAME caller and native renderer DLL bridge (2026-12-04 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-MAME-DLL-BRIDGE-20261204-7263A61C`.
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `7263a61c5e6203e78c30b3faff3b8af7b2398280`. Pinned actual MAME Windows main/screen_update caller, separate native renderer DLL and fixed C ABI with copied frame ownership. Tests exercise native serialization and exported DLL rejection.
+- **Exact CI:** Public tools 47248748789 and Daytona standalone scene integration 47248748846 SUCCESS. Full MAME executable build and real headset/wheel remain unverified.
+- **AI 2 calculation:** previous confirmed **2969** + independent verified achievement **+1** = cumulative **2970**. AI 1 unchanged.
+
+## AI 2 Daytona OpenXR runtime owner and cabinet input calibration (2026-12-04 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-XR-RUNTIME-CABINET-20261204-0B91EC30`.
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `0b91ec30399214c2bcdeb6e7f9a28cdb18ec17d8`. Actual SDK runtime owner, DXGI runtime LUID adapter selection, D3D11 session and eye swapchains, tracked recenter, cabinet range mapping and fail-closed calibration. Native Windows compilation and headless state tests, Linux input tests.
+- **Exact CI:** Public tools 47248013758 and Daytona standalone scene integration 47248013745 SUCCESS. Physical runtime, MAME game loop and motor force are not certified.
+- **AI 2 calculation:** previous confirmed **2968** + independent verified achievement **+1** = cumulative **2969**. AI 1 unchanged.
+
 ## AI 2 Daytona OpenXR tracked frame submission (2026-12-04 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-XR-FRAME-20261204-2D8BFB4D`.

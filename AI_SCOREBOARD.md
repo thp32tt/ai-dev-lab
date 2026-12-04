@@ -1,3 +1,17 @@
+## AI 2 Daytona standalone live scene publisher (2026-12-04 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-LIVE-SCENE-20261204-E14D52A4`.
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `e14d52a4d240d0a95760e7715ac55ebf69c4a6eb`. Daytona-only native immutable frame mailbox, complete geometry/material/tile snapshots, subscriber epoch, monotonic frames and bounded staleness. Producer fixture exceeds diagnostic capture cap.
+- **Exact CI:** Public tools 47245078855, Daytona standalone scene integration 47245078965 SUCCESS. Full MAME build, actual game, OpenXR session and hardware not verified.
+- **AI 2 calculation:** previous confirmed **2965** + independent verified achievement **+1** = cumulative **2966**. AI 1 unchanged.
+
+## AI 2 MAME original drive-board diagnostic source (2026-12-04 KST)
+
+- **Unique RUN_KEY:** `MODEL2VR-MAME-DRIVE-TRACE-20261204-33595136`.
+- **Source:** `thp32tt/Model2VR-tools@mame-pcvr-research` `33595136574299bd48f193a18aef2543a8de8e0c`. Exact original MAME 0.289 command and drive board port D callbacks, bounded raw event recorder with emulated timestamps and monotonic sequence. No physical torque or protocol claim.
+- **Exact CI:** Public tools 47243679406, MAME drive board research 47243679502, MAME scene tap research 47243679338 SUCCESS.
+- **AI 2 calculation:** previous confirmed **2964** + independent verified achievement **+1** = cumulative **2965**. AI 1 unchanged.
+
 ## AI 2 MAME native tile composition around stereo world (2026-12-03 KST)
 
 - **Unique RUN_KEY:** `MODEL2VR-MAME0289-TILE-COMPOSE-20261203`. Independent verified source achievement.

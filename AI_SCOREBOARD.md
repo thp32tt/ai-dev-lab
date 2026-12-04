@@ -1,3 +1,10 @@
+## AI 2 Daytona native live stereo rendering (2026-12-04 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-LIVE-NATIVE-STEREO-20261204-70570732`.
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `70570732be76c62665ea38e8e0e75d58f07060b5`. Live scene mailbox to C++ independent eye pose/FOV projection, preserved original source depth/material and tile layers, atomic D3D11 pair output; native producer and actual Windows WARP pixels verified.
+- **Exact CI:** Public tools 47245629260 and Daytona standalone scene integration 47245629323 (Linux and Windows native) SUCCESS. Real MAME build, calibrated camera, HMD and wheel remain unverified.
+- **AI 2 calculation:** previous confirmed **2966** + independent verified achievement **+1** = cumulative **2967**. AI 1 unchanged.
+
 ## AI 2 Daytona standalone live scene publisher (2026-12-04 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-LIVE-SCENE-20261204-E14D52A4`.

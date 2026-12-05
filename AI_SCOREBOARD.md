@@ -1,3 +1,10 @@
+## AI 2 Daytona camera admission and selected wheel capability lifecycle (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER17-CAMERA-WHEEL-9CBC4648` (ITER17 verified during ITER18).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `9cbc4648d70f38e8a4c745acc3b389a3f6c00e89`: actual live stereo camera matching predicates and launcher capture postflight, selected wheel stale sample and capability boundary admission.
+- **Exact CI:** Public 47520591897, native 47520591885, Windows game/package 47520591899 SUCCESS; artifact 15933852368 (24866084 bytes, sha256:5e196b8ef45a92fd60f495454c23ac00c5b3cd0212778ffdb0e26be65d20364c). Actual ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2981** + distinct verified ITER17 **+1** = cumulative **2982**. AI 1 unchanged.
+
 ## AI 2 Daytona launcher calibration and drive evidence window (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER16-EVIDENCE-C11BC10A` (ITER16 verified during ITER17).

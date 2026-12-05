@@ -1,3 +1,10 @@
+## AI 2 Daytona source epoch ABI and XR focus boundary (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER19-EPOCH-4E4EE79D` (ITER19 verified during ITER20).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `4e4ee79d3244917ff8d97419b350f9a60c803b56`: actual source/DLL epoch-bound publication, synchronous stop revocation and focus-bound F11 controls.
+- **Exact CI:** Public 47531921687, native 47531921702, Windows game/package 47531921705 SUCCESS; artifact 15937359966 (24872366 bytes, sha256:66b1759377697d9aa743d5a402764ec7dbbd3bbaf9e1118f58db5941a34a6583). Actual ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2983** + distinct verified ITER19 **+1** = cumulative **2984**. AI 1 unchanged.
+
 ## AI 2 Daytona XR lifecycle drain and DirectInput reacquisition (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER18-XR-DRAIN-EDB8DC79` (ITER18 verified during ITER19).

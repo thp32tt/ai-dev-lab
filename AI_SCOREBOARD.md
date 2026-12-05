@@ -1,3 +1,10 @@
+## AI 2 Daytona source lease and XR cancellation (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER20-SOURCE-LEASE-D447BFD3` (ITER20 verified during ITER21).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `d447bfd3935a2ed1309a8525ec1e4b4896f8cc19`: actual source lease recheck, advisory subscriber token and synchronous XR stop cancellation.
+- **Exact CI:** Public 47537764000, native 47537763981, Windows game/package 47537764026 SUCCESS; artifact 15940504413 (24872149 bytes, sha256:f298f202ceb0a9590af8ade163d104036ebab47e81682feecef5c2ca793c0665). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2984** + distinct verified ITER20 **+1** = cumulative **2985**. AI 1 unchanged.
+
 ## AI 2 Daytona source epoch ABI and XR focus boundary (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER19-EPOCH-4E4EE79D` (ITER19 verified during ITER20).

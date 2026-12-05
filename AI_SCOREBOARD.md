@@ -1,3 +1,10 @@
+## AI 2 Daytona tracking-loss menu and bounded swapchain waits (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER11-XR-WAIT-0A87902C` (ITER11 production batch verified during ITER12).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `0a87902c636a42bfc6991a379c0e1ab128a2dc2a`: VIEW-space menu on tracking loss, retained recenter, bounded retry of acquired swapchain image and failure cleanup.
+- **Exact CI:** Public 47490614116, native 47490614101, Windows game/package 47490614100 SUCCESS; artifact 15921537675 (24813602 bytes, sha256:7e407fa3d15b98124408aa5674b8195d392c0f0fc323e0db677c81cd0ba4c3ea). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2977** + distinct verified ITER11 **+1** = cumulative **2978**. AI 1 unchanged.
+
 ## AI 2 Daytona XR format and lifecycle gate (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER10-XR-FORMAT-E3846FFF` (ITER10 production batch verified during ITER11).

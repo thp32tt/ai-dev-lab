@@ -1,3 +1,10 @@
+## AI 2 Daytona launcher calibration and drive evidence window (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER16-EVIDENCE-C11BC10A` (ITER16 verified during ITER17).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `c11bc10aa325d706dde2d5cb1e6046784e7d6c50`: production launcher native calibration admission, recorder terminal diagnostics and read-only epoch window.
+- **Exact CI:** Public 47516113234, native 47516113272, Windows game/package 47516113248 SUCCESS; artifact 15932071343 (24863603 bytes, sha256:fb3ba9f2f0f727fa541aee5f54c5e25afbad4dbfa68c5520f84263ce7579d603). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2980** + distinct verified ITER16 **+1** = cumulative **2981**. AI 1 unchanged.
+
 ## AI 2 Daytona drive lifecycle epochs and packaged native evidence checker (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER15-DRIVE-CHECK-E4C4279B` (ITER15 verified during ITER16).

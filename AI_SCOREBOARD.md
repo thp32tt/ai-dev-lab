@@ -1,3 +1,10 @@
+## AI 2 Daytona XR format and lifecycle gate (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER10-XR-FORMAT-E3846FFF` (ITER10 production batch verified during ITER11).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `e3846fffd52bd65a1aaf9c144b56596d719a9880`: runtime RGBA8 format negotiation, image validation, session/event lifecycle handling and balanced no-render/discarded frames.
+- **Exact CI:** Public 47486824809, native 47486824833, Windows game/package 47486824873 SUCCESS; artifact 15919008476 (24812214 bytes, sha256:f36617545c9617c9f12dff2e0b34e93f50f1874749b120450f04b6c37730aad5). Actual ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2976** + distinct verified ITER10 **+1** = cumulative **2977**. AI 1 unchanged.
+
 ## AI 2 Daytona asymmetric eye targets and signed frustum (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER9-XR-FRUSTUM-EDA0B044` (ITER9 production batch verified during ITER10).

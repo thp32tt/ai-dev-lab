@@ -1,3 +1,10 @@
+## AI 2 Daytona XR lifecycle drain and DirectInput reacquisition (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER18-XR-DRAIN-EDB8DC79` (ITER18 verified during ITER19).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `edb8dc799c296fc3c5bc89ee44dee342b74cd2d4`: real DirectInput loss before Acquire and poll-start admission; XR exit drain and event backlog epoch revocation.
+- **Exact CI:** Public 47527276481, native 47527276489, Windows game/package 47527276425 SUCCESS; artifact 15936584103 (24868135 bytes, sha256:1ec6c6306e057a1f72a6a8879eaf1c65a1be42a7117498625e812f1e8f02ab78). Actual ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2982** + distinct verified ITER18 **+1** = cumulative **2983**. AI 1 unchanged.
+
 ## AI 2 Daytona camera admission and selected wheel capability lifecycle (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER17-CAMERA-WHEEL-9CBC4648` (ITER17 verified during ITER18).

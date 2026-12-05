@@ -1,3 +1,10 @@
+## AI 2 Daytona end-to-end source deadline and GPU publication (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER21-DEADLINE-9C7E0DA7` (ITER21 verified during ITER22).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `9c7e0da7c076a149b455f2951f722df9b78beddb`: original QPC lease deadline across EXE/DLL, deadline-capped mailbox, GPU pair and F11 boundary admission.
+- **Exact CI:** Public 47548554492, native 47548554501, Windows game/package 47548554493 SUCCESS; artifact 15946201274 (24875574 bytes, sha256:b6cfe016f2e8f941e77d1d2a2946210b41eb803f37a8020f9055e5230f255a8b). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2985** + distinct verified ITER21 **+1** = cumulative **2986**. AI 1 unchanged.
+
 ## AI 2 Daytona source lease and XR cancellation (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER20-SOURCE-LEASE-D447BFD3` (ITER20 verified during ITER21).

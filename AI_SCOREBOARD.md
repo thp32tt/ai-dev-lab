@@ -1,3 +1,11 @@
+## AI 2 Daytona reset input and same-launch camera/drive markers (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER23-CAMERA-WHEEL-6EB097F4` (ITER23 verified during ITER24).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `6eb097f4b76fd951cac4a1e7e54a1a3b79fa2d4a`: reset/postload input revocation, DirectInput poll deadline and original camera seal to drive timeline markers.
+- **Exact CI:** Public 47574139260, native 47574139196, Windows game/package 47574139215 SUCCESS; artifact 15957106249 (24890984 bytes, sha256:1fadc7d5c879656a3d571e1a4c8039098dc2543dd958905bb4054414fc42c15b). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2987** + distinct verified ITER23 **+1** = cumulative **2988**. AI 1 unchanged.
+
+
 ## AI 2 Daytona targeted camera capture and eye admission (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER22-CAPTURE-6AA48224` (ITER22 verified during ITER23).

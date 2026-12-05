@@ -1,3 +1,10 @@
+## AI 2 Daytona wheel transitions and shared profile admission (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER8-WHEEL-PROFILE-4E4CEB6D` (new ITER8 production batch, verified during ITER9).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `4e4ceb6da0819c834abaf8922bb85b8632e1a4a8`: selected wheel digital edge capture, gap/loss segregation and bounded shared production profile reader.
+- **Exact CI:** Public 47475495315, native 47475495343, Windows game/package 47475495290 SUCCESS; artifact 15914526526 (24809038 bytes, sha256:b3bd0402afe6e09bd3516ea7bdb96d4a057192465c72a828ba0e82afbbb0dd73). Actual ROM play, HMD and FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2974** + distinct verified ITER8 batch **+1** = cumulative **2975**. AI 1 unchanged.
+
 ## AI 2 Daytona predicted-time recenter and measured capture tools (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER7-RECENTER-CAPTURE-79D298FE` (new ITER7 production batch, verified during ITER8).

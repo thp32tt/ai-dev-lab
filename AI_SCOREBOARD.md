@@ -1,3 +1,10 @@
+## AI 2 Daytona actual machine lifecycle and drive GPIO/CNT capture (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER14-DRIVE-LIFECYCLE-5041E098` (ITER14 production batch verified during ITER15).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `5041e09831b72631196f47a983ff7e7d15951b95`: actual MAME pause/resume/exit scene suspension and raw original 315-5296 GPIO/CNT callback capture.
+- **Exact CI:** Public 47506568844, native 47506568786, Windows game/package 47506568845 SUCCESS; artifact 15927818731 (24822284 bytes, sha256:3aa8786623d01270e6e2949e3af19d3e0ffa73b7ae8b9b9ab88dbdd78f414d69). Actual ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2978** + distinct verified ITER14 **+1** = cumulative **2979**. AI 1 unchanged.
+
 ## AI 2 Daytona tracking-loss menu and bounded swapchain waits (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER11-XR-WAIT-0A87902C` (ITER11 production batch verified during ITER12).

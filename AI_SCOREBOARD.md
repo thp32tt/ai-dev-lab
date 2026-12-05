@@ -1,3 +1,10 @@
+## AI 2 Daytona drive lifecycle epochs and packaged native evidence checker (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER15-DRIVE-CHECK-E4C4279B` (ITER15 verified during ITER16).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `e4c4279b979427a962d97fe9042306213bca9705`: real MAME lifecycle trace epochs and packaged read-only DaytonaDriveCheck, no inferred motor semantics.
+- **Exact CI:** Public 47510171928, native 47510172095, Windows game/package 47510171938 SUCCESS; artifact 15929675682 (24854400 bytes, sha256:44de70c45dcc3eae93137ba335754818a1c3ff453fbcc10c50d85ea2f45d9deb). Actual ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2979** + distinct verified ITER15 **+1** = cumulative **2980**. AI 1 unchanged.
+
 ## AI 2 Daytona actual machine lifecycle and drive GPIO/CNT capture (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER14-DRIVE-LIFECYCLE-5041E098` (ITER14 production batch verified during ITER15).

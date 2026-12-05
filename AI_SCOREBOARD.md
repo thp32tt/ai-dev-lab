@@ -1,3 +1,10 @@
+## AI 2 Daytona asymmetric eye targets and signed frustum (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER9-XR-FRUSTUM-EDA0B044` (ITER9 production batch verified during ITER10).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `eda0b044a911b46ea2b4216fc74b689717c4aaaa`: independent eye target extents, signed/flipped frustum, atomic copy validation and XR event-loss fail-closed handling.
+- **Exact CI:** Public 47479375514, native 47479375512, game/package 47479375503 SUCCESS; artifact 15916642417 (24810463 bytes, sha256:4af7e189efdd9e22674706c5cdfa28f514707d68c27299dee5be8e8864b6155c). ROM play/HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2975** + distinct verified ITER9 **+1** = cumulative **2976**. AI 1 unchanged.
+
 ## AI 2 Daytona wheel transitions and shared profile admission (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER8-WHEEL-PROFILE-4E4CEB6D` (new ITER8 production batch, verified during ITER9).

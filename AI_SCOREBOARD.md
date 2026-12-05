@@ -1,3 +1,11 @@
+## AI 2 Daytona targeted camera capture and eye admission (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER22-CAPTURE-6AA48224` (ITER22 verified during ITER23).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `6aa4822448bc3642f7f9d45449ce32b448ecea13`: actual camera capture time/sample options, candidate coverage tool and per-eye source lease admission.
+- **Exact CI:** Public 47561758624, native 47561758581, Windows game/package 47561758502 SUCCESS; artifact 15951094986 (24884408 bytes, sha256:64515f806d64ce2fc840e056617687116445a275543f9d982c78eb28ffe996ca). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2986** + distinct verified ITER22 **+1** = cumulative **2987**. AI 1 unchanged.
+
+
 ## AI 2 Daytona end-to-end source deadline and GPU publication (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER21-DEADLINE-9C7E0DA7` (ITER21 verified during ITER22).

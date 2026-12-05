@@ -1,3 +1,10 @@
+## AI 2 Daytona predicted-time recenter and measured capture tools (2026-12-05 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER7-RECENTER-CAPTURE-79D298FE` (new ITER7 production batch, verified during ITER8).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `79d298fe82d38a79fc0ca0295b13dfb4095535b5`: predicted-time LOCAL recenter scheduling, F11 scene status, measured camera profile generation, native Unicode evidence paths.
+- **Exact CI:** Public 47448534949, native 47448534920, whole Windows game/package 47448534925 SUCCESS; artifact 15902523281 (24803682 bytes, sha256:55e249fa4fbf885c27b574bf3d0fd341f91215f163c8a2788dbaa5448a06cc1d). ROM play, HMD and FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2973** + distinct verified ITER7 batch **+1** = cumulative **2974**. AI 1 unchanged.
+
 ## AI 2 Daytona projection evidence and shared camera preflight (2026-12-05 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER6-PROJECTION-CAMERA-EE17B1CE` (iteration 6 independent implementation, verified during iteration 7; not another award for first package).

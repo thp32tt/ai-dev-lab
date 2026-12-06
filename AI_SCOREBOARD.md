@@ -1,3 +1,11 @@
+## AI 2 Daytona atomic eye-pair ownership and wheel completion fence (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER43-PAIR-WHEEL-8E89CF5F` (ITER43 verified during ITER44).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `8e89cf5f815e2466cd718b31b6d0927fad713e31`: actual selected-wheel completed interval admission and atomic final eye-pair lease ownership transfer.
+- **Exact CI:** Public 47692209127, native 47692209255, Windows game/package 47692209191 SUCCESS; artifact 16006647403 (24950570 bytes, sha256:1ac60f9f6f8b54b5b7729a283e5fd5061e87c55b79e3d6fa7624322d910f0622). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3003** + distinct verified ITER43 **+1** = cumulative **3004**. AI 1 unchanged.
+
+
 ## AI 2 Daytona CPU scene admission and analog poll expiry (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER42-SCENE-WHEEL-054DE99F` (ITER42 verified during ITER43).

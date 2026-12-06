@@ -1,3 +1,11 @@
+## AI 2 Daytona selected-wheel journal expiry and lifecycle camera sampling (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER24-INPUT-CAMERA-4C2A91CC` (ITER24 verified during ITER25).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `4c2a91ccf43a17d356042b77badf9e90a3b5b010`: selected-wheel journal age limit in actual MAME gearbox and DirectInput callers; camera sampling reset across actual pause/resume/reset/postload.
+- **Exact CI:** Public 47584855993, native 47584855963, Windows game/package 47584855960 SUCCESS; artifact 15960582682 (24892322 bytes, sha256:7e19b02f6361e6b3cf43d009f851d8c720c24f0573de031273286f74721a55f7). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2988** + distinct verified ITER24 **+1** = cumulative **2989**. AI 1 unchanged.
+
+
 ## AI 2 Daytona reset input and same-launch camera/drive markers (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER23-CAMERA-WHEEL-6EB097F4` (ITER23 verified during ITER24).

@@ -1,3 +1,11 @@
+## AI 2 Daytona selected-wheel probe and launcher recovery (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER30-PROBE-5740EADA` (ITER30 verified during ITER31).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `5740eada6a91fc4fd03110ae3e155a9845d6909b`: actual native automatic selected wheel probe, exact capture identity and restored single executable launcher; prior failed iterations are not separately scored.
+- **Exact CI:** Public 47618668094, native 47618668092, Windows game/package 47618668149 SUCCESS; artifact 15975199612 (24921737 bytes, sha256:02abb4caf49d3404cb639739402079af08b49fae5196c08c47401f7b6f7b626f). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2991** + distinct verified ITER30 **+1** = cumulative **2992**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR initial menu, mapped wheel preview and capture profiles (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER26-PROFILES-6B38EE1C` (ITER26 verified during ITER27).

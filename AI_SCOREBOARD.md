@@ -1,3 +1,11 @@
+## AI 2 Daytona XR initial menu, mapped wheel preview and capture profiles (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER26-PROFILES-6B38EE1C` (ITER26 verified during ITER27).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `6b38ee1cb99f66750a39d2846a661184eae7cc2b`: actual XR initial focus menu, selected wheel preview/deadzones, runtime diagnostics and capture profile snapshots/revalidation.
+- **Exact CI:** Public 47596812841, native 47596812732, Windows game/package 47596812838 SUCCESS; artifact 15965459090 (24909030 bytes, sha256:6f93ebcddf3d923bb31d10dd86e99339e6fdcc4af3f7f36ae4154ee722e0af9f). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2990** + distinct verified ITER26 **+1** = cumulative **2991**. AI 1 unchanged.
+
+
 ## AI 2 Daytona wheel ADC expiry/deadzones and explicit XR menu preflight (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER25-MENU-EDC96C4F` (ITER25 verified during ITER26).

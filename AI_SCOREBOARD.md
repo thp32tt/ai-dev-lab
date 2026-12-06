@@ -1,3 +1,11 @@
+## AI 2 Daytona Unicode probe identity and immutable selected-wheel admission (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER31-IDENTITY-E508F05E` (ITER31 verified during ITER32).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `e508f05ea4a2eaf759e44d3e414fb6ada1ba3f05`: actual native UTF-16 explicit probe conversion, ordinal launcher identity, immutable selected gameplay profile admission.
+- **Exact CI:** Public 47624508022, native 47624508007, Windows game/package 47624508019 SUCCESS; artifact 15978395182 (24923560 bytes, sha256:fddd05006a7a0b236436daa6a742f7b2318f5d48089ed8333f32f7d16cca1167). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2992** + distinct verified ITER31 **+1** = cumulative **2993**. AI 1 unchanged.
+
+
 ## AI 2 Daytona selected-wheel probe and launcher recovery (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER30-PROBE-5740EADA` (ITER30 verified during ITER31).

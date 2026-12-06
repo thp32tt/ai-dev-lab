@@ -1,3 +1,11 @@
+## AI 2 Daytona XR target admission and capture reader lifetime (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER36-XR-ADMISSION-32BFFB68` (ITER36 verified during ITER37; includes ITER35 repair, no duplicate score).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `32bffb68c6959d98b523a7df57668e3c2f437606`: actual XR swapchain target and device validation, cancellation before recenter, capture reader disposal and native fixtures.
+- **Exact CI:** Public 47652552794, native 47652552864, Windows game/package 47652552917 SUCCESS; artifact 15989899611 (24945750 bytes, sha256:a2f766ea8a5344feca0c978bdd30290ae7b065a1a1e5b2938e7206a31f0b137c). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2996** + distinct verified ITER36 **+1** = cumulative **2997**. AI 1 unchanged.
+
+
 ## AI 2 Daytona recenter/HUD settings and strict native wheel identity (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER34-MENU-IDENTITY-2C6DD3FF` (ITER34 verified during ITER35).

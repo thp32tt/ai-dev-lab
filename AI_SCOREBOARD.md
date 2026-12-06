@@ -1,3 +1,11 @@
+## AI 2 Daytona exact FFB identity transport and capture process markers (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER32-CAPTURE-1B9CA6E3` (ITER32 verified during ITER33).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `1b9ca6e3941782817ec15e0123a9a430b31a9291`: actual native ASCII UTF-8 candidate and read-only FFB identity, exclusive capture start/exit markers and fresh native exit admission.
+- **Exact CI:** Public 47628881184, native 47628881178, Windows game/package 47628881179 SUCCESS; artifact 15980006084 (24927842 bytes, sha256:e07df8cefe97a5c054281d47f114418dff406af1ed6c126d0e19e850577d175e). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2993** + distinct verified ITER32 **+1** = cumulative **2994**. AI 1 unchanged.
+
+
 ## AI 2 Daytona Unicode probe identity and immutable selected-wheel admission (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER31-IDENTITY-E508F05E` (ITER31 verified during ITER32).

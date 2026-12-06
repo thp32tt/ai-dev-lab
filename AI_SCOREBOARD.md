@@ -1,3 +1,11 @@
+## AI 2 Daytona wheel ADC expiry/deadzones and explicit XR menu preflight (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER25-MENU-EDC96C4F` (ITER25 verified during ITER26).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `edc96c4f22d9d4a89616b80d448f20122d035bc6`: actual selected-wheel ADC/gear expiry, optional calibrated deadzones and explicit no-camera F11 OpenXR menu-only execution path.
+- **Exact CI:** Public 47590039021, native 47590039029, Windows game/package 47590039023 SUCCESS; artifact 15962913221 (24900669 bytes, sha256:dc9107489ebddfcc579e6fbf94fa3c50fdec4421305417c9e9c5749d0c3112ee). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2989** + distinct verified ITER25 **+1** = cumulative **2990**. AI 1 unchanged.
+
+
 ## AI 2 Daytona selected-wheel journal expiry and lifecycle camera sampling (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER24-INPUT-CAMERA-4C2A91CC` (ITER24 verified during ITER25).

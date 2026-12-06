@@ -1,3 +1,11 @@
+## AI 2 Daytona renderer admission and terminal wheel lifecycle (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER41-RENDER-WHEEL-6444F4FF` (ITER41 verified during ITER42).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `6444f4ffaa57f77de7447d69e69164b03b62ef01`: actual D3D11 render admission on source lease and stop token, and terminal selected-wheel machine exit.
+- **Exact CI:** Public 47679794803, native 47679793528, Windows game/package 47679793493 SUCCESS; artifact 16001801242 (24948984 bytes, sha256:58374c5fce43282e796df92eee7b5d8492b49b14fe4284fb407d2d553fd4684b). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3001** + distinct verified ITER41 **+1** = cumulative **3002**. AI 1 unchanged.
+
+
 ## AI 2 Daytona native stereo cancellation and gear deadline (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER40-STEREO-CANCEL-2D5C4850` (ITER40 verified during ITER41).

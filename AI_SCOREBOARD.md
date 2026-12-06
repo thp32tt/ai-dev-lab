@@ -1,3 +1,11 @@
+## AI 2 Daytona single-layer F11 and failed poll fence (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER45-MENU-WHEEL-C72A19AB` (ITER45 verified during ITER46).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `c72a19ab4175dd454bd10200f6215ae895a45684`: actual one-layer OpenXR F11 menu projection replacement and stale DirectInput failed-poll admission.
+- **Exact CI:** Public 47704772194, native 47704772413, Windows game/package 47704772226 SUCCESS; artifact 16011785897 (24954674 bytes, sha256:6559b2a839b592098ea0c097d36c5c2be98efa9031de80fc7e95d776ce1c7e66). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3006** + distinct verified ITER45 **+1** = cumulative **3007**. AI 1 unchanged.
+
+
 ## AI 2 Daytona bridge admission and reset generation (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER44-BRIDGE-WHEEL-208455FB` (ITER44 verified during ITER45).

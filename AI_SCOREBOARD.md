@@ -1,3 +1,11 @@
+## AI 2 Daytona bridge admission and reset generation (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER44-BRIDGE-WHEEL-208455FB` (ITER44 verified during ITER45).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `208455fb8b3239d572efc42661029a1e4293c0d1`: actual EXE/DLL scene conversion admission and selected-wheel reset/postload generation.
+- **Exact CI:** Public 47698377309, native 47698377236, Windows game/package 47698377235 SUCCESS; artifact 16009247658 (24953165 bytes, sha256:116bbd1ebb550f64663df90d9c90a442f76c45cabb04815aa7e29eabe8948339). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3005** + distinct verified ITER44 **+1** = cumulative **3006**. AI 1 unchanged.
+
+
 ## AI 2 F50 exact-SHA isolated package delivery (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `EXT16-011-ITER314-F50-DELIVERY-0B30994E`.

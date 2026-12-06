@@ -1,3 +1,11 @@
+## AI 2 Daytona native XR menu wait loss and malformed poll revocation (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER39-MENU-WHEEL-57F8EDA9` (ITER39 verified during ITER40).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `57f8eda97430c5015a1a0d0d744bf5e5036918e4`: actual XR menu image wait loss/owner validation and selected wheel malformed poll completion revocation.
+- **Exact CI:** Public 47667585058, native 47667585042, Windows game/package 47667585114 SUCCESS; artifact 15996492352 (24946393 bytes, sha256:7ac4a1f14df1f703ef56b5e95732dfd20eb30b4b75b95380337a34b9daca812e). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2999** + distinct verified ITER39 **+1** = cumulative **3000**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR image wait graphics loss and native wheel revocation (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER38-XR-WHEEL-617D6E9F` (ITER38 verified during ITER39).

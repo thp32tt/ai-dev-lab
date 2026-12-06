@@ -1,3 +1,11 @@
+## AI 2 Daytona bounded capture and native exit admission (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER33-CAPTURE-59BDA069` (ITER33 verified during ITER34).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `59bda069e0e552a94eb7ba5b0719367d9fa17c9f`: actual packaged native capture duration, exclusive bounded verbose evidence, fresh native exit validation and Windows fixture.
+- **Exact CI:** Public 47635086765, native 47635086662, Windows game/package 47635086583 SUCCESS; artifact 15982633002 (24930922 bytes, sha256:00afde344bc0dca18fe93c617a969cf6cb7623750215c94382292719ab721561). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2994** + distinct verified ITER33 **+1** = cumulative **2995**. AI 1 unchanged.
+
+
 ## AI 2 Daytona exact FFB identity transport and capture process markers (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER32-CAPTURE-1B9CA6E3` (ITER32 verified during ITER33).

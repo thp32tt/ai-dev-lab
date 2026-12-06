@@ -1,3 +1,11 @@
+## AI 2 Daytona CPU scene admission and analog poll expiry (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER42-SCENE-WHEEL-054DE99F` (ITER42 verified during ITER43).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `054de99f568a12055fb7ff9ba8414c46695e72e2`: actual CPU stereo conversion lease admission and selected-wheel analog deadline crossing with empty gear journal.
+- **Exact CI:** Public 47686120429, native 47686120114, Windows game/package 47686120198 SUCCESS; artifact 16004117255 (24949752 bytes, sha256:d4e670b03226b51d23e8cc82246ccb6a61740fc67c182de43370b02fdca9f0f7). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3002** + distinct verified ITER42 **+1** = cumulative **3003**. AI 1 unchanged.
+
+
 ## AI 2 Daytona renderer admission and terminal wheel lifecycle (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER41-RENDER-WHEEL-6444F4FF` (ITER41 verified during ITER42).

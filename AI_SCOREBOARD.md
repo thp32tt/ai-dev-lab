@@ -1,3 +1,11 @@
+## AI 2 Daytona physical H-pattern and final XR copy admission (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER46-SHIFTER-COPY-3ED1CFDE` (ITER46 verified during ITER47).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `3ed1cfde783f583e8a55fc172a261c20feb0ab81`: actual four-switch release-neutral selected input, measured CLI profile generation and final D3D11 eye/quad copy admission.
+- **Exact CI:** Public 47711082701, native 47711082503, Windows game/package 47711082554 SUCCESS; artifact 16014002057 (24958812 bytes, sha256:ebca68c6c8e2624576270429cf8816600cebc09a5468f915fbddd1658cccac3c). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3007** + distinct verified ITER46 **+1** = cumulative **3008**. AI 1 unchanged.
+
+
 ## AI 2 Daytona single-layer F11 and failed poll fence (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER45-MENU-WHEEL-C72A19AB` (ITER45 verified during ITER46).

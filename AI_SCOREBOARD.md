@@ -1,3 +1,11 @@
+## AI 2 Daytona graphics device loss and exact HUD settings representation (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER37-GRAPHICS-SETTINGS-AA43A00B` (ITER37 verified during ITER38).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `aa43a00b67bff5c2c0d1b7e2e6ed34e6522eb484`: actual XR graphics loss checks and terminal runtime owner; bounded same-handle HUD settings read and representation preservation.
+- **Exact CI:** Public 47656777421, native 47656777409, Windows game/package 47656777403 SUCCESS; artifact 15991957724 (24942545 bytes, sha256:79351bfe0956e1bc5cb300fb0b0da42d9b6a368fe2344a13055191fa7c3f1832). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2997** + distinct verified ITER37 **+1** = cumulative **2998**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR target admission and capture reader lifetime (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER36-XR-ADMISSION-32BFFB68` (ITER36 verified during ITER37; includes ITER35 repair, no duplicate score).

@@ -1,3 +1,11 @@
+## AI 2 Daytona recenter/HUD settings and strict native wheel identity (2026-12-06 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER34-MENU-IDENTITY-2C6DD3FF` (ITER34 verified during ITER35).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `2c6dd3ffbf42bc8b67a7573309cd4569054e33b4`: actual OpenXR recenter quad state, explicit HUD save retry and strict native selected-wheel/probe identity admission.
+- **Exact CI:** Public 47639500573, native 47639500623, Windows game/package 47639500662 SUCCESS; artifact 15984871569 (24936820 bytes, sha256:51c0cd19ae7c1f5407551a93667bb0740e847d3cd2691ed6a8e47f7bd61cc5ba). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2995** + distinct verified ITER34 **+1** = cumulative **2996**. AI 1 unchanged.
+
+
 ## AI 2 Daytona bounded capture and native exit admission (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER33-CAPTURE-59BDA069` (ITER33 verified during ITER34).

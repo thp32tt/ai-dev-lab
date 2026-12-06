@@ -1,3 +1,11 @@
+## AI 2 F50 exact-SHA isolated package delivery (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `EXT16-011-ITER314-F50-DELIVERY-0B30994E`.
+- **Source:** `thp32tt/OutRun2006Tweaks@automation/ferrari16-external-20261123` `0b30994ed02ff7e81230d4ce9eb846c55593440e`; ITER313 native private-input preflight and final exact scope reconciliation now fully verified, not previously scored.
+- **Exact CI:** Build 47696538732, HUD 47696538788, regression 47696538746, package 47696538631 SUCCESS. Downloaded artifact 16006409775 SHA256 de6d3dd6e623da8c2cf4f2ce924d9eb218f9f266f6af7f84028fefbd9ba24267; inner ZIP SHA256 8db5691e549d0638116511ae5fd81f50dac2e72d927eae2d75ab336ba885db12; 17 manifest hashes, x86 DLL/x64 host PE and Windows synthetic rollback proof verified, private input hashes match. Delivered ZIP; queue commit 4493df5bab22874491774be1621f03cc254cf6bb WAITING_USER_HMD. Physical game/HMD UNTESTED; no strict HQ PBR pass. No separate point for individual CI/status checks, handoff or retry.
+- **AI 2 calculation:** previous confirmed **3004** + one distinct completed F50 package delivery **+1** = cumulative **3005**. AI 1 unchanged.
+
+
 ## AI 2 Daytona atomic eye-pair ownership and wheel completion fence (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER43-PAIR-WHEEL-8E89CF5F` (ITER43 verified during ITER44).

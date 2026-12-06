@@ -1,3 +1,11 @@
+## AI 2 Daytona XR image wait graphics loss and native wheel revocation (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER38-XR-WHEEL-617D6E9F` (ITER38 verified during ITER39).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `617d6e9f22561e174ffea95dec7d7688fb593bcd`: actual XR eye/menu loss boundaries and locked DirectInput revocation/admission including equal ticks, native ADC/gear clock sampling.
+- **Exact CI:** Public 47661843315, native 47661843526, Windows game/package 47661843304 SUCCESS; artifact 15994146748 (24943939 bytes, sha256:833433a3b55ed429c1225148981ad6c5d4fc025ba0909518ce444d26d5b25756). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **2998** + distinct verified ITER38 **+1** = cumulative **2999**. AI 1 unchanged.
+
+
 ## AI 2 Daytona graphics device loss and exact HUD settings representation (2026-12-06 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER37-GRAPHICS-SETTINGS-AA43A00B` (ITER37 verified during ITER38).

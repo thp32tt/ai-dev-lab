@@ -1,3 +1,11 @@
+## AI 2 Daytona native stereo cancellation and gear deadline (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER40-STEREO-CANCEL-2D5C4850` (ITER40 verified during ITER41).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `2d5c485056f0ce0a4947e2243a5fdd7ae8497f3f`: actual XR quad cancellation/cache invalidation, selected input gear deadline crossing and stereo conversion/render cancellation.
+- **Exact CI:** Public 47674092178, native 47674092224, Windows game/package 47674092295 SUCCESS; artifact 15999935220 (24946686 bytes, sha256:44173816436e04164245511c900e194fe41e22a848f7d15850bd6b0782a73f28). ROM play, HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3000** + distinct verified ITER40 **+1** = cumulative **3001**. AI 1 unchanged.
+
+
 ## AI 2 Daytona native XR menu wait loss and malformed poll revocation (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER39-MENU-WHEEL-57F8EDA9` (ITER39 verified during ITER40).

@@ -1,3 +1,11 @@
+## AI 2 Daytona asymmetric steering and actual F11 quad admission (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER53-STEERING-QUAD-B6E2F8E4` (ITER53 verified during ITER54).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `b6e2f8e435dcebb79e08b0b305b81a6a437d294a`: actual selected/native ADC steering endpoint margins, strict selected trace admission and XR owner F11 edits gated by successful quad submission. One independent implementation achievement.
+- **Exact CI:** Public 47757685496, native 47757685365, Windows game/package 47757685453 SUCCESS; artifact 16033024370 (24994153 bytes, sha256:926d0bd94cec14690daa4b695e10374f73b27d6212a8a5d61e44a4d2e6020252). ROM play and HMD/FFB UNTESTED. No duplicate score for retries, handoff or CI rechecks.
+- **AI 2 calculation:** previous confirmed **3014** + distinct verified ITER53 **+1** = cumulative **3015**. AI 1 unchanged.
+
+
 ## AI 2 Daytona lifecycle-safe calibration and pedal saturation (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER52-LIFECYCLE-PEDAL-5A70F491` (ITER52 verified during ITER53).

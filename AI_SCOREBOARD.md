@@ -1,3 +1,11 @@
+## AI 2 Daytona mixed selector paddle interlock and lifecycle-local cabinet evidence (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER61-MIXED-PADDLE-CABINET-C1188C10` (ITER61 verified during ITER62).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `c1188c10c63cea5d060df2842ea7a1ad64b7bb0e`: production mixed direct selector/paddle release interlock, exclusive calibration evidence and packaged lifecycle-local ADC/gear evidence at camera marker. One independent achievement.
+- **Exact CI:** Public 47832375338, native 47832375434, Windows game/package 47832375306 SUCCESS; artifact 16066378571 (25021913 bytes, sha256:52ff8fab415ef4d2a20a9dbfe2589d9ad2f06eb63a7095b23d63d53438bcfdae). ROM play and HMD/FFB UNTESTED. No duplicate score for retries or handoff.
+- **AI 2 calculation:** previous confirmed **3022** + distinct verified ITER61 **+1** = cumulative **3023**. AI 1 unchanged.
+
+
 ## AI 2 Daytona five-switch gap and lifecycle-bounded drive evidence (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER60-GAP-WINDOW-08A271ED` (ITER60 verified during ITER61).

@@ -1,3 +1,11 @@
+## AI 2 Daytona sealed preclip isolation and outbound bridge admission (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER64-PRECLIP-BRIDGE-F4B9610B` (ITER64 verified during ITER65).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `f4b9610b7fb26b4fd523c0b6df04efc9271ef845`: actual SceneFrame preserves transferred preclip geometry across malformed clipped diagnostics; outbound bridge rejects invalid alpha/order before ABI callback. One independent achievement.
+- **Exact CI:** Public 47867898644, native 47867898844, Windows game/package 47867898758 SUCCESS; artifact 16083298747 (25024471 bytes, sha256:0d588f9ddb78d332955f913e667b24a6bf1ca1c8a1fc2833ce8397a28fb9f8bf). ROM play and HMD/FFB UNTESTED. No duplicate points for retries or handoff.
+- **AI 2 calculation:** previous confirmed **3025** + distinct verified ITER64 **+1** = cumulative **3026**. AI 1 unchanged.
+
+
 ## AI 2 Daytona preclip and clipped scene admission (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER63-SCENE-ADMISSION-95577EAF` (ITER63 verified during ITER64).

@@ -1,3 +1,11 @@
+## AI 2 Daytona flat layer persistence and native ADC calibration (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER47-LAYERS-ADC-11510331` (ITER47 verified during ITER48).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `1151033134aea7b66d92b72a9f5bc7336d52ba5e`: actual XR-owner foreground/background layer selection and strict V2 persistence; native MAME ADC calibration with optional deadzones through the shared mapper.
+- **Exact CI:** Public 47717146461, native 47717146490, Windows game/package 47717146474 SUCCESS; artifact 16015958540 (24964093 bytes, sha256:98ee9b20bb7a20a7544226c1210d9c779f3e648d41db4f898c182f74197cb52e). ROM play and HMD/FFB UNTESTED. No duplicate score for retries, handoff or CI rechecks.
+- **AI 2 calculation:** previous confirmed **3008** + distinct verified ITER47 **+1** = cumulative **3009**. AI 1 unchanged.
+
+
 ## AI 2 Daytona physical H-pattern and final XR copy admission (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER46-SHIFTER-COPY-3ED1CFDE` (ITER46 verified during ITER47).

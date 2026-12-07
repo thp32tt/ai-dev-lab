@@ -1,3 +1,11 @@
+## AI 2 Daytona foreground opacity and native ADC timeline calibration (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER50-OPACITY-ADC-DD49430A` (ITER50 verified during ITER51).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `dd49430a9ea45e36d9371ac38ad4aa95f1d2f0fd`: actual original flat foreground opacity with V4 persistence, optional menu admission, packaged native ADC timeline profile generation using operator-labelled raw source-0 rows and production parser. Regression fixes belong to the same achievement.
+- **Exact CI:** Public 47737061337, native 47737061257, Windows game/package 47737061213 SUCCESS; artifact 16025009752 (24982331 bytes, sha256:08f039d28719f10643ad902de11b17781a99e7613e0d83388d27d0f53d78aad4). ROM play and HMD/FFB UNTESTED. No duplicate score for retries, handoff or CI rechecks.
+- **AI 2 calculation:** previous confirmed **3011** + distinct verified ITER50 **+1** = cumulative **3012**. AI 1 unchanged.
+
+
 ## AI 2 Daytona native poll payload and display reset (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER49-INPUT-RESET-B8AB1426` (ITER49 verified during ITER50).

@@ -1,3 +1,11 @@
+## AI 2 Daytona compositor size persistence and native ADC creation (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER48-MENU-SIZE-55B91830` (ITER48 verified during ITER49).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `55b9183069d31f13cca81dd37b536f5724a9d9f4`: actual XR-owner bounded menu size and backward-compatible V3 settings persistence, plus operator-measured native ADC profile creation through the production parser.
+- **Exact CI:** Public 47723595968, native 47723595983, Windows game/package 47723595975 SUCCESS; artifact 16018873255 (24970163 bytes, sha256:55529212405b2f768f42b6a62aa9379ffc76b387cb6dd7a466f92e9dcfedcdbe). ROM play and HMD/FFB UNTESTED. No duplicate score for retries, handoff or CI rechecks.
+- **AI 2 calculation:** previous confirmed **3009** + distinct verified ITER48 **+1** = cumulative **3010**. AI 1 unchanged.
+
+
 ## AI 2 Daytona flat layer persistence and native ADC calibration (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER47-LAYERS-ADC-11510331` (ITER47 verified during ITER48).

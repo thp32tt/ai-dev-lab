@@ -1,3 +1,11 @@
+## AI 2 Daytona full visible scene admission (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER69-FULL-CLIP-8111813E` (ITER69 verified during ITER70).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `8111813e9dbbcbe5d6af8f831842a5579a06324b`: complete visible screen_update admission and abandoned/duplicate preclip stage retirement. One distinct fully gated achievement; preceding CI repair not separately scored.
+- **Exact CI:** Public 47924285452, native 47924285536, Windows game/package 47924285531 SUCCESS; artifact 16106964985 (25029209 bytes, sha256:fb60d59b4df35202c58b8e3419ced874c3813156ca8f62b71bc98a4068c4a59b). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3028** + distinct verified ITER69 **+1** = cumulative **3029**. AI 1 unchanged.
+
+
 ## AI 2 Daytona terminal scene completion and source deadline (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER67-SCENE-COMPLETION-1733153A` (ITER67 verified during ITER68).

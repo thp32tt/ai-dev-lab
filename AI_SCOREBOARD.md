@@ -1,3 +1,11 @@
+## AI 2 Daytona camera callback epochs and selected paddle release rearm (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER58-EPOCH-PADDLE-F55DD260` (ITER58 verified during ITER59).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `f55dd2609c1e7c136c166b29234306f506ebc0ad`: actual M2CAMERA3 callback epoch metadata and joint selected wheel paddle release rearm. One independent achievement.
+- **Exact CI:** Public 47802011295, native 47802011440, Windows game/package 47802011729 SUCCESS; artifact 16053427980 (25014743 bytes, sha256:eba2aed7221ade60b55e4065dc3e7e08b42d01eb0ef5f87e6126a90c7636cf7a). ROM play and HMD/FFB UNTESTED. No duplicate score for retries or handoff.
+- **AI 2 calculation:** previous confirmed **3019** + distinct verified ITER58 **+1** = cumulative **3020**. AI 1 unchanged.
+
+
 ## AI 2 Daytona preclip source bounds and centered steering rearm (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER57-BOUNDS-CENTER-4D08DD68` (ITER57 verified during ITER58).

@@ -1,3 +1,11 @@
+## AI 2 Daytona native poll payload and display reset (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER49-INPUT-RESET-B8AB1426` (ITER49 verified during ITER50).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `b8ab142631c79c106adee5cfcd2e0bb88119d76e`: actual pinned DirectInput caller canonicalizes absent axes and first 32 buttons, common strict gameplay/probe payload validation and completion-time neutralization; visible F11 display reset and existing V3 persistence. Repairs belong to the same achievement.
+- **Exact CI:** Public 47730451438, native 47730451486, Windows game/package 47730451428 SUCCESS; artifact 16022667090 (24970321 bytes, sha256:e968731fcaddc107b3843d2cdc946017b0c932c104194929a3cec23c4ea7080a). ROM play and HMD/FFB UNTESTED. No duplicate score for retries, handoff or CI rechecks.
+- **AI 2 calculation:** previous confirmed **3010** + distinct verified ITER49 **+1** = cumulative **3011**. AI 1 unchanged.
+
+
 ## AI 2 Daytona compositor size persistence and native ADC creation (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER48-MENU-SIZE-55B91830` (ITER48 verified during ITER49).

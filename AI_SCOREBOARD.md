@@ -1,3 +1,11 @@
+## AI 2 Daytona lifecycle-safe calibration and pedal saturation (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER52-LIFECYCLE-PEDAL-5A70F491` (ITER52 verified during ITER53).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `5a70f491dc447a17ec119662c6337ab02ec1535c`: actual selected raw wheel lifecycle publication fence, native ADC deduplication reset and selected/native pedal saturation through production mapper and packaged calibration. One independent implementation achievement.
+- **Exact CI:** Public 47750203481, native 47750203484, Windows game/package 47750203549 SUCCESS; artifact 16030776537 (24987351 bytes, sha256:3d814e4a296f2592fe976a9577b4fe2f8651fb3edf9b939418aa84434453d3ff). ROM play and HMD/FFB UNTESTED. No duplicate score for retries, handoff or CI rechecks.
+- **AI 2 calculation:** previous confirmed **3013** + distinct verified ITER52 **+1** = cumulative **3014**. AI 1 unchanged.
+
+
 ## AI 2 Daytona selected gear conflict and independent pedal release calibration (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER51-GEAR-PEDAL-B61ED51B` (ITER51 verified during ITER52).

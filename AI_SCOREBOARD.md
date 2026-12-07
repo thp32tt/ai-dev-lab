@@ -1,3 +1,11 @@
+## AI 2 Daytona preclip source bounds and centered steering rearm (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER57-BOUNDS-CENTER-4D08DD68` (ITER57 verified during ITER58).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `4d08dd686611c06c64a834dff0801ac24d0b0cd9`: production M2CAMERA2 aggregate source bounds and opt-in joint selected wheel steering/pedal/shifter rearm. One independent achievement.
+- **Exact CI:** Public 47791400738, native 47791400750, Windows game/package 47791400833 SUCCESS; artifact 16048217802 (25007905 bytes, sha256:59bcfdbe48bddb990fa8d77fdd63b5775ad8496f254bf1ec4da70fa7d085bc8d). ROM play and HMD/FFB UNTESTED. No duplicate score for retries or handoff.
+- **AI 2 calculation:** previous confirmed **3018** + distinct verified ITER57 **+1** = cumulative **3019**. AI 1 unchanged.
+
+
 ## AI 2 Daytona explicit neutral rearm and live game XR eye gap (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER56-NEUTRAL-GAP-8015E995` (ITER56 verified during ITER57).

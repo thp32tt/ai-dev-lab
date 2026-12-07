@@ -1,3 +1,11 @@
+## AI 2 Daytona physical shifter neutral rearm and F11 quad size label (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER55-SHIFTER-SIZE-F2F9931D` (ITER55 verified during ITER56).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `f2f9931d5cbe80f4e5cc56e7b925f25a80922c12`: selected wheel physical neutral/pedal joint rearm, actual compositor size and label atomic update. One independent achievement.
+- **Exact CI:** Public 47773172535, native 47773172438, Windows game/package 47773172470 SUCCESS; artifact 16040718516 (25004731 bytes, sha256:26ebfaffcba474c9a3939fb0babbb8904d9bd5aae458833df0b8a4eb6a6365e6). ROM play and HMD/FFB UNTESTED. No duplicate score for retries or handoff.
+- **AI 2 calculation:** previous confirmed **3016** + distinct verified ITER55 **+1** = cumulative **3017**. AI 1 unchanged.
+
+
 ## AI 2 Daytona measured camera origin and pedal release rearm (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER54-ORIGIN-REARM-36613342` (ITER54 verified during ITER55).

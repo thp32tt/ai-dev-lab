@@ -1,3 +1,11 @@
+## AI 2 Daytona fresh scene publication gate (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER70-FRESH-PUBLICATION-6F27F46F` (ITER70 verified during ITER71).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `6f27f46f127b82b48c7abb94b2f1f13a0668e315`: actual screen_update reports fresh publication, duplicate/incomplete callbacks never forward previous scenes; bounded clip cadence evidence. One distinct fully gated achievement.
+- **Exact CI:** Public 47935687389, native 47935687549, Windows game/package 47935687358 SUCCESS; artifact 16114668833 (25030420 bytes, sha256:db57d8283f9dc60d9d332c1789824e250ad30b239b22ff9dc84f40b2918a9c49). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3029** + distinct verified ITER70 **+1** = cumulative **3030**. AI 1 unchanged.
+
+
 ## AI 2 Daytona full visible scene admission (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER69-FULL-CLIP-8111813E` (ITER69 verified during ITER70).

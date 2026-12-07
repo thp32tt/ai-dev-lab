@@ -1,3 +1,11 @@
+## AI 2 Daytona terminal scene completion and source deadline (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER67-SCENE-COMPLETION-1733153A` (ITER67 verified during ITER68).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `1733153a5de71946d532843a8df8c2ff7b29c03c`: real MAME screen-update completion timestamp caps scene lifetime independent of diagnostics; terminal incomplete SceneFrame rejection. One distinct fully gated achievement.
+- **Exact CI:** Public 47902962556, native 47902962616, Windows game/package 47902962167 SUCCESS; artifact 16101115082 (25027481 bytes, sha256:17ad0103d86574aad986f3eae35b5eb7f3b16d819a7ca3ad2005cb8fc01515cc). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3027** + distinct verified ITER67 **+1** = cumulative **3028**. AI 1 unchanged.
+
+
 ## AI 2 Daytona diagnostic traversal admission (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER66-DIAGNOSTIC-ADMISSION-2B2361A2` (ITER66 verified during ITER67).

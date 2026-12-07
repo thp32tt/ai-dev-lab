@@ -1,3 +1,11 @@
+## AI 2 Daytona preclip and clipped scene admission (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER63-SCENE-ADMISSION-95577EAF` (ITER63 verified during ITER64).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `95577eafcebcb60f58b6d55eb4f21bdb40353f95`: production preclip and clipped scene metadata/order validation before mailbox publication, retain prior complete scene and recover. One independent achievement.
+- **Exact CI:** Public 47855950494, native 47855950240, Windows game/package 47855949974 SUCCESS; artifact 16077638392 (25025361 bytes, sha256:c0ce85c3ec777dd30ef582ee7396243c30c6d2102df3cbd94f6a7e5970c97e6b). ROM play and HMD/FFB UNTESTED. No duplicate points for retries or handoff.
+- **AI 2 calculation:** previous confirmed **3024** + distinct verified ITER63 **+1** = cumulative **3025**. AI 1 unchanged.
+
+
 ## AI 2 Daytona raw eye gap and native camera metadata bounds (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER62-RAW-GAP-BOUNDS-467CB736` (ITER62 verified during ITER63).

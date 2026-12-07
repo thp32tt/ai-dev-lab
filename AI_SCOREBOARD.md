@@ -1,3 +1,11 @@
+## AI 2 Daytona selected gear conflict and independent pedal release calibration (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER51-GEAR-PEDAL-B61ED51B` (ITER51 verified during ITER52).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `b61ed51be57743001c4d436da49b66cd94f7fe25`: actual selected DirectInput conflict neutralization with held-paddle edge preservation, bounded native ADC capture row and independently labelled pedal release profile generation. All changes and tests constitute one achievement.
+- **Exact CI:** Public 47743513188, native 47743513195, Windows game/package 47743513211 SUCCESS; artifact 16027837491 (24984442 bytes, sha256:bacae1ef152534fd5febde61ede5b7314f8666bcffb340b0d9e0c5ceec74c125). ROM play and HMD/FFB UNTESTED. No duplicate score for retries, handoff or CI rechecks.
+- **AI 2 calculation:** previous confirmed **3012** + distinct verified ITER51 **+1** = cumulative **3013**. AI 1 unchanged.
+
+
 ## AI 2 Daytona foreground opacity and native ADC timeline calibration (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER50-OPACITY-ADC-DD49430A` (ITER50 verified during ITER51).

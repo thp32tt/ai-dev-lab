@@ -1,3 +1,11 @@
+## AI 2 Daytona five-switch gap and lifecycle-bounded drive evidence (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER60-GAP-WINDOW-08A271ED` (ITER60 verified during ITER61).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `08a271ed74d0119dda0b52dc4ae68d8aac96eabe`: production five-switch gap to neutral and packaged lifecycle-bounded camera-marker drive window. One independent achievement.
+- **Exact CI:** Public 47821418280, native 47821418526, Windows game/package 47821418240 SUCCESS; artifact 16063615136 (25019030 bytes, sha256:47f319ef00477c88e2ab83f01505e5a4ed639383152c3ad6f7145019697be6c3). ROM play and HMD/FFB UNTESTED. No duplicate points for retries or handoff.
+- **AI 2 calculation:** previous confirmed **3021** + distinct verified ITER60 **+1** = cumulative **3022**. AI 1 unchanged.
+
+
 ## AI 2 Daytona selected paddle chord safety and epoch-scoped camera evidence (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER59-CHORD-EPOCH-03E4DEFF` (ITER59 verified during ITER60).

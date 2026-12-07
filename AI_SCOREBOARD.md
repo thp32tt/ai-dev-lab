@@ -1,3 +1,11 @@
+## AI 2 Daytona measured camera origin and pedal release rearm (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER54-ORIGIN-REARM-36613342` (ITER54 verified during ITER55).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `366133427ce9c0eb0065b2b1cb6254e2874ae518`: additive calibrated camera origin through native Windows/XR stereo and optional pedal-release admission through actual selected wheel/gear publication. One independent implementation achievement.
+- **Exact CI:** Public 47765374554, native 47765374518, Windows game/package 47765374494 SUCCESS; artifact 16037231175 (25002056 bytes, sha256:1ce75c6e1a1d47cb20265b68fd15b1aa20c11561c222cab5b533815a5ba120c2). ROM play and HMD/FFB UNTESTED. No duplicate score for retries, handoff or CI rechecks.
+- **AI 2 calculation:** previous confirmed **3015** + distinct verified ITER54 **+1** = cumulative **3016**. AI 1 unchanged.
+
+
 ## AI 2 Daytona asymmetric steering and actual F11 quad admission (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER53-STEERING-QUAD-B6E2F8E4` (ITER53 verified during ITER54).

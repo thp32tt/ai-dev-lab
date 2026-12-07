@@ -1,3 +1,11 @@
+## AI 2 Daytona diagnostic traversal admission (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER66-DIAGNOSTIC-ADMISSION-2B2361A2` (ITER66 verified during ITER67).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `2b2361a242634d8bd0ef575ccc72bb224e7f55d0`: production SceneFrame rejects malformed diagnostic traversal, preserves sealed preclip independently, fixes isolated trace budget fixture; one distinct fully gated achievement.
+- **Exact CI:** Public 47892089856, native 47892089845, Windows game/package 47892089776 SUCCESS; artifact 16095886439 (25027185 bytes, sha256:628af0dd0a6bd62ed5e0fe52fc9f8532ce4cfc25a999f854fc9b0ae01fcd345b). ROM play and HMD/FFB UNTESTED. ITER65 failed gate not scored separately.
+- **AI 2 calculation:** previous confirmed **3026** + distinct verified ITER66 **+1** = cumulative **3027**. AI 1 unchanged.
+
+
 ## AI 2 Daytona sealed preclip isolation and outbound bridge admission (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER64-PRECLIP-BRIDGE-F4B9610B` (ITER64 verified during ITER65).

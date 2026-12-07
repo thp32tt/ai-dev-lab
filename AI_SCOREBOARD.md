@@ -1,3 +1,11 @@
+## AI 2 Daytona explicit neutral rearm and live game XR eye gap (2026-12-07 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER56-NEUTRAL-GAP-8015E995` (ITER56 verified during ITER57).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `8015e9952f708000394b2e3959b93840c1856ed5`: production five-switch H-pattern neutral admission and real game F11 quad runtime view-origin gap. One independent achievement.
+- **Exact CI:** Public 47781902435, native 47781902552, Windows game/package 47781902571 SUCCESS; artifact 16044689480 (25005763 bytes, sha256:ba8f07540d5f2ba6bcd8f7ab9634856a0730f97bc314e88270ad3babb32a7f6e). ROM play and HMD/FFB UNTESTED. No duplicate score for retries or handoff.
+- **AI 2 calculation:** previous confirmed **3017** + distinct verified ITER56 **+1** = cumulative **3018**. AI 1 unchanged.
+
+
 ## AI 2 Daytona physical shifter neutral rearm and F11 quad size label (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER55-SHIFTER-SIZE-F2F9931D` (ITER55 verified during ITER56).

@@ -1,3 +1,11 @@
+## AI 2 Daytona raw eye gap and native camera metadata bounds (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER62-RAW-GAP-BOUNDS-467CB736` (ITER62 verified during ITER63).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `467cb736b5e789fd31514f4f71f984ff77115f69`: production raw XR eye separation available to F11 despite invalid recenter anchor and native camera probe rejects malformed signed window metadata before sealing. One independent achievement.
+- **Exact CI:** Public 47843329837, native 47843329938, Windows game/package 47843329709 SUCCESS; artifact 16071469432 (25022809 bytes, sha256:e5c5810fd6d2b8fe5a251dbaede82c52a1a69e599117814fd9a0d3eeda68ba1b). ROM play and HMD/FFB UNTESTED. No duplicate points for retries or handoff.
+- **AI 2 calculation:** previous confirmed **3023** + distinct verified ITER62 **+1** = cumulative **3024**. AI 1 unchanged.
+
+
 ## AI 2 Daytona mixed selector paddle interlock and lifecycle-local cabinet evidence (2026-12-07 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER61-MIXED-PADDLE-CABINET-C1188C10` (ITER61 verified during ITER62).

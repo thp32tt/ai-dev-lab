@@ -1,3 +1,11 @@
+## AI 2 Daytona camera chronology and owner shutdown ordering (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER90-CHRONOLOGY-STOP-ADFC4591` (ITER90 independently verified during ITER91).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `adfc45915eac4610d9f45a77609c896b8449cf6a`: actual native camera parse start chronology against prior committed seal and XR StopTick scene revocation before control callbacks.
+- **Exact CI:** Public 48131750382, native 48131750163, Windows game/package 48131750388 SUCCESS; artifact 16199924684 (25029669 bytes, sha256:2db31d2bf05b1a5d31d0dcf95f0396b279444692e275702de579d73e6448b4f7), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3047** + distinct verified ITER90 **+1** = cumulative **3048**. AI 1 unchanged.
+
+
 ## AI 2 Daytona native End and owner shutdown revocation (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER89-END-XR-A2DC5C20` (ITER89 independently verified during ITER90).

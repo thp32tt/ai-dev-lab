@@ -1,3 +1,11 @@
+## AI 2 Daytona capture epoch boundary (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER71-CAPTURE-EPOCH-967E78CB` (ITER71 verified during ITER72).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `967e78cb329e8f8c30a22008773ab51bb7b230e8`: actual capture admission before preclip and screen_update, fresh epoch match at forwarding, bounded clip detail. One distinct fully gated achievement.
+- **Exact CI:** Public 47945842442, native 47945842204, Windows game/package 47945842179 SUCCESS; artifact 16119336095 (25029356 bytes, sha256:4a9e6335a641a8d239068897237a24ff8f897c2b9d79242eb9b939cd69f4306e). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3030** + distinct verified ITER71 **+1** = cumulative **3031**. AI 1 unchanged.
+
+
 ## AI 2 Daytona fresh scene publication gate (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER70-FRESH-PUBLICATION-6F27F46F` (ITER70 verified during ITER71).

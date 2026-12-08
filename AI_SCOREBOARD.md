@@ -1,3 +1,11 @@
+## AI 2 Daytona exact producer token and camera retirement (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER74-EXACT-TOKEN-5853313F` (ITER74 verified during ITER75).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `5853313f611afdea0c85925f201e92a310380bd4`: exact producer token across geometry and SceneFrame, terminal camera retirement at new parse/reset/pause. One distinct fully gated achievement.
+- **Exact CI:** Public 47972274708, native 47972274689, Windows game/package 47972274837 SUCCESS; artifact 16130771494 (25035897 bytes, sha256:dc25ea6d20413851c534fce7b9844bc4fca705d5fa34e866b6e1e5510f05ac64). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3033** + distinct verified ITER74 **+1** = cumulative **3034**. AI 1 unchanged.
+
+
 ## AI 2 Daytona geometry deadline and camera linkage (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER73-GEOMETRY-DEADLINE-B5713323` (ITER73 verified during ITER74).

@@ -1,3 +1,11 @@
+## AI 2 Daytona terminal machine exit (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER75-TERMINAL-EXIT-8A7CD652` (ITER75 verified during ITER76).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `8a7cd6522f6d2bcd3b3f710c3d01879e1caaadf4`: terminal camera sampling and producer/DLL snapshot invalidation at the actual machine exit. One distinct fully gated achievement.
+- **Exact CI:** Public 47979978110, native 47979978053, Windows game/package 47979978074 SUCCESS; artifact 16133228392 (25034965 bytes, sha256:dfb8ebd1c20240a601575b4a54b6cde5cf3fa25c21fb68debd65f189b95c0164). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3034** + distinct verified ITER75 **+1** = cumulative **3035**. AI 1 unchanged.
+
+
 ## AI 2 Daytona exact producer token and camera retirement (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER74-EXACT-TOKEN-5853313F` (ITER74 verified during ITER75).

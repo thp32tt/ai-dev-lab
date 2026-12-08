@@ -1,3 +1,11 @@
+## AI 2 Daytona held wheel endpoint and XR pre-wait cancellation (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER92-HELD-ENDPOINT-XR-0A466DF3` (ITER92 independently verified during ITER93).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `0a466df3e956d83fce45f0f8497bea1858291337`: actual native probe preserves held observations at digital/loss/finish boundaries; game and settings XR frames refuse a new WaitFrame after cancellation.
+- **Exact CI:** Public 48155289436, native 48155289327, Windows game/package 48155289268 SUCCESS; artifact 16217001368 (25030865 bytes, sha256:9eceaa08da6a94850002d0bd6d30ec29f2ab3347d288a8e648e8dc456234b451), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3049** + distinct verified ITER92 **+1** = cumulative **3050**. AI 1 unchanged.
+
+
 ## AI 2 Daytona held wheel heartbeat and XR locate cancellation (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER91-HEARTBEAT-XR-F2FA553A` (ITER91 independently verified during ITER92).

@@ -1,3 +1,11 @@
+## AI 2 Daytona linked raw callbacks and coalesced wheel endpoint (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER84-RAW-ENDPOINT-6DEFCEBC` (ITER84 independently verified during ITER85).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `6defcebceec98f85070585d07b1789f96b91b9fa`: bounded original callback snapshots at camera markers and retention of the last admitted coalesced wheel sample at lifecycle loss/exit.
+- **Exact CI:** Public 48061289136, native 48061289095, Windows game/package 48061289234 SUCCESS; artifact 16170575352 (25024384 bytes, sha256:bd27cd95b707a1252d7bd7d2e6ebcb4170a53d556e67ae83fa47366e7f2924d9). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3041** + distinct verified ITER84 **+1** = cumulative **3042**. AI 1 unchanged.
+
+
 ## AI 2 Daytona camera terminal repair and cross-trace links (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER83-CAMERA-DRIVE-75AE2723` (ITER83 independently verified during ITER84; includes ITER82 repair, not separately scored).

@@ -1,3 +1,11 @@
+## AI 2 Daytona held wheel heartbeat and XR locate cancellation (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER91-HEARTBEAT-XR-F2FA553A` (ITER91 independently verified during ITER92).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `f2fa553a57a8669bcddb675974e50e7e20dbc414`: actual native DirectInput probe records bounded unchanged-value heartbeat at completed poll timestamps; native XR checks cancellation after graphics health following LocateViews before LocateSpace.
+- **Exact CI:** Public 48143544662, native 48143544661, Windows game/package 48143544764 SUCCESS; artifact 16207589069 (25030055 bytes, sha256:79c8b0ea7c0b930984433186dc6cb78dd20aee4fb86528634eb72b84345826c6), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3048** + distinct verified ITER91 **+1** = cumulative **3049**. AI 1 unchanged.
+
+
 ## AI 2 Daytona camera chronology and owner shutdown ordering (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER90-CHRONOLOGY-STOP-ADFC4591` (ITER90 independently verified during ITER91).

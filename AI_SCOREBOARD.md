@@ -1,3 +1,11 @@
+## AI 2 Daytona stereo baseline and render lease cancellation (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER94-STEREO-LEASE-C860F3A3` (ITER94 independently verified during ITER95).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `c860f3a3d9257907082d06c2501b03cb9d1e195f`: actual XR recenter rejects unusable stereo baseline; native CPU and GPU scene lease admissions recheck cancellation.
+- **Exact CI:** Public 48177344061, native 48177344302, Windows game/package 48177344111 SUCCESS; artifact 16228245933 (25032367 bytes, sha256:10f12dfd1c167c960c523b5fae818a353f3e8af223850fff6f05ab6d19f9b2ad), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3051** + distinct verified ITER94 **+1** = cumulative **3052**. AI 1 unchanged.
+
+
 ## AI 2 Daytona native camera cadence and held wheel movement (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER93-CAMERA-CADENCE-WHEEL-D522D25E` (ITER93 independently verified during ITER94).

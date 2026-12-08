@@ -1,3 +1,11 @@
+## AI 2 Daytona camera terminal repair and cross-trace links (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER83-CAMERA-DRIVE-75AE2723` (ITER83 independently verified during ITER84; includes ITER82 repair, not separately scored).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `75ae2723f3194f7708c7ac4cf420af43aaded1b7`: Windows CRLF fixture repair, validated camera parse and drive marker exact timestamp links in actual capture launcher.
+- **Exact CI:** Public 48051136780, native 48051136730, Windows game/package 48051136781 SUCCESS; artifact 16165670403 (25021062 bytes, sha256:982e527af0d8183dd4b3e5a3bcac44cc8820be47d0a5a4cdf662afa778e6a641). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3040** + distinct verified ITER83 **+1** = cumulative **3041**. AI 1 unchanged.
+
+
 ## AI 2 Daytona selected capability boundary and wheel capture agreement (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER81-CAPABILITY-WHEEL-9604FF05` (ITER81 independently verified during ITER82).

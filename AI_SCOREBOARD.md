@@ -1,3 +1,11 @@
+## AI 2 Daytona native camera cadence and held wheel movement (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER93-CAMERA-CADENCE-WHEEL-D522D25E` (ITER93 independently verified during ITER94).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `d522d25e6ae87bbd8662685e657b7d350cae36b9`: actual MAME camera sampling excludes obsolete parse starts from eligible cadence; actual DirectInput probe preserves genuine held-position evidence before later analog movement.
+- **Exact CI:** Public 48166656607, native 48166656522, Windows game/package 48166656596 SUCCESS; artifact 16223531721 (25031494 bytes, sha256:8fa20820238eff7c8c3aa28cfb4e107391d4ec5e80309c5e841b63779365d9cc), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3050** + distinct verified ITER93 **+1** = cumulative **3051**. AI 1 unchanged.
+
+
 ## AI 2 Daytona held wheel endpoint and XR pre-wait cancellation (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER92-HELD-ENDPOINT-XR-0A466DF3` (ITER92 independently verified during ITER93).

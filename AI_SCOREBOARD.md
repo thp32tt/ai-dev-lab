@@ -1,3 +1,11 @@
+## AI 2 Daytona selected capability boundary and wheel capture agreement (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER81-CAPABILITY-WHEEL-9604FF05` (ITER81 independently verified during ITER82).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `9604ff0529cea3185305e73ad347de1ba045a663`: selected input capability-change poll revocation and native/structural wheel metadata and exact identity agreement. One distinct fully gated achievement.
+- **Exact CI:** Public 48031030917, native 48031030982, Windows game/package 48031030960 SUCCESS; artifact 16156856048 (25013899 bytes, sha256:672de7ba7e7bd3addfa8542caebf12c8918b52d19a49aa7c0719a58bf29c7e21). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3039** + distinct verified ITER81 **+1** = cumulative **3040**. AI 1 unchanged.
+
+
 ## AI 2 Daytona overdue gear journal and drive evidence agreement (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER80-WHEEL-JOURNAL-0156C462` (ITER80 independently verified during ITER81).

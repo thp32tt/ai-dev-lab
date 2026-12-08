@@ -1,3 +1,11 @@
+## AI 2 Daytona bounded profile admission and early drive exit (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER78-PROFILE-DRIVE-F5738FD0` (ITER78 verified during ITER79/80).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `f5738fd006ed39048b6e59f95f562b640dacc661`: same-handle profile admission and terminal drive capture before start, with launcher native report. One distinct fully gated achievement.
+- **Exact CI:** Public 48003389071, native 48003389225, Windows game/package 48003389110 SUCCESS; artifact 16143396420 (25010844 bytes, sha256:5aeb6d7a63b2f5f82ff8a10c052b974148c60128fdea4ba4186414c7f9ea4272). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3037** + distinct verified ITER78 **+1** = cumulative **3038**. AI 1 unchanged.
+
+
 ## AI 2 Daytona startup cancellation and F11 destination (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER77-STARTUP-PATH-B38F2302` (ITER77 verified during ITER78).

@@ -1,3 +1,11 @@
+## AI 2 Daytona camera pause and XR lifecycle cancellation (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER86-PAUSE-XR-876B3346` (ITER86 independently verified during ITER87).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `876b334618dc5a2e6c37946cb9cf71b302f70bfc`: native camera capture pause/reset/resume lifecycle, XR menu image cache revocation and final projection/quad cancellation.
+- **Exact CI:** Public 48082953473, native 48082953369, Windows game/package 48082953325 SUCCESS; artifact 16179988546 (25027807 bytes, sha256:33a090a9c9d3857c32a79a4605a909af004511c6b40561673b03b7dd5935321a), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3043** + distinct verified ITER86 **+1** = cumulative **3044**. AI 1 unchanged.
+
+
 ## AI 2 Daytona capability loss and F11 file identity (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER85-CAPABILITY-SETTINGS-8BA657EB` (ITER85 independently verified during ITER86).

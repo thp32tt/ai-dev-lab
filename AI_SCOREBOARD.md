@@ -1,3 +1,11 @@
+## AI 2 Daytona complete geometry ownership (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER72-GEOMETRY-TICKET-28587C3C` (ITER72 verified during ITER73).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `28587c3ca178b154cf1c46ceffe4c6f18fcca491`: complete clipped/preclip geometry parse ownership, terminal incomplete rejection, bounded actual admission cadence. One distinct fully gated achievement.
+- **Exact CI:** Public 47955511873, native 47955511881, Windows game/package 47955511855 SUCCESS; artifact 16122796250 (25030501 bytes, sha256:4989588db91cf6f20ca4b84fa2b1281a4189cf17bee6e2377cd5eab0c8fa0f57). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3031** + distinct verified ITER72 **+1** = cumulative **3032**. AI 1 unchanged.
+
+
 ## AI 2 Daytona capture epoch boundary (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER71-CAPTURE-EPOCH-967E78CB` (ITER71 verified during ITER72).

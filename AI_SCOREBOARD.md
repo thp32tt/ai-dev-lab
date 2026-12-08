@@ -1,3 +1,11 @@
+## AI 2 Daytona geometry deadline and camera linkage (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER73-GEOMETRY-DEADLINE-B5713323` (ITER73 verified during ITER74).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `b571332368462c1a2adc0f738cafaab791677dcc`: original geometry deadline through publication and same-parse camera screen linkage. One distinct fully gated achievement.
+- **Exact CI:** Public 47963827279, native 47963827261, Windows game/package 47963827513 SUCCESS; artifact 16127235932 (25032247 bytes, sha256:45badcb3015dd50e7c1c6c45c936c880b773b94ffd83baa49edb4fad23d3896a). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3032** + distinct verified ITER73 **+1** = cumulative **3033**. AI 1 unchanged.
+
+
 ## AI 2 Daytona complete geometry ownership (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER72-GEOMETRY-TICKET-28587C3C` (ITER72 verified during ITER73).

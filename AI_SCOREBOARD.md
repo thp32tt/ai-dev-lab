@@ -1,3 +1,11 @@
+## AI 2 Daytona digital edge endpoint and XR acquisition cancellation (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER88-EDGE-XR-94F89E6D` (ITER88 independently verified during ITER89).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `94f89e6dd493d31bff1ac00cc16f863f2bd212c3`: native selected wheel probe retains coalesced analog endpoint before real digital transition, and native XR eye acquisition rechecks stop after scene lease mutex.
+- **Exact CI:** Public 48107472588, native 48107472647, Windows game/package 48107472595 SUCCESS; artifact 16192555994 (25028608 bytes, sha256:cda30eabccf1562048b0f7413696c9e3df99b2d415f658a566dc7a50cf9884f1), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3045** + distinct verified ITER88 **+1** = cumulative **3046**. AI 1 unchanged.
+
+
 ## AI 2 Daytona camera chronology and GPU pair cancellation (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER87-CHRONOLOGY-XR-5DC8A14D` (ITER87 independently verified during ITER88).

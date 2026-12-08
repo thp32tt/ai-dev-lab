@@ -1,3 +1,11 @@
+## AI 2 Daytona capability loss and F11 file identity (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER85-CAPABILITY-SETTINGS-8BA657EB` (ITER85 independently verified during ITER86).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `8ba657eb266e85ff18131c32175f9a59d5a1face`: actual selected DirectInput diagnostic capability boundary and F11 same-byte file replacement identity fencing.
+- **Exact CI:** Public 48071770788, native 48071770783, Windows game/package 48071770801 SUCCESS; artifact 16175130263 (25027358 bytes, sha256:0d4f9a8e55ce41444c92c1c08091fcecbb5169b4eee2c5153dd21c65004b8fd1). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3042** + distinct verified ITER85 **+1** = cumulative **3043**. AI 1 unchanged.
+
+
 ## AI 2 Daytona linked raw callbacks and coalesced wheel endpoint (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER84-RAW-ENDPOINT-6DEFCEBC` (ITER84 independently verified during ITER85).

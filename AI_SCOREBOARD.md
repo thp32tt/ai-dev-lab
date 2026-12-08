@@ -1,3 +1,11 @@
+## AI 2 Daytona XR exit cancellation and F11 settings (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER76-XR-CANCEL-C6CBCECE` (ITER76 verified during ITER77).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `c6cbceceb6f7a335380e8cff691407ec85753420`: machine exit cancellation for calibrated/menu-only XR, F11 settings validation and CRLF preservation. One distinct fully gated achievement.
+- **Exact CI:** Public 47987536014, native 47987536013, Windows game/package 47987536041 SUCCESS; artifact 16137110720 (25035558 bytes, sha256:ab4e5aa5760d67c6de7dcd3ef8b1441c61adaa3699a85a1c7c43506e2ee8f996). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3035** + distinct verified ITER76 **+1** = cumulative **3036**. AI 1 unchanged.
+
+
 ## AI 2 Daytona terminal machine exit (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER75-TERMINAL-EXIT-8A7CD652` (ITER75 verified during ITER76).

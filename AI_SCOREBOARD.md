@@ -1,3 +1,11 @@
+## AI 2 Daytona native End and owner shutdown revocation (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER89-END-XR-A2DC5C20` (ITER89 independently verified during ITER90).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `a2dc5c204087171890acfadb41cafabaef0a484c`: native XR End preserves historical result while revoking stale Ready/control admission, and runtime owner revokes scene on post-frame stop.
+- **Exact CI:** Public 48119484226, native 48119484275, Windows game/package 48119484272 SUCCESS; artifact 16197665812 (25029139 bytes, sha256:6c38695b27605c85442defed0263134a06bb05320a6b11e126fd5463a81515a9), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3046** + distinct verified ITER89 **+1** = cumulative **3047**. AI 1 unchanged.
+
+
 ## AI 2 Daytona digital edge endpoint and XR acquisition cancellation (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER88-EDGE-XR-94F89E6D` (ITER88 independently verified during ITER89).

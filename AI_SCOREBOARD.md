@@ -1,3 +1,11 @@
+## AI 2 Daytona startup cancellation and F11 destination (2026-12-08 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER77-STARTUP-PATH-B38F2302` (ITER77 verified during ITER78).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `b38f230279f94ec0eda629812d5f852e19886cff`: XR startup/READY cancellation and stable absolute F11 settings destination with temporary-file cleanup. One distinct fully gated achievement.
+- **Exact CI:** Public 47995484080, native 47995484030, Windows game/package 47995484039 SUCCESS; artifact 16139509259 (25043743 bytes, sha256:515a5c80a544bec03421c1dce25c53ef8d5a3033b18ff51be446666b45faafa5). ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3036** + distinct verified ITER77 **+1** = cumulative **3037**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR exit cancellation and F11 settings (2026-12-08 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER76-XR-CANCEL-C6CBCECE` (ITER76 verified during ITER77).

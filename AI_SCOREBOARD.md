@@ -1,3 +1,11 @@
+## AI 2 Daytona camera chronology and GPU pair cancellation (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER87-CHRONOLOGY-XR-5DC8A14D` (ITER87 independently verified during ITER88).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `5dc8a14d2fa1406f0b0201222f210f10ba43ded0`: actual native camera parse start/completion chronology and final stereo pair copy cancellation fence.
+- **Exact CI:** Public 48095002444, native 48095002445, Windows game/package 48095002501 SUCCESS; artifact 16184787298 (25028874 bytes, sha256:40588dba331b4a782ddc559490e12d47e656ce0ddcbbd45e73cdb5de42d9a9ab), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3044** + distinct verified ITER87 **+1** = cumulative **3045**. AI 1 unchanged.
+
+
 ## AI 2 Daytona camera pause and XR lifecycle cancellation (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER86-PAUSE-XR-876B3346` (ITER86 independently verified during ITER87).

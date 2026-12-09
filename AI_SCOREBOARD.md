@@ -1,3 +1,11 @@
+## AI 2 Daytona XR view structure and direct gear calibration (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER103-XR-VIEW-DIRECT-GEAR-283076CC` (ITER103 independently verified during ITER104).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `283076cc425b17f25d19286b7904f41cbbdb9a7a`: native XR view/space tag and raw pose admission, selected wheel per-segment rearm diagnostics and actual exclusive direct gear calibration mapping.
+- **Exact CI:** Public 48253216329, native 48253216435, Windows game/package 48253216416 SUCCESS; artifact 16261725951 (25048873 bytes, sha256:e9c0788abc3708ae1675a449a27be59e5bef7a2fc7c320673f6e23fffddd55b1), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3060** + distinct verified ITER103 **+1** = cumulative **3061**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR startup cancellation and individual wheel rearm evidence (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER102-XR-CANCEL-REARM-B55BBDB0` (ITER102 independently verified during ITER103).

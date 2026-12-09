@@ -1,3 +1,11 @@
+## AI 2 Daytona final producer capture fence and callback extent (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER114-CAPTURE-LAST-C27D0055` (ITER114 independently verified during ITER115).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `c27d00556a5b3e712ed6741a97d60b850623f407`: actual MAME final capture ownership recheck before ABI and shipped last callback offsets.
+- **Exact CI:** Public 48375226734, native 48375226683, Windows game/package 48375226662 SUCCESS; artifact 16322899535 (25067686 bytes, sha256:e6d597cfe16fc8a95f9cd1c07a5335ab55e0b13f737492f4fbfc6c6ed88204d5), artifact head matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3070** + distinct verified ITER114 **+1** = cumulative **3071**. AI 1 unchanged.
+
+
 ## AI 2 Daytona repaired producer admission and callback chronology (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER113-REPAIRED-GATE-367209AF` (combined ITER112/113 achievement independently verified during ITER114; failed predecessor and repair not separately scored).

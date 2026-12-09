@@ -1,3 +1,11 @@
+## AI 2 Daytona XR frame chronology and wheel gear segment evidence (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER108-XR-TIMELINE-GEAR-5C487FC4` (ITER108 independently verified during ITER109).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `5c487fc4e59901d7c0d9a906170af24f889a1f0d`: shared native game/menu/drain frame timeline, recenter time admission and per-segment wheel gear evidence.
+- **Exact CI:** Public 48303023531, native 48303023582, Windows game/package 48303023399 SUCCESS; artifact 16285864243 (25057426 bytes, sha256:23620ba3809579ffcd7a30e35cdbd029d266b5dc41f87ea83fe8d904d8d3de05), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3065** + distinct verified ITER108 **+1** = cumulative **3066**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR running-state consistency and wheel observation times (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER107-XR-RUNNING-WHEEL-TIME-13813579` (ITER107 independently verified during ITER108).

@@ -1,3 +1,11 @@
+## AI 2 Daytona bounded ABI import and paired callback endpoints (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER117-BOUND-IMPORT-PAIR-A2A9507A` (ITER117 independently verified during ITER118).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `a2a9507ac71523c92642e489bd62a58307591484`: actual receiving ABI chunked cancellation and shipped joint command callback endpoint evidence.
+- **Exact CI:** Public 48410388988, native 48410388910, Windows game/package 48410388935 SUCCESS; artifact 16340956472 (25074865 bytes, sha256:b0c5925294454fff717c6e5f58ad4177efc99693417fdca060c5ad9de7c165c1), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3073** + distinct verified ITER117 **+1** = cumulative **3074**. AI 1 unchanged.
+
+
 ## AI 2 Daytona mailbox ownership and callback endpoints (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER116-LEASE-ENDPOINT-5616CE55` (ITER116 independently verified during ITER117).

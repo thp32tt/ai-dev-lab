@@ -1,3 +1,11 @@
+## AI 2 Daytona mailbox ownership and callback endpoints (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER116-LEASE-ENDPOINT-5616CE55` (ITER116 independently verified during ITER117).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `5616ce55a9bfacd1c360658ef4064a2688f182f1`: receiving import timeline admission, mailbox-owned scene lease checks and shipped first/last raw command callback histograms.
+- **Exact CI:** Public 48399195723, native 48399195799, Windows game/package 48399195798 SUCCESS; artifact 16334187741 (25072793 bytes, sha256:c2bd5d19020bf79bcd70a2527d6e747b418d9ea5566ed77ab19796dbf6044e50), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3072** + distinct verified ITER116 **+1** = cumulative **3073**. AI 1 unchanged.
+
+
 ## AI 2 Daytona receiving timeline fence and callback transitions (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER115-RECEIVE-TRANSITIONS-F76EBEDE` (ITER115 independently verified during ITER116).

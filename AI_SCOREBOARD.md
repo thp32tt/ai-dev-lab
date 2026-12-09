@@ -1,3 +1,11 @@
+## AI 2 Daytona XR frame state and paddle calibration (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER104-XR-FRAME-PADDLE-78BA718B` (ITER104 independently verified during ITER105).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `78ba718bf8a5ffbe531205b95363f45da829241a`: actual XR malformed frame-state rejection across game/menu/drain, exclusive paddle assertion and joint release observation in the actual calibration mapper.
+- **Exact CI:** Public 48262610036, native 48262609950, Windows game/package 48262610076 SUCCESS; artifact 16265433678 (25050152 bytes, sha256:09f218f657ff2fdf822a475e59a1bcd81d1b1b13be1585290cda175b14b3221f), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3061** + distinct verified ITER104 **+1** = cumulative **3062**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR view structure and direct gear calibration (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER103-XR-VIEW-DIRECT-GEAR-283076CC` (ITER103 independently verified during ITER104).

@@ -1,3 +1,11 @@
+## AI 2 Daytona XR startup/drain and selected steering actuator declaration (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER97-XR-FFB-STEERING-7694E8BA` (ITER97 independently verified during ITER98).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `7694e8ba46d9ccc0c39909950b040582541bb095`: actual startup and exit drain graphics lifetime, selected steering axis declaration via pinned DirectInput configure and strict launcher correlation.
+- **Exact CI:** Public 48206601380, native 48206601326, Windows game/package 48206601383 SUCCESS; artifact 16239899228 (25035374 bytes, sha256:c7be98010866383c7f5ffced1fef3b37fcbe8de86edbd7ded043bdf29adf2c7c), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3054** + distinct verified ITER97 **+1** = cumulative **3055**. AI 1 unchanged.
+
+
 ## AI 2 Daytona menu scene lease and camera source admission (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER96-MENU-LEASE-CAMERA-748501C8` (ITER96 independently verified during ITER97).

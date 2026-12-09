@@ -1,3 +1,11 @@
+## AI 2 Daytona bounded stereo staging and command occurrence index (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER118-STEREO-OCCURRENCE-39C9F238` (ITER118 independently verified during ITER119).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `39c9f238b38e45028c2b0b0d1db4d4edbc8c2eb2`: bounded real stereo snapshot copies and shipped original command occurrence row index.
+- **Exact CI:** Public 48421238343, native 48421238326, Windows game/package 48421238334 SUCCESS; artifact 16344761645 (25076640 bytes, sha256:eaaea29e5a8f2aee3dda71508eab603ddac7da4d0a7890218b128250e6faa34f), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3074** + distinct verified ITER118 **+1** = cumulative **3075**. AI 1 unchanged.
+
+
 ## AI 2 Daytona bounded ABI import and paired callback endpoints (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER117-BOUND-IMPORT-PAIR-A2A9507A` (ITER117 independently verified during ITER118).

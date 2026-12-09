@@ -1,3 +1,11 @@
+## AI 2 Daytona selected steering binding and XR predicted rate (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER98-SELECTED-RATE-D49ED299` (ITER98 independently verified during ITER99).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `d49ed299bd849e2c0d17d9bb8c264c3037df9ae0`: native selected profile descriptor and launcher exact steering binding; native F11 game and menu-only runtime predicted period display/cache.
+- **Exact CI:** Public 48214308557, native 48214308525, Windows game/package 48214308540 SUCCESS; artifact 16243154861 (25038735 bytes, sha256:5c18dfedcd9088f69158e804868311cb7010eb65dc9867887a4be4c95391c2f9), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3055** + distinct verified ITER98 **+1** = cumulative **3056**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR startup/drain and selected steering actuator declaration (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER97-XR-FFB-STEERING-7694E8BA` (ITER97 independently verified during ITER98).

@@ -1,3 +1,11 @@
+## AI 2 Daytona XR focus cancellation and wheel ADC segment ranges (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER106-XR-FOCUS-ADC-CCE6A216` (ITER106 independently verified during ITER107).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `cce6a21689218cfc7a8e8dc5472f376df870873b`: actual XR control boundary stop cancellation and production wheel calibrator per-segment mapped ADC ranges.
+- **Exact CI:** Public 48282562963, native 48282562956, Windows game/package 48282562895 SUCCESS; artifact 16273827377 (25054080 bytes, sha256:f555aabe4445eaec7e21ca5fe7d1397642f3f9377dcf6c22b22d5c0affedd4fa), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3063** + distinct verified ITER106 **+1** = cumulative **3064**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR metadata/event admission and wheel gap calibration (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER105-XR-METADATA-WHEEL-GAP-AD02E5AF` (ITER105 independently verified during ITER106).

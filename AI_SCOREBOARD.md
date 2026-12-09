@@ -1,3 +1,11 @@
+## AI 2 Daytona menu scene lease and camera source admission (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER96-MENU-LEASE-CAMERA-748501C8` (ITER96 independently verified during ITER97).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `748501c8e27c2fc5f79930efedc10de093ef3a0b`: actual previous-frame F11 control admission retains the original scene lease; camera sampling shares native scene source validator.
+- **Exact CI:** Public 48197057006, native 48197057114, Windows game/package 48197056986 SUCCESS; artifact 16235752210 (25033786 bytes, sha256:a3a4baf62d7f137bfe4a34691312e592b6ff5340fe3dea890197488c62c1c1ea), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3053** + distinct verified ITER96 **+1** = cumulative **3054**. AI 1 unchanged.
+
+
 ## AI 2 Daytona native EndFrame scene and graphics lifetime (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER95-END-LIFETIME-C2F8F165` (ITER95 independently verified during ITER96).

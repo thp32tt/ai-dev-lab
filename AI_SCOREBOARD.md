@@ -1,3 +1,11 @@
+## AI 2 Daytona XR session event chronology and wheel segment capabilities (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER109-XR-EVENT-CAPABILITIES-BDEAD477` (ITER109 independently verified during ITER110).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `bdead477ab30b69cc3d483b4e94954828a6cf346`: native XR session event chronology admission and shipped calibrator segment capability/paddle-release evidence.
+- **Exact CI:** Public 48313600262, native 48313600403, Windows game/package 48313600332 SUCCESS; artifact 16293856167 (25058297 bytes, sha256:4f3477cdb42fcb0bdd06b84f2de9de8c6a0711726f04be0d8fbda354c6e725fd), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3066** + distinct verified ITER109 **+1** = cumulative **3067**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR frame chronology and wheel gear segment evidence (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER108-XR-TIMELINE-GEAR-5C487FC4` (ITER108 independently verified during ITER109).

@@ -1,3 +1,11 @@
+## AI 2 Daytona XR startup cancellation and individual wheel rearm evidence (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER102-XR-CANCEL-REARM-B55BBDB0` (ITER102 independently verified during ITER103).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `b55bbdb0cc32429c76d5dd790bf38d9759976ca2`: actual native graphics/eye/menu startup cancellation and independent per-control selected wheel rearm rejection counts.
+- **Exact CI:** Public 48244738865, native 48244738975, Windows game/package 48244738902 SUCCESS; artifact 16257505973 (25045408 bytes, sha256:141f640154f74a058e0bed7f3409d7f030b27d67a90f4d2d4338c60423f60b75), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3059** + distinct verified ITER102 **+1** = cumulative **3060**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR startup ownership and wheel rearm diagnostics (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER101-XR-STARTUP-REARM-3BA2D4F8` (ITER101 independently verified during ITER102).

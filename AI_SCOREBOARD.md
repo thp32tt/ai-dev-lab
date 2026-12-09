@@ -1,3 +1,11 @@
+## AI 2 Daytona XR target ownership and selected wheel rearm (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER100-XR-ALIAS-REARM-D2E26C04` (ITER100 independently verified during ITER101).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `d2e26c04b06173f7542ff6599f031723b329a8e6`: actual XR menu/eye alias rejection, sealed selected wheel first-poll rearm CLI and launcher evidence.
+- **Exact CI:** Public 48229438246, native 48229438259, Windows game/package 48229438317 SUCCESS; artifact 16251516373 (25043048 bytes, sha256:bbed75ee12b264c8c1ca0796e7c80b5c9cd7276ae7f0d5aabc7227df7887625b), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3057** + distinct verified ITER100 **+1** = cumulative **3058**. AI 1 unchanged.
+
+
 ## AI 2 Daytona FFB native declarations and stereo gap status (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER99-FFB-GAP-5970C8CE` (ITER99 independently verified during ITER100).

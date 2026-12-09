@@ -1,3 +1,11 @@
+## AI 2 Daytona XR running-state consistency and wheel observation times (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER107-XR-RUNNING-WHEEL-TIME-13813579` (ITER107 independently verified during ITER108).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `13813579defead52fef20cf4ac950adc30c67291`: production XR session state/running admission and failure revocation; selected wheel segment observation timestamps.
+- **Exact CI:** Public 48292573203, native 48292573238, Windows game/package 48292573063 SUCCESS; artifact 16282011150 (25055074 bytes, sha256:8dbe62b5eb2bb4844b5926fd7b4eb9fe0e832155ebd3dbf79f4b5534462cc5ea), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3064** + distinct verified ITER107 **+1** = cumulative **3065**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR focus cancellation and wheel ADC segment ranges (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER106-XR-FOCUS-ADC-CCE6A216` (ITER106 independently verified during ITER107).

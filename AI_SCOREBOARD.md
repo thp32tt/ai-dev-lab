@@ -1,3 +1,11 @@
+## AI 2 Daytona XR metadata/event admission and wheel gap calibration (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER105-XR-METADATA-WHEEL-GAP-AD02E5AF` (ITER105 independently verified during ITER106).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `ad02e5afa066c600ca285e001f714cf2a5aa0376`: native startup metadata, event envelope/session state admission and production calibration segment boundary across provider gaps.
+- **Exact CI:** Public 48272344554, native 48272344483, Windows game/package 48272344629 SUCCESS; artifact 16269078623 (25052867 bytes, sha256:24578eb0fed08d0bf98ca11b69cc1ccf8c944d6aafeedca4ea5bb68500f15fe1), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3062** + distinct verified ITER105 **+1** = cumulative **3063**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR frame state and paddle calibration (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER104-XR-FRAME-PADDLE-78BA718B` (ITER104 independently verified during ITER105).

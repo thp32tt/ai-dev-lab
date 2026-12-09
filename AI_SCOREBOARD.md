@@ -1,3 +1,11 @@
+## AI 2 Daytona FFB native declarations and stereo gap status (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER99-FFB-GAP-5970C8CE` (ITER99 independently verified during ITER100).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `5970c8ce92561080eded3afc72dbe1e5aefbfd8a`: actual launcher checks DirectInput axis offsets and capability/actuator flags; actual game F11 distinguishes unsupported stereo gap from tracking loss.
+- **Exact CI:** Public 48222347142, native 48222344938, Windows game/package 48222345206 SUCCESS; artifact 16247995464 (25039929 bytes, sha256:644465ebd24e21d2391889438f7efcf974882f32235e63d3e8abad729f23e818), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3056** + distinct verified ITER99 **+1** = cumulative **3057**. AI 1 unchanged.
+
+
 ## AI 2 Daytona selected steering binding and XR predicted rate (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER98-SELECTED-RATE-D49ED299` (ITER98 independently verified during ITER99).

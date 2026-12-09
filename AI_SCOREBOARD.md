@@ -1,3 +1,11 @@
+## AI 2 Daytona receiving timeline fence and callback transitions (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER115-RECEIVE-TRANSITIONS-F76EBEDE` (ITER115 independently verified during ITER116).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `f76ebede482746bbc3f1da166a9de8ab73d355e1`: actual DLL pre-import receiving timeline fence and shipped command callback transition histogram.
+- **Exact CI:** Public 48387228087, native 48387228129, Windows game/package 48387228032 SUCCESS; artifact 16327834600 (25070478 bytes, sha256:a3ce9829e61a985e9fb5f1f89a1c4f8172cac8ca7ed72ca9c8c36dfdb299514d), artifact head matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3071** + distinct verified ITER115 **+1** = cumulative **3072**. AI 1 unchanged.
+
+
 ## AI 2 Daytona final producer capture fence and callback extent (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER114-CAPTURE-LAST-C27D0055` (ITER114 independently verified during ITER115).

@@ -1,3 +1,11 @@
+## AI 2 Daytona producer epoch fence and command callback evidence (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER111-PRODUCER-COMMAND-59AA1C98` (ITER111 independently verified during ITER112).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `59aa1c982976bd173a47a65db0e035b8e973ae44`: MAME producer retired epoch rejection and shipped raw command callback ranges.
+- **Exact CI:** Public 48337609382, native 48337609380, Windows game/package 48337609443 SUCCESS; artifact 16304700322 (25061505 bytes, sha256:6d770781a67692b829372de5a29bb7438bf1d05429f821d0e53e6cbfc1c84cb3), artifact head matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3068** + distinct verified ITER111 **+1** = cumulative **3069**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR READY device admission and raw wheel axis ranges (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER110-XR-READY-RAW-AXIS-84671E1A` (ITER110 independently verified during ITER111).

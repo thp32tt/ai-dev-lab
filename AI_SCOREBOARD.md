@@ -1,3 +1,11 @@
+## AI 2 Daytona repaired producer admission and callback chronology (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER113-REPAIRED-GATE-367209AF` (combined ITER112/113 achievement independently verified during ITER114; failed predecessor and repair not separately scored).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `367209af68660ade34018e01020c7b2f4bba500b`: actual MAME producer session observation, final status fence, corrected native caller gate and shipped first callback offsets.
+- **Exact CI:** Public 48362794973, native 48362794981, Windows game/package 48362795172 SUCCESS; artifact 16314788538 (25066089 bytes, sha256:e4f6ae1f687a18832d9da05e78116955f0b061926d5322892b8a8e5606df5b05), artifact head matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3069** + distinct verified combined ITER112/113 **+1** = cumulative **3070**. AI 1 unchanged.
+
+
 ## AI 2 Daytona producer epoch fence and command callback evidence (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER111-PRODUCER-COMMAND-59AA1C98` (ITER111 independently verified during ITER112).

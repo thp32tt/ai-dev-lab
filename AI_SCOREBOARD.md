@@ -1,3 +1,11 @@
+## AI 2 Daytona native EndFrame scene and graphics lifetime (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER95-END-LIFETIME-C2F8F165` (ITER95 independently verified during ITER96).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `c2f8f1657b2ee79982f3a6aba17d4679da4ed3ef`: actual game XR EndFrame retires expired scene/control evidence; game and menu-only owners detect graphics loss during native End.
+- **Exact CI:** Public 48187854590, native 48187854694, Windows game/package 48187854457 SUCCESS; artifact 16231244310 (25032814 bytes, sha256:d557ce1a70681df66a3290350d27cf6414a41f86bc7206995dead5c7b6166093), artifact head SHA matched. ROM play and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3052** + distinct verified ITER95 **+1** = cumulative **3053**. AI 1 unchanged.
+
+
 ## AI 2 Daytona stereo baseline and render lease cancellation (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER94-STEREO-LEASE-C860F3A3` (ITER94 independently verified during ITER95).

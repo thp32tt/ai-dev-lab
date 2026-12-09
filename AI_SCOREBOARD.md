@@ -1,3 +1,11 @@
+## AI 2 Daytona XR READY device admission and raw wheel axis ranges (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER110-XR-READY-RAW-AXIS-84671E1A` (ITER110 independently verified during ITER111).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `84671e1a3d0c9287e55f73838b6354300c36af8f`: native XR pre-begin device health/stop admission and shipped wheel calibration raw axis segment ranges.
+- **Exact CI:** Public 48325487460, native 48325487584, Windows game/package 48325487440 SUCCESS; artifact 16298607994 (25059518 bytes, sha256:682931bd4a0f34655fbaf0612eff58602ab4ee926c92817ff8838caed4555454), artifact head matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3067** + distinct verified ITER110 **+1** = cumulative **3068**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR session event chronology and wheel segment capabilities (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER109-XR-EVENT-CAPABILITIES-BDEAD477` (ITER109 independently verified during ITER110).

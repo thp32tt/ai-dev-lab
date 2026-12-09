@@ -1,3 +1,11 @@
+## AI 2 Daytona XR startup ownership and wheel rearm diagnostics (2026-12-09 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER101-XR-STARTUP-REARM-3BA2D4F8` (ITER101 independently verified during ITER102).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `3ba2d4f8b431ac902254a520f76a84474b59bb51`: exact XR creation/borrowed-handle admission and actual selected wheel first-poll mapping vs optional rearm rejection.
+- **Exact CI:** Public 48236900072, native 48236899982, Windows game/package 48236900069 SUCCESS; artifact 16252674578 (25044033 bytes, sha256:87c648b4045c434a5ca0619ec24864bebdc175f037d4c5d36c7fb5d9f0e3e002), artifact head SHA matched. ROM play and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3058** + distinct verified ITER101 **+1** = cumulative **3059**. AI 1 unchanged.
+
+
 ## AI 2 Daytona XR target ownership and selected wheel rearm (2026-12-09 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER100-XR-ALIAS-REARM-D2E26C04` (ITER100 independently verified during ITER101).

@@ -1,3 +1,11 @@
+## AI 2 Daytona shared tracking transform and depth envelope (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER130-TRACKING-DEPTH-DEA1BCE3` (ITER130 independently verified during ITER131).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `dea1bce3629c984d95504bfa4910218c4cfed184`: actual live signed tracking-space transform, atomic projection and packaged camera depth-envelope diagnostic.
+- **Exact CI:** Public 48526172627, native 48526172790, Windows game/package 48526172744 SUCCESS; artifact 16400065425 (25096504 bytes, sha256:3f94835e7605610d6ab800c0048bac56f35939711d64914b8e5863808d85e78a), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no physical calibration or torque claim.
+- **AI 2 calculation:** previous confirmed **3085** + distinct verified ITER130 **+1** = cumulative **3086**. AI 1 unchanged.
+
+
 ## AI 2 Daytona private stereo stencil scratch and tile preflight (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER129-PRIVATE-STENCIL-1FB04135` (ITER129 independently verified during ITER130).

@@ -1,3 +1,11 @@
+## AI 2 Daytona original publication ticket and command cabinet observations (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER125-PUBLICATION-CABINET-BEFORE-F6EF0225` (ITER125 independently verified during ITER126).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `f6ef02251a198ebfe2b8c3437154fddbca662353`: actual original MAME publication ticket across scene staging, shipped prior cabinet observations per original command.
+- **Exact CI:** Public 48480666110, native 48480666016, Windows game/package 48480666182 SUCCESS; artifact 16371895557 (25082803 bytes, sha256:e3c2e1023479e2100558801b8e276a192038d5ddcbf747444ae893dc3d5ef81c), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3080** + distinct verified ITER125 **+1** = cumulative **3081**. AI 1 unchanged.
+
+
 ## AI 2 Daytona preclip parse revocation and cabinet offsets (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER124-PRECLIP-CABINET-OFFSET-F6D06CDC` (ITER124 independently verified during ITER125).

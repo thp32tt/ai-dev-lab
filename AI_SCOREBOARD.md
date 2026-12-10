@@ -1,3 +1,11 @@
+## AI 2 Daytona scene staging deadline and cabinet occurrence evidence (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER123-PRECLIP-SCENE-E3252B13` (ITER123 independently verified during ITER124).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `e3252b1308e7857e49ef58753baff5aeb08a0458`: actual native screen-update scene staging ownership/deadline and shipped cabinet occurrence rows.
+- **Exact CI:** Public 48465402325, native 48465402312, Windows game/package 48465402304 SUCCESS; artifact 16363764074 (25082069 bytes, sha256:ce0ef77808e70f6a921007ce440f3b296afe50508d910359251d8c99ddf21866), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3078** + distinct verified ITER123 **+1** = cumulative **3079**. AI 1 unchanged.
+
+
 ## AI 2 Daytona final capture confirmation and occurrence offsets (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER122-FINAL-OFFSETS-03D94ED1` (ITER122 independently verified during ITER123).

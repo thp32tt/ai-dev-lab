@@ -1,3 +1,11 @@
+## AI 2 Daytona native calibration rejection and repaired producer gate (2026-12-11 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER140-REPAIRED-ADC-EAE89255` (ITER139/140 combined, independently verified during ITER141; failed ITER139 not separately scored).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `eae892557bca6f73323878c65e58b04130f9830a`: native calibration rejection lease, actual generated MAME ADC and lifecycle ordering, bounded ADC evidence sets, WARP rejection-cache regression.
+- **Exact CI:** Public 48641509206, native 48641509198, Windows game/package 48641509163 SUCCESS; artifact 16455753593 (25151536 bytes, sha256:8d54d63c7c1a2cb81538699397f2e057470199a522f0af960a33f40f22bd07c1), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3093** + distinct verified combined ITER139/140 **+1** = cumulative **3094**. AI 1 unchanged.
+
+
 ## AI 2 Daytona camera-free input diagnostics and native gear (2026-12-11 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER138-NATIVE-GEAR-9EDEB4FB` (ITER138 independently verified during ITER139).

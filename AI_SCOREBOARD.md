@@ -1,3 +1,11 @@
+## AI 2 Daytona repaired export revocation and occurrence edge timing (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER121-REPAIRED-EXPORT-2873B66B` (combined ITER120/121 verified during ITER122; no separate score for failed predecessor or repair).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `2873b66be07dfba389b540032f4aed96bf688aea`: actual producer export revocation checks and shipped command occurrence callback edge elapsed evidence.
+- **Exact CI:** Public 48449481999, native 48449482172, Windows game/package 48449481991 SUCCESS; artifact 16358001694 (25079560 bytes, sha256:a128faa1c5e64725c0fd0227e7036f6a37d4861093be2d1b5fd09e5fd8af60d9), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3076** + distinct verified combined ITER120/121 **+1** = cumulative **3077**. AI 1 unchanged.
+
+
 ## AI 2 Daytona incremental ABI export and per-occurrence callback rows (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER119-ABI-OCCURRENCE-AF168C27` (ITER119 independently verified during ITER120).

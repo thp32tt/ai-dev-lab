@@ -1,3 +1,11 @@
+## AI 2 Daytona committed gearbox evidence and diagnostic lease (2026-12-11 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER136-GEAR-LATCH-CE952035` (ITER136 independently verified during ITER137).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `ce952035c029c1bf9f8b1d4acc04c38df43a62c7`: actual committed gearbox callback telemetry ABI v3, independent gear expiry and packaged A3 decoding.
+- **Exact CI:** Public 48595186116, native 48595186026, Windows game/package 48595185982 SUCCESS; artifact 16432175958 (25140093 bytes, sha256:1dacb99ba4f6e4337126e0738d2f90691dccd04e8a0f5220d5c64ff200709f0b), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3090** + distinct verified ITER136 **+1** = cumulative **3091**. ITER135 failed gate and retry/status checks are not separately scored. AI 1 unchanged.
+
+
 ## AI 2 Daytona response comparison and loaded profile agreement (2026-12-11 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER134-RESPONSE-AGREEMENT-FEC2E1A0` (ITER134 independently verified during ITER135).

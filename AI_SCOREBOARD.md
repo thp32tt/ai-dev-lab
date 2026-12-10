@@ -1,3 +1,11 @@
+## AI 2 Daytona final capture confirmation and occurrence offsets (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER122-FINAL-OFFSETS-03D94ED1` (ITER122 independently verified during ITER123).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `03d94ed187da1ee7fb11b243ada38787bc1cf4f6`: actual final revoke-only capture confirmation and shipped per-occurrence command callback offsets.
+- **Exact CI:** Public 48457513042, native 48457513036, Windows game/package 48457513061 SUCCESS; artifact 16362450552 (25080257 bytes, sha256:cfc8e8b02e74711318c41ae5ef41eb9eeb43aa6c79a6a06e16f22a4f147f28fa), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3077** + distinct verified ITER122 **+1** = cumulative **3078**. AI 1 unchanged.
+
+
 ## AI 2 Daytona repaired export revocation and occurrence edge timing (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER121-REPAIRED-EXPORT-2873B66B` (combined ITER120/121 verified during ITER122; no separate score for failed predecessor or repair).

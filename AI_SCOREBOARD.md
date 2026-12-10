@@ -1,3 +1,11 @@
+## AI 2 Daytona marker input context and loss fencing (2026-12-11 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER142-MARKER-INPUT-A7022ABB` (ITER142 independently verified during ITER143).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `a7022abbd38e777eb233b281fb0e6d0a5fe7b678`: committed A3 loss/recovery fences, marker input context and native ADC chronology.
+- **Exact CI:** Public 48663812123, native 48663812291, Windows game/package 48663812113 SUCCESS; artifact 16467151189 (25159806 bytes, sha256:0cb509ddc5fc218a9dc612b3494f503f3139ea0f0cbdb1a4028e3b59d3995766), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3095** + distinct verified ITER142 **+1** = cumulative **3096**. AI 1 unchanged.
+
+
 ## AI 2 Daytona held cabinet callback and lifecycle evidence (2026-12-11 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER141-HELD-CABINET-B0D198F8` (ITER141 independently verified during ITER142).

@@ -1,3 +1,11 @@
+## AI 2 Daytona preclip parse revocation and cabinet offsets (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER124-PRECLIP-CABINET-OFFSET-F6D06CDC` (ITER124 independently verified during ITER125).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `f6d06cdc9463925a29e8bf28b785bd7da571098b`: actual MAME preclip staging revoke-only checks and shipped cabinet occurrence offsets.
+- **Exact CI:** Public 48473101432, native 48473101407, Windows game/package 48473101404 SUCCESS; artifact 16368256863 (25081675 bytes, sha256:634b3dbc2118abb3cf9c9049488107c2466117fed9ab132f018aad71bb401e27), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3079** + distinct verified ITER124 **+1** = cumulative **3080**. AI 1 unchanged.
+
+
 ## AI 2 Daytona scene staging deadline and cabinet occurrence evidence (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER123-PRECLIP-SCENE-E3252B13` (ITER123 independently verified during ITER124).

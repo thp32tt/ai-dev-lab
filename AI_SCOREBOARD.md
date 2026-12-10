@@ -1,3 +1,11 @@
+## AI 2 Daytona complete stereo preflight and ordered draw batching (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER128-STEREO-BATCH-A92569B0` (ITER128 independently verified during ITER129).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `a92569b006deb7fa6d507e2f4196b3c09c7fd0aa`: actual D3D11 complete two-eye preflight and bounded ordered geometry submission, plane admission and recovery regression.
+- **Exact CI:** Public 48505769350, native 48505769718, Windows game/package 48505769220 SUCCESS; artifact 16386600256 (25091668 bytes, sha256:33f697d6d6c27bd6ce26c28d39782b1f581b69569e8daec2eb2a062106c6092c), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no measured performance or torque claim.
+- **AI 2 calculation:** previous confirmed **3083** + distinct verified ITER128 **+1** = cumulative **3084**. AI 1 unchanged.
+
+
 ## AI 2 Daytona immutable board and tile resource reuse (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER127-IMMUTABLE-SRV-58F9F4AE` (ITER127 independently verified during ITER128).

@@ -1,3 +1,11 @@
+## AI 2 Daytona physical DirectInput provider lifetime and reconfiguration (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER126-DINPUT-PROVIDER-6F3CC278` (ITER126 independently verified during ITER127).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `6f3cc278193220740ac96c32727679d29290164b`: actual joystick provider init/exit fences, same-ID reconfiguration and native range evidence.
+- **Exact CI:** Public 48488774032, native 48488774134, Windows game/package 48488774051 SUCCESS; artifact 16375986575 (25085631 bytes, sha256:ce33d2cf6a9b6337d207a20c1aebcd9b815131009079c330d8c04ab0df892772), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3081** + distinct verified ITER126 **+1** = cumulative **3082**. AI 1 unchanged.
+
+
 ## AI 2 Daytona original publication ticket and command cabinet observations (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER125-PUBLICATION-CABINET-BEFORE-F6EF0225` (ITER125 independently verified during ITER126).

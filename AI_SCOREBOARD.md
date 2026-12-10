@@ -1,3 +1,11 @@
+## AI 2 Daytona coherent wheel snapshot and gear callback pairs (2026-12-11 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER137-WHEEL-COHERENCE-88EB01CE` (ITER137 independently verified during ITER138).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `88eb01ce6e3a427f99a1239efc6b2769799da219`: coherent selected ADC/gear snapshot under one generation lock; packaged adjacent A3 callback pair evidence.
+- **Exact CI:** Public 48605504469, native 48605504919, Windows game/package 48605504893 SUCCESS; artifact 16436822529 (25142643 bytes, sha256:a21c4bb35136defe082b23ca5459a6347b98d432b6650ec9ca9a6fbffaed7e1a), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3091** + distinct verified ITER137 **+1** = cumulative **3092**. AI 1 unchanged.
+
+
 ## AI 2 Daytona committed gearbox evidence and diagnostic lease (2026-12-11 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER136-GEAR-LATCH-CE952035` (ITER136 independently verified during ITER137).

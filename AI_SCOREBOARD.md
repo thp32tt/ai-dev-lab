@@ -1,3 +1,11 @@
+## AI 2 Daytona held cabinet callback and lifecycle evidence (2026-12-11 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER141-HELD-CABINET-B0D198F8` (ITER141 independently verified during ITER142).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `b0d198f82d46bc931b2ded0154c3ef7a10e21213`: actual held ADC/gear heartbeat and source fencing, command ADC sets, committed lifecycle visitor for invalid/nonfresh profiles.
+- **Exact CI:** Public 48653311156, native 48653311163, Windows game/package 48653311147 SUCCESS; artifact 16462193648 (25155434 bytes, sha256:2b2be7785921ddf575b69ca5d50f2638d76fc6a0018bb5e8961c79e3d5456873), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3094** + distinct verified ITER141 **+1** = cumulative **3095**. AI 1 unchanged.
+
+
 ## AI 2 Daytona native calibration rejection and repaired producer gate (2026-12-11 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER140-REPAIRED-ADC-EAE89255` (ITER139/140 combined, independently verified during ITER141; failed ITER139 not separately scored).

@@ -1,3 +1,11 @@
+## AI 2 Daytona camera-free input diagnostics and native gear (2026-12-11 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER138-NATIVE-GEAR-9EDEB4FB` (ITER138 independently verified during ITER139).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `9edeb4fb11641b2a346ea1a9643362f059b64495`: original game-owned wheel reader in VRMenu and native committed gear evidence with independent expiry.
+- **Exact CI:** Public 48617486375, native 48617486824, Windows game/package 48617486658 SUCCESS; artifact 16442580864 (25143568 bytes, sha256:81eb6579fe2c6652cf35fd97aabcc4dda92d8d18b9974a81c56933ff1813a619), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3092** + distinct verified ITER138 **+1** = cumulative **3093**. AI 1 unchanged.
+
+
 ## AI 2 Daytona coherent wheel snapshot and gear callback pairs (2026-12-11 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER137-WHEEL-COHERENCE-88EB01CE` (ITER137 independently verified during ITER138).

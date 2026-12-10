@@ -1,3 +1,11 @@
+## AI 2 Daytona calibrated response curves and non-destructive tuning (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER133-RESPONSE-D479FBDE` (ITER133 independently verified during ITER134).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `d479fbde1d1abd103e2f4a97ee6f8ddefbcac08d`: selected/native response curve mapping, dual neutral rearm, exclusive non-destructive tuning and binary CRLF preservation.
+- **Exact CI:** Public 48559185530, native 48559185337, Windows game/package 48559185950 SUCCESS; artifact 16415001211 (25114056 bytes, sha256:b16dd6552cf71bca00fbcc28ea13c826bcf05ef6e8ce9c0d1ebea6fd308bf56e), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3088** + distinct verified ITER133 **+1** = cumulative **3089**. AI 1 unchanged.
+
+
 ## AI 2 Daytona committed wheel admission and capture report (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER132-WHEEL-ADMISSION-BCDD15EC` (ITER132 independently verified during ITER133).

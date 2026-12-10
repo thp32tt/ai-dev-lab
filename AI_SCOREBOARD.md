@@ -1,3 +1,11 @@
+## AI 2 Daytona camera selection preflight and exclusive F11 metadata (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER131-F11-CAMERA-081DE803` (ITER131 independently verified during ITER132).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `081de8034a89a0e1954aa3fe4b98a7d9b640c9c6`: actual live stereo source-key preflight, typed rejection and exclusive F11 current source metadata admission without game-eye allocation.
+- **Exact CI:** Public 48537161467, native 48537161502, Windows game/package 48537161527 SUCCESS; artifact 16403811257 (25099384 bytes, sha256:e6bdd8db501424276a609c54191def748e5f363d1a96b69252043df39da74085), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3086** + distinct verified ITER131 **+1** = cumulative **3087**. AI 1 unchanged.
+
+
 ## AI 2 Daytona shared tracking transform and depth envelope (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER130-TRACKING-DEPTH-DEA1BCE3` (ITER130 independently verified during ITER131).

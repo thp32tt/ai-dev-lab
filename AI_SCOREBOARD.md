@@ -1,3 +1,11 @@
+## AI 2 Daytona response comparison and loaded profile agreement (2026-12-11 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER134-RESPONSE-AGREEMENT-FEC2E1A0` (ITER134 independently verified during ITER135).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `fec2e1a00bedca90af97b567bb7c032b9a26e293`: selected/native response comparison, actual profile loader descriptor and packaged capture agreement.
+- **Exact CI:** Public 48570744104, native 48570744267, Windows game/package 48570744454 SUCCESS; artifact 16420646809 (25125162 bytes, sha256:7ed71e7955e9321a854d7df615c2fe1c8de40c0300cbbe2eb8d769f8bc9bb9e2), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3089** + distinct verified ITER134 **+1** = cumulative **3090**. AI 1 unchanged.
+
+
 ## AI 2 Daytona calibrated response curves and non-destructive tuning (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER133-RESPONSE-D479FBDE` (ITER133 independently verified during ITER134).

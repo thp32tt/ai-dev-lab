@@ -1,3 +1,11 @@
+## AI 2 Daytona incremental ABI export and per-occurrence callback rows (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER119-ABI-OCCURRENCE-AF168C27` (ITER119 independently verified during ITER120).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `af168c2781669e533ee7e7ad9da91bba0cfee433`: incremental cancellable actual MAME ABI polygon export and shipped raw command occurrence callback row evidence.
+- **Exact CI:** Public 48431581025, native 48431580993, Windows game/package 48431580985 SUCCESS; artifact 16348334821 (25078176 bytes, sha256:d851708e8b92564bae7ca71d5580e349806e0be194560b3e51f3615e313a4ecc), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no torque.
+- **AI 2 calculation:** previous confirmed **3075** + distinct verified ITER119 **+1** = cumulative **3076**. AI 1 unchanged.
+
+
 ## AI 2 Daytona bounded stereo staging and command occurrence index (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER118-STEREO-OCCURRENCE-39C9F238` (ITER118 independently verified during ITER119).

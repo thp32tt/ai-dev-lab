@@ -1,3 +1,11 @@
+## AI 2 Daytona private stereo stencil scratch and tile preflight (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER129-PRIVATE-STENCIL-1FB04135` (ITER129 independently verified during ITER130).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `1fb04135ff9a2df7c7f3bc06836c7c34937688be`: actual D3D11 per-eye private depth/stencil scratch reuse, transactional resize and complete tile payload preflight.
+- **Exact CI:** Public 48515824704, native 48515824792, Windows game/package 48515824754 SUCCESS; artifact 16392836181 (25093134 bytes, sha256:5fb0fabd59f009b2569966373f0627546647de83d938bc2083db3452c587c87c), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no measured performance or torque claim.
+- **AI 2 calculation:** previous confirmed **3084** + distinct verified ITER129 **+1** = cumulative **3085**. AI 1 unchanged.
+
+
 ## AI 2 Daytona complete stereo preflight and ordered draw batching (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER128-STEREO-BATCH-A92569B0` (ITER128 independently verified during ITER129).

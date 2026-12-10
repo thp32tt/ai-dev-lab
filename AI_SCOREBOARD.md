@@ -1,3 +1,11 @@
+## AI 2 Daytona committed wheel admission and capture report (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER132-WHEEL-ADMISSION-BCDD15EC` (ITER132 independently verified during ITER133).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `bcdd15ec14d89f9738e4f05d8f025a3e330d0c11`: selected cabinet ADC/gear admission transitions, provider lifecycle precedence, joint rearm mask and packaged bounded capture report.
+- **Exact CI:** Public 48546999152, native 48546999186, Windows game/package 48546999259 SUCCESS; artifact 16407362764 (25101440 bytes, sha256:766fd1bb6b0ea4326f95dccf4c3dbb9ea20e79127ad6a5dd0d432a4ecb1ed511), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3087** + distinct verified ITER132 **+1** = cumulative **3088**. AI 1 unchanged.
+
+
 ## AI 2 Daytona camera selection preflight and exclusive F11 metadata (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER131-F11-CAMERA-081DE803` (ITER131 independently verified during ITER132).

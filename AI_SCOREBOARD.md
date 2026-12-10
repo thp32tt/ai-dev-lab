@@ -1,3 +1,11 @@
+## AI 2 Daytona immutable board and tile resource reuse (2026-12-10 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER127-IMMUTABLE-SRV-58F9F4AE` (ITER127 independently verified during ITER128).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `58f9f4ae6fb724ac59f7c7c7dc867fc77b300edb`: actual D3D11 immutable exact-byte material and independent plane SRV reuse with transactional admission and WARP regression.
+- **Exact CI:** Public 48496611019, native 48496610995, Windows game/package 48496610988 SUCCESS; artifact 16378957344 (25090109 bytes, sha256:1e70c13511b04c54f581c258069fb7d50392644a1e7fd939074de20efc94497d), artifact head matched. ROM gameplay and HMD/FFB UNTESTED; no measured performance or torque claim.
+- **AI 2 calculation:** previous confirmed **3082** + distinct verified ITER127 **+1** = cumulative **3083**. AI 1 unchanged.
+
+
 ## AI 2 Daytona physical DirectInput provider lifetime and reconfiguration (2026-12-10 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER126-DINPUT-PROVIDER-6F3CC278` (ITER126 independently verified during ITER127).

@@ -1,3 +1,11 @@
+## AI 2 Daytona selected generation callback fencing (2026-12-11 KST)
+
+- **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER143-GENERATION-1DE5830A` (ITER143 independently verified during ITER144).
+- **Source:** `thp32tt/Model2VR-tools@daytona-pcvr` `1de5830ae55a64b2d0f0c08a2595104b59e0b50e`: actual committed MAME generation boundaries, v5 timeline and generation-aware input and gear evidence.
+- **Exact CI:** Public 48673852414, native 48673852454, Windows game/package 48673852427 SUCCESS; artifact 16472045338 (25163360 bytes, sha256:027f6f47cc0ef6424b090d62350fc58beb5331ce1df0cdcfc5e7403c2de5d369), artifact head matched. ROM gameplay and HMD/FFB UNTESTED.
+- **AI 2 calculation:** previous confirmed **3096** + distinct verified ITER143 **+1** = cumulative **3097**. AI 1 unchanged.
+
+
 ## AI 2 Daytona marker input context and loss fencing (2026-12-11 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER142-MARKER-INPUT-A7022ABB` (ITER142 independently verified during ITER143).

@@ -1,3 +1,10 @@
+## AI 2 OutRun v0.03 field hotfix candidate (2026-12-11 KST)
+
+- **Unique RUN_KEY:** `QUEST-V003-FIELD-HOTFIX-20261211`; one coherent source/CI/package achievement. Superseded first candidate, CI repair, packaging and ledger are not separate scores.
+- **Source:** `thp32tt/OutRun2006Tweaks@vr-quest-cockpit-v2-v0.03-hotfix-20261211` `d215bf78d1b2376891b603c306c23750f7a2a624`: actual delayed-LOCAL menu anchor generation invalidation, tracked focus gate, exact same-group sky transition policy, scoped restoration, exception-filter optional diagnostics hardening.
+- **Exact CI:** Core 48692406723, General game+host/package 48692406659, Build 48692406671, HUD Inspector 48692406690 all SUCCESS. Hotfix artifact 16477777741; downloaded nested ZIP SHA256 `7a1b315fd1dc651d0bee22d70c569f26797a668386d1d1eedb40805bee686fa0`, exact source ID and both binaries/hashes verified. Public v0.03 unchanged, HMD `UNTESTED`, loading-crash root cause UNKNOWN.
+- **AI 2 calculation:** previous confirmed **3097** + distinct build-verified hotfix **+1** = cumulative **3098**. AI 1 unchanged.
+
 ## AI 2 Daytona selected generation callback fencing (2026-12-11 KST)
 
 - **Unique RUN_KEY:** `DAYTONA-PCVR-001-ITER143-GENERATION-1DE5830A` (ITER143 independently verified during ITER144).

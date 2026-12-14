@@ -182,3 +182,51 @@ for(let i=0;i<3;i++){
 }
 assert.equal(openingMenuRow(null),null);
 console.log('UW2 isolated standard F2 mask, exception gates and exact menu row boundaries PASS');
+
+assert.ok(app.includes('saveOpeningCheckpoint(')&&app.includes('loadOpeningCheckpoint('),
+ 'new-game saves must not go through the DOS-slot transaction');
+const {openingCheckpointKey,recordOpeningMove,readOpeningRoute,
+ saveOpeningCheckpoint,loadOpeningCheckpoint}=await import('../web/native-new-game-checkpoint.js');
+const {PortWalkingRuntime:Walking}=await import('../web/town.js');
+const keys=Array.from({length:6},(_,i)=>openingCheckpointKey(i));
+assert.equal(new Set(keys).size,6);
+assert(keys.every(k=>k.startsWith('uw2-web-opening-walk-v1-')));
+for(const id of [6,-1,'0',false,0.5,null])assert.throws(()=>openingCheckpointKey(id));
+const replayOwner=()=>{
+ const s=structuredClone(session);
+ s.townActors=[{slot:0,x:60,y:60,type:1,active:true}];
+ s.portState.playerY++;s.portState.mapY++;
+ return {session:s,runtime:new Walking(s,assets,doors),visitTicks:3,inputs:[]};
+};
+const walking=replayOwner();
+assert.equal(recordOpeningMove(walking,'up'),false,'door is not playable yet');
+assert.deepEqual(walking.inputs,[]);
+assert.equal(recordOpeningMove(walking,'north'),false);
+assert.equal(recordOpeningMove(walking,'down',()=>1),false);
+assert.equal(walking.session.portState.mapY,y+1);
+assert.equal(recordOpeningMove(walking,'down',()=>0.2),true);
+assert.equal(walking.session.townActors[0].x,61);
+assert.equal(recordOpeningMove(walking,'up',()=>0.2),true);
+assert.equal(walking.session.townActors[0].x,62);
+assert.equal(walking.inputs.length,2);
+assert(walking.inputs.every(t=>typeof t==='string'&&t.length===3));
+assert.equal(walking.session.portState.mapY,y+1);
+const payload={version:1,heroId:1,visitTicks:3,inputs:walking.inputs};
+const serialized=changes=>JSON.stringify({...payload,seal:'0'.repeat(64),...changes});
+assert.deepEqual(readOpeningRoute(serialized(),1).route,payload);
+assert.throws(()=>readOpeningRoute(serialized(),0));
+for(const raw of ['',null,'[]','{',' '.repeat(200000),serialized()+' ',serialized({money:99}),
+ serialized({version:0}),serialized({heroId:'1'}),serialized({visitTicks:5}),
+ serialized({inputs:[{}]}),serialized({inputs:['Q']}),serialized({inputs:['0'+'.'.repeat(99)]}),
+ serialized({inputs:Array(8193).fill('0')}),serialized({seal:'0'})])
+ assert.throws(()=>readOpeningRoute(raw,1));
+const prior=new Map([['uw2-web-native-checkpoint-choice-v1','sea'],['another','unchanged']]);
+let writes=0;
+const storage={getItem:key=>prior.get(key)??null,setItem(){writes++;}};
+await assert.rejects(loadOpeningCheckpoint({storage,heroId:1}));
+await assert.rejects(saveOpeningCheckpoint({storage,heroId:1,walk:walking}));
+prior.set(keys[1],serialized());
+await assert.rejects(loadOpeningCheckpoint({storage,heroId:1}));
+assert.equal(writes,0,'no synthetic, malformed or unverified world can be committed');
+assert.equal(prior.get('uw2-web-native-checkpoint-choice-v1'),'sea');
+console.log('UW2 separate source-replayed new-game checkpoints: movement journal and refusal cases PASS');

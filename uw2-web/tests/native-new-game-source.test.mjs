@@ -275,6 +275,8 @@ assert.equal(actions.filter(a=>Object.hasOwn(a,'load')).length,0);
 assert.equal(visits,1,'only a prompt actually presented reserves visit time');
 const {PortWalkingRuntime}=await import('../web/town.js');
 const {prepareNativeTownMovement,commitNativeTownMovement}=await import('../web/native-town-movement.js');
+const {recordOpeningMove}=await import('../web/native-new-game-checkpoint.js');
+scope.recordOpeningMove=(walk,dir)=>recordOpeningMove(walk,dir,()=>0.2);
 let released=0;
 Object.assign(scope,{
  prepareNativeTownMovement:opts=>prepareNativeTownMovement({...opts,rng:()=>0.2}),
@@ -286,7 +288,7 @@ Object.assign(scope,{
   session.portState.mapY++;session.portState.playerY++;
   session.scenarioSeed.flags=event.flags;
   session.dateTime.timeTick+=visitTicks;
-  return {session,runtime:new PortWalkingRuntime(session,portAssets,portDoors)};
+  return {session,runtime:new PortWalkingRuntime(session,portAssets,portDoors),inputs:[],visitTicks};
  }
 });
 scope.enterNativeNewGameSelect();scope.newGameHeroCursor=3;

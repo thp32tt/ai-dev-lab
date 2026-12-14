@@ -364,5 +364,5 @@ export function prepareOpeningWalk(stage,event,{portAssets,portDoors,visitTicks}
  check(exit.allowed&&Object.keys(expected).every(k=>expected[k]===exit.updates.portState[k])&&
        commitNativeTownBuildingExit(exit));
  verifiedReturns.delete(event);
- return {session,runtime};
+ return {session,runtime,visitTicks,inputs:[]};
 }

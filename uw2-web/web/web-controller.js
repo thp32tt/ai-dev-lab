@@ -22,6 +22,31 @@ const townDoorSelect=document.getElementById("town-door-select");
 const townDoorGo=document.getElementById("town-door-go");
 const townDoorStop=document.getElementById("town-door-stop");
 const townDoorFeedback=document.getElementById("town-door-feedback");
+const openingPanel=document.getElementById("opening-checkpoints");
+const openingLabel=document.getElementById("opening-checkpoint-label");
+const openingButtons=document.getElementById("opening-checkpoint-buttons");
+let openingSignature="";
+function renderOpeningCheckpoints(state){
+  if(!openingPanel||!openingLabel||!openingButtons)return;
+  const entries=state.openingCheckpoints??[],busy=!!state.checkpointInFlight;
+  const signature=JSON.stringify([entries,busy]);
+  if(signature===openingSignature)return;
+  openingSignature=signature;
+  openingPanel.hidden=!entries.length;
+  openingLabel.textContent=entries[0]?.save
+    ?"새 게임 저장 · 같은 인물의 첫 항구 기록만 교체합니다."
+    :"새 게임 이어하기 · 첫 항구";
+  openingButtons.replaceChildren(...entries.map(({heroId,heroName,save})=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.dataset.action=save?"new-game-save":"new-game-load";
+    button.dataset.openingHero=String(heroId);
+    button.textContent=heroName+(save?" 저장":" 이어하기");
+    button.disabled=busy;
+    return button;
+  }));
+}
+
 let sourceDoorSignature="";
 function renderSourceDoorControls(state){
  const doors=state.mode==="town"&&Array.isArray(state.townSourceDoors)
@@ -200,7 +225,10 @@ controller?.addEventListener("click", event => {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
   event.preventDefault();
-  runAction(button.dataset.action);
+  const action=button.dataset.action;
+  if(action==="new-game-save"||action==="new-game-load")
+    emitAction(action,{heroId:Number(button.dataset.openingHero)});
+  else runAction(action);
 });
 
 controller?.addEventListener("contextmenu", event => event.preventDefault());
@@ -225,6 +253,7 @@ window.addEventListener("uw2-game-state", event => {
   controller.dataset.mode = state.mode || "";
   renderNativeContext(state.mode==="town"?state.nativeActionMode:null);
   renderSourceDoorControls(state);
+  renderOpeningCheckpoints(state);
   const saveSelectionAvailable=["system-menu","load-select","load-confirm",
     "load-empty","preview"].includes(state.mode);
   for(const button of saveNavButtons)

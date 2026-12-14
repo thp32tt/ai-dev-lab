@@ -7,6 +7,8 @@ import {verifyOpeningGraph,verifyOpeningTerrain,verifyOpeningPortraits,readVerif
  advanceVerifiedOpeningHarbor,openingHarborWindow,prepareOpeningWalk,sampleOpeningVisitTicks,
  readVerifiedHarborMenu,prepareOpeningService,openingMenuBox,openingMenuRow}
  from "./native-new-game-harbor.js";
+import {openingCheckpointKey,recordOpeningMove,saveOpeningCheckpoint,loadOpeningCheckpoint}
+ from "./native-new-game-checkpoint.js";
 import {originalNewGameSelectorRect} from "./native-new-game-layout.js";
 import {nativeCanvasPointerPoint,nativeSystemMenuPointerHit,
  nativeLoadSlotPointerHit,nativeNewGameHeroPointerHit,
@@ -285,6 +287,7 @@ function publishControllerState(extra = {}) {
       ? nativeTownSourceDoorChoices(townRuntime.snapshot(),townRuntime.doors)
       : [],
     townDoorWalking:Number.isSafeInteger(townClickPlan?.targetBuildingId),
+    openingCheckpoints:openingCheckpointControls(),
     checkpointFeedback,
     checkpointInFlight,
     checkpointSlots:(()=>{
@@ -695,6 +698,64 @@ function drawNewGameProfile(profile){
 // One temporary owner per visit. A late asset response must not paint
 // over another hero, the same hero on retry, or a restored checkpoint.
 let openingHarbor=null;
+
+function openingCheckpointControls(){
+  if(viewMode==="new-game-port"&&openingHarbor?.walk?.inputs){
+    const {heroId,heroName}=openingHarbor.stage.session;
+    return [{heroId,heroName,save:true}];
+  }
+  if((viewMode!=="system-menu"&&viewMode!=="new-game-select")||!newGameProfiles)return [];
+  try{
+    return newGameProfiles.filter(p=>window.localStorage.getItem(openingCheckpointKey(p.heroId))!==null)
+      .map(({heroId,heroName})=>({heroId,heroName,save:false}));
+  }catch{return [];}
+}
+
+function createOpeningOwner(stage){
+  const p=stage.session;
+  const status={mode:"new-game-port",phase:stage.phase,heroId:p.heroId,hero:p.heroName,
+    port:p.port,portName:p.portName,...p.portState,dateTime:p.dateTime,
+    money:p.money,bankBalance:p.bankBalance,fleet:p.fleet,scenario:p.scenario,originalNewGameReady:false};
+  return {stage,status,pending:false,event:null,terminal:false,walk:null,visitTicks:null};
+}
+
+async function runOpeningCheckpoint(action,heroId){
+  const previousMode=viewMode,owner=openingHarbor,saving=action==="new-game-save";
+  if(checkpointInFlight||!bootGate.canShowSystemMenu()||!Number.isInteger(heroId)||
+     !openingCheckpointControls().some(entry=>entry.heroId===heroId&&entry.save===saving)||
+     (saving&&owner.pending))return;
+  checkpointInFlight=true;
+  const current=()=>viewMode===previousMode&&openingHarbor===owner&&checkpointInFlight;
+  try{
+    checkpointFeedback="새 게임 원본과 이동 기록을 확인하고 있습니다.";
+    publishControllerState();
+    const sources={profiles:newGameProfiles,menu:newGameHarborMenu,portAssets,portDoors,loadBuffer,
+      assetsVerified:newGameGraphVerified&&newGameTerrainVerified&&newGameDoorsVerified&&
+        newGamePortraitsVerified&&newGameMessagesVerified};
+    const options={storage:window.localStorage,heroId,sources,current};
+    if(saving){
+      await saveOpeningCheckpoint({...options,walk:owner.walk});
+      checkpointFeedback="새 게임 저장 완료 · "+owner.stage.session.heroName+" · 인물 선택에서 이어하기";
+    }else{
+      const {stage,event,walk}=await loadOpeningCheckpoint(options);
+      if(!current())return;
+      const next=createOpeningOwner(stage);
+      next.visitTicks=walk.visitTicks;
+      openingHarbor=next;
+      viewMode="new-game-port";
+      newGameHeroCursor=heroId;
+      renderSlots();
+      paintOpeningWalk(next,walk,event);
+      checkpointFeedback="첫 항구 이어하기 완료 · "+stage.session.heroName;
+    }
+  }catch{
+    checkpointFeedback=saving?"새 게임을 저장하지 못했습니다. 기존 저장은 유지됩니다.":
+      "새 게임 기록 또는 원본을 확인할 수 없어 이어하지 않았습니다.";
+  }finally{
+    checkpointInFlight=false;
+    publishControllerState();
+  }
+}
 function drawNewGamePort(){
   const stage=stageNativeNewGamePort(newGameProfiles,newGameHeroCursor,{portAssets,portDoors});
   if(!stage.ready){
@@ -713,13 +774,11 @@ function drawNewGamePort(){
   drawOriginalTextTop(p.portName+"   "+p.heroName,120,27,{color:"#8a2d13"});
   drawOriginalTextTop("위쪽 : 항구 대화   Esc : 돌아가기",120,46);
   viewMode="new-game-port";
-  const status={mode:viewMode,phase:stage.phase,heroId:p.heroId,hero:p.heroName,
-    port:p.port,portName:p.portName,...p.portState,dateTime:p.dateTime,
-    money:p.money,bankBalance:p.bankBalance,fleet:p.fleet,scenario:p.scenario,originalNewGameReady:false};
+  openingHarbor=createOpeningOwner(stage);
+  const status=openingHarbor.status;
   $("debug").textContent=JSON.stringify(status,null,2);
-  openingHarbor={stage,status,pending:false,event:null,terminal:false,walk:null,visitTicks:null};
   $("runtime-status").textContent=p.portName+
-    " · ↑ 또는 인물 위쪽을 눌러 항구 대화 · Esc로 돌아가기 · 이동과 저장은 아직 지원하지 않습니다.";
+    " · ↑ 또는 인물 위쪽을 눌러 항구 대화 · 대화 후 마을에서 새 게임 저장 가능";
   publishControllerState(status);
 }
 
@@ -735,20 +794,16 @@ function paintOpeningWalk(owner,walk,event){
   owner.walk=walk;
   owner.event=event;
   $("debug").textContent=JSON.stringify(status,null,2);
-  $("runtime-status").textContent=p.portName+
-    " · 방향키나 지도로 걷기 · 건물·주민 대화와 저장은 아직 지원하지 않습니다. Esc로 돌아가기";
+  $("runtime-status").textContent=walk.inputs===null
+    ?"이동 기록 한도 초과 · 이 지점은 저장할 수 없습니다. Esc로 돌아가기"
+    :p.portName+" · 방향키나 지도로 걷기 · 건물·주민 대화는 아직 지원하지 않습니다. Esc로 돌아가기";
   publishControllerState(status);
 }
 
 function moveOpeningWalk(direction){
   const owner=openingHarbor;
   if(viewMode!=="new-game-port"||!owner?.walk||owner.pending||!direction)return;
-  const {session,runtime}=owner.walk;
-  const step=prepareNativeTownMovement({session,runtime,assets:portAssets,direction});
-  // A door needs the corresponding SNR checks, not a generic save menu.
-  // Keep the player on the preceding tile. Never enter an unproved event.
-  if(!step.allowed||step.fields.insideBuilding||step.fields.talk||step.fields.dialogueActor||
-     step.movement.unverifiedMessage||!commitNativeTownMovement(step)){
+  if(!recordOpeningMove(owner.walk,direction)){
     $("runtime-status").textContent="건물 방문과 주민 대화는 아직 지원하지 않습니다. 다른 방향으로 이동하거나 Esc로 돌아가세요.";
     return;
   }
@@ -3023,6 +3078,10 @@ window.addEventListener("uw2-controller-action", async event => {
   const action = event.detail?.action;
   if (action === "controller-ready") {
     publishControllerState();
+    return;
+  }
+  if(action==="new-game-save"||action==="new-game-load"){
+    await runOpeningCheckpoint(action,event.detail.heroId);
     return;
   }
   if(action==="town-door-go"){

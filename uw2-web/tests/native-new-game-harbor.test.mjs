@@ -230,3 +230,27 @@ await assert.rejects(loadOpeningCheckpoint({storage,heroId:1}));
 assert.equal(writes,0,'no synthetic, malformed or unverified world can be committed');
 assert.equal(prior.get('uw2-web-native-checkpoint-choice-v1'),'sea');
 console.log('UW2 separate source-replayed new-game checkpoints: movement journal and refusal cases PASS');
+
+const {advanceOpeningDock,openingDockNext,openingDockMenuBox,openingDockLines}=
+ await import('../web/native-new-game-harbor.js');
+assert.equal(typeof advanceOpeningDock,'function','row three must open the verified ship storage office');
+assert.throws(()=>advanceOpeningDock(stage,{...finish,phase:'harbor-menu'},2));
+assert.equal(openingDockNext('harbor-menu',2),'harbor-dock');
+for(const i of [0,2])assert.equal(openingDockNext('harbor-dock',i),'harbor-dock');
+assert.equal(openingDockNext('harbor-dock',1),'harbor-dock-wait');
+assert.equal(openingDockNext('harbor-dock-wait','confirm'),'harbor-dock');
+assert.equal(openingDockNext('harbor-dock','cancel'),'harbor-menu');
+for(const args of [['harbor-menu',0],['harbor-menu',1],['harbor-service',2],['harbor-dock','1'],
+ ['harbor-dock',3],['harbor-dock',-1],['harbor-dock','confirm'],['harbor-dock-wait',1],
+ ['harbor-dock-wait','cancel']])assert.throws(()=>openingDockNext(...args));
+assert.deepEqual(openingDockMenuBox,{x:480,y:64,w:80,h:96,textX:496,textY:80,rowH:24});
+for(let i=0;i<3;i++){
+ const y=80+24*i;
+ for(const point of [{x:488,y},{x:551,y:y+15}])assert.equal(openingMenuRow(point,openingDockMenuBox),i);
+ for(const point of [{x:487,y},{x:552,y},{x:500,y:y+16},{x:500,y:y-1}])
+  assert.equal(openingMenuRow(point,openingDockMenuBox),null);
+}
+const wide='가'.repeat(12)+'나';
+assert.deepEqual(openingDockLines(wide+'!\n'+'x'.repeat(25)+'\nZ'),[wide,'!','x'.repeat(25),'Z']);
+assert.deepEqual(openingDockLines('ab\ncd'),['ab','cd']);
+console.log('UW2 empty opening dock: MENU 9 → 8, all three rows, wait, return and hit boxes PASS');

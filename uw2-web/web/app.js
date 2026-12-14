@@ -5,7 +5,8 @@ import {readVerifiedNewGameProfiles,stageNativeNewGamePort,
  KOREAN_MESSAGES_SHA256,KOREAN_DOORS_SHA256} from "./native-new-game-source.js";
 import {verifyOpeningGraph,verifyOpeningTerrain,verifyOpeningPortraits,readVerifiedOpeningHarbor,
  advanceVerifiedOpeningHarbor,openingHarborWindow,prepareOpeningWalk,sampleOpeningVisitTicks,
- readVerifiedHarborMenu,prepareOpeningService,openingMenuBox,openingMenuRow}
+ readVerifiedHarborMenu,prepareOpeningService,openingMenuBox,openingMenuRow,
+ openingDockMenuBox,advanceOpeningDock}
  from "./native-new-game-harbor.js";
 import {openingCheckpointKey,recordOpeningMove,saveOpeningCheckpoint,loadOpeningCheckpoint}
  from "./native-new-game-checkpoint.js";
@@ -810,41 +811,79 @@ function moveOpeningWalk(direction){
   paintOpeningWalk(owner,owner.walk,owner.event);
 }
 
+function inOpeningMenu(phase){
+  return phase==="harbor-menu"||phase==="harbor-dock"||phase==="harbor-dock-wait";
+}
+
 function paintOpeningMenu(owner,service,cursor){
+  const waiting=service.phase==="harbor-dock-wait",dock=service.phase!=="harbor-menu";
   if(owner.event!==service){
-    // 37F90 closes the SNR windows before the normal handler.
+    // 37F90 closes the SNR windows before the normal handler. Repaint
+    // the right margin too when a child menu or its list closes.
     const p=owner.stage.session,b=UI_LAYOUT.building;
+    drawOriginalSceneFrame("town");
+    for(const line of originalTownHudEntries(p))
+      drawOriginalPanelText(line.text,line.x,line.y+14,{scale:line.scale});
     drawTownArea({...p.portState,portId:p.port,actors:p.townActors,
       facing:"up",stepParity:1},p.heroId);
     drawBuildingImage(buildingImages[service.door],b.x,b.y,b.w,b.h);
-  }
-  const b=openingMenuBox;
-  drawSystemWindow(b);
-  service.options.forEach((label,i)=>{
-    const y=b.textY+b.rowH*i,disabled=service.disabledMask&(1<<i);
-    drawOriginalTextTop(label,b.textX,y,{color:disabled?"#827667":"#24160c"});
-    if(i===cursor){
-      const previous=ctx.strokeStyle;
-      ctx.strokeStyle="#8a2d13";
-      ctx.strokeRect(b.x+8.5,y-1.5,b.w-17,19);
-      ctx.strokeStyle=previous;
+    if(dock){
+      // 2D1F6..2D20F: separate title and five empty 16px berth rows.
+      drawSystemWindow({x:480,y:160,w:152,h:136});
+      drawOriginalTextTop(service.title,496,176);
     }
-  });
+    if(service.lines){
+      const win=openingHarborWindow(0);
+      drawSystemWindow(win);
+      service.lines.forEach((line,i)=>drawOriginalTextTop(line,win.textX,win.textY+i*24));
+    }
+  }
+  if(!waiting){
+    const b=dock?openingDockMenuBox:openingMenuBox;
+    drawSystemWindow(b);
+    service.options.forEach((label,i)=>{
+      const y=b.textY+b.rowH*i,disabled=service.disabledMask&(1<<i);
+      drawOriginalTextTop(label,b.textX,y,{color:disabled?"#827667":"#24160c"});
+      if(i===cursor){
+        const previous=ctx.strokeStyle;
+        ctx.strokeStyle="#8a2d13";
+        ctx.strokeRect(b.x+8.5,y-1.5,b.w-17,19);
+        ctx.strokeStyle=previous;
+      }
+    });
+  }
   owner.event=service;
   owner.menuCursor=cursor;
   const status={...owner.status,phase:service.phase,door:service.door,page:service.page,
-    stopOffset:service.stopOffset,scenarioFlags:service.flags,menuIndex:9,
-    menuCursor:cursor,disabledMask:service.disabledMask};
-  $("runtime-status").textContent="항구 업무 · ↑↓로 선택 · Esc 또는 0으로 마을로 돌아가기";
+    stopOffset:service.stopOffset,scenarioFlags:service.flags,menuIndex:dock?8:9,
+    menuCursor:cursor,disabledMask:service.disabledMask,messageId:service.messageId,
+    stored:service.stored,capacity:service.capacity};
+  $("runtime-status").textContent=waiting?"확인 또는 대화창을 눌러 도크로 돌아가기":
+    dock?"도크 · ↑↓로 선택 · Esc 또는 0으로 항구 업무로 돌아가기":
+    "항구 업무 · ↑↓로 선택 · Esc 또는 0으로 마을로 돌아가기";
   $("debug").textContent=JSON.stringify(status,null,2);
   publishControllerState(status);
 }
 
 function handleOpeningMenu(key,row=null){
   const owner=openingHarbor,service=owner?.event;
-  if(!owner||owner.pending||owner.walk||service?.phase!=="harbor-menu")return;
-  const current=owner.menuCursor;
-  if(key==="escape"||key==="0"){
+  if(!owner||owner.pending||owner.walk||!inOpeningMenu(service?.phase))return;
+  const current=owner.menuCursor,cancel=key==="escape"||key==="0";
+  const select=["enter","y","1"].includes(key);
+  const step=action=>{
+    try{
+      const next=advanceOpeningDock(owner.stage,service,action);
+      paintOpeningMenu(owner,next,0);
+    }catch{
+      $("runtime-status").textContent="원본 도크 정보를 확인할 수 없습니다.";
+    }
+  };
+  if(service.phase==="harbor-dock-wait"){
+    if(cancel||select)step("confirm");
+    return;
+  }
+  if(cancel){
+    if(service.phase==="harbor-dock")return step("cancel");
     owner.pending=true;
     try{
       const walk=prepareOpeningWalk(owner.stage,service,
@@ -859,11 +898,12 @@ function handleOpeningMenu(key,row=null){
   // is confirmation (1904B..19058), not navigation, that they block.
   if(["arrowup","w","8"].includes(key))paintOpeningMenu(owner,service,(current+2)%3);
   else if(["arrowdown","s","2"].includes(key))paintOpeningMenu(owner,service,(current+1)%3);
-  else if(["enter","y","1"].includes(key)){
-    if(row!==null)paintOpeningMenu(owner,service,row);
-    $("runtime-status").textContent=(service.disabledMask&(1<<owner.menuCursor))
-      ?"지금은 선택할 수 없습니다. Esc 또는 0으로 돌아가기"
-      :"이 항구 업무의 다음 단계는 아직 지원하지 않습니다. Esc 또는 0으로 돌아가기";
+  else if(select){
+    const choice=row??current;
+    if(service.disabledMask&(1<<choice)){
+      if(row!==null)paintOpeningMenu(owner,service,row);
+      $("runtime-status").textContent="지금은 선택할 수 없습니다. Esc 또는 0으로 돌아가기";
+    }else step(choice);
   }
 }
 
@@ -975,7 +1015,7 @@ function handleNativeNewGameKey(key,event){
         arrowleft:"left",a:"left","4":"left",arrowright:"right",d:"right","6":"right"};
       if(Object.hasOwn(directions,key))moveOpeningWalk(directions[key]);
       else if(key==="escape"||key==="n"||key==="0")drawNewGameHeroSelect();
-    }else if(viewMode==="new-game-port"&&openingHarbor?.event?.phase==="harbor-menu"){
+    }else if(viewMode==="new-game-port"&&inOpeningMenu(openingHarbor?.event?.phase)){
       handleOpeningMenu(key);
     }else if(viewMode==="new-game-port"&&["arrowup","w","8"].includes(key)){
       void showOpeningHarbor();
@@ -1314,8 +1354,11 @@ canvas.addEventListener("click", event => {
   }else if(viewMode==="new-game-port"){
     if(openingHarbor?.walk){
       moveOpeningWalk(nativeTownWalkPointerDirection(point,openingHarbor.walk.session.portState));
-    }else if(openingHarbor?.event?.phase==="harbor-menu"){
-      const row=openingMenuRow(point);
+    }else if(openingHarbor?.event?.phase==="harbor-dock-wait"){
+      const b=openingHarborWindow(0);
+      if(point.x>=b.x&&point.x<b.x+b.w&&point.y>=b.y&&point.y<b.y+b.h)handleOpeningMenu("enter");
+    }else if(inOpeningMenu(openingHarbor?.event?.phase)){
+      const row=openingMenuRow(point,openingHarbor.event.phase==="harbor-dock"?openingDockMenuBox:openingMenuBox);
       if(row!==null)handleOpeningMenu("enter",row);
     }else if(openingHarbor?.event){
       const b=openingHarbor.terminal?UI_LAYOUT.viewport:openingHarborWindow(openingHarbor.event.windowId);
@@ -1484,7 +1527,7 @@ async function loadTables() {
   ]);
   menus = parseOffsetTextTable(menuBuf);
   menuDefs = parseMenuTable(menuBuf);
-  newGameHarborMenu=await readVerifiedHarborMenu(menuBuf);
+  newGameHarborMenu=await readVerifiedHarborMenu(menuBuf,msgBuf);
   messages = parseOffsetTextTable(msgBuf);
   newGameMessagesVerified=await sha256Hex(new Uint8Array(msgBuf))===KOREAN_MESSAGES_SHA256;
   $("menus").replaceChildren(rows(menus, x => `#${x.index}  ${stripMenuControls(x.text)}`));

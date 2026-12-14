@@ -13,6 +13,23 @@ export const KOREAN_SEED_SHA256='18be9b40b22e9d3ced17437482b024a6fc61c5d6effbf75
 export const KOREAN_DOORS_SHA256='6760ebc1cdb7356b3f6a66c67fed1a3e29eb3e357a9958ff698b4598774ad92a';
 export const KOREAN_MESSAGES_SHA256='7003f3224195b791ff226999bd55c01e5ee95398aaedfbf1fa8f2ac8edcb6a2d';
 
+// Keep derived dock counts outside the serialized first-walk state. Adding
+// fields to that state would invalidate existing version-1 replay seals.
+const dockCounts=new WeakMap();
+export const openingDockCounts=harbor=>dockCounts.get(harbor);
+function readDockCounts(b,port){
+ // MAIN 2CCFC..2CDCD: AF4E redirects slots 10..39 away from the active
+ // fleet. AF2E uses a separate 30-byte record for the mooring port.
+ let stored=0,free=0;
+ for(let i=10;i<40;i++){
+  const status=b[at(0x5666)+9*i+8]&0x30;
+  if(status===0x10){
+   if(b[at(0x5210)+30*i+27]===(port|0x80))stored++;
+  }else if(status!==0x20)free++;
+ }
+ return Object.freeze({stored,free,capacity:Math.min(5,stored+free)});
+}
+
 const verifiedProfiles=new WeakSet(),verifiedStages=new WeakSet();
 export const isVerifiedNewGameStage=stage=>verifiedStages.has(stage);
 
@@ -86,6 +103,7 @@ export function parseNativeNewGameProfiles(block){
    activeShips:Array.from({length:10},(_,i)=>b[fleet+43+9*i+8]&0x30)
      .filter(bits=>bits===0x10).length
   }:null;
+  if(harborProof)dockCounts.set(harborProof,readDockCounts(b,port));
   return {
    heroId,heroName:firstName+' '+lastName,
    // Opening SNR gates use independent shared and personal selectors.

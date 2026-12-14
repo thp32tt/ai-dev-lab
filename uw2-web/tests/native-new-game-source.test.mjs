@@ -54,6 +54,25 @@ const portAssets={maps,chipNo:new Uint8Array(100),walkBounds:[[0,1,2,3]]};
 const before=await sha256Hex(block);
 await assert.rejects(readVerifiedNewGameProfiles(block),/SHA-256/);
 const profiles=parseNativeNewGameProfiles(block);
+const {openingDockCounts}=await import('../web/native-new-game-source.js');
+assert.equal(typeof openingDockCounts,'function','read storage slots separately from fleet and save state');
+const counts=(profiles,id=0)=>openingDockCounts(profiles[id].scenarioSeed.harbor);
+assert.deepEqual(counts(profiles),{stored:0,free:30,capacity:5});
+assert.ok(Object.isFrozen(counts(profiles)));
+assert.equal(counts(profiles,2),undefined);
+assert.equal(openingDockCounts({...profiles[0].scenarioSeed.harbor}),undefined);
+const occupied=block.slice();
+for(let i=10;i<40;i++){
+ occupied[at(0x5666)+9*i+8]=i===39?0x10:0x20;
+ occupied[at(0x5210)+30*i+27]=ports[0]|128;
+}
+const limited=parseNativeNewGameProfiles(occupied);
+assert.deepEqual(counts(limited),{stored:1,free:0,capacity:1});
+assert.deepEqual(counts(limited,1),{stored:0,free:0,capacity:0});
+occupied[at(0x5666)+9*10+8]=0x10;
+occupied[at(0x5210)+30*10+27]=ports[0];
+occupied[at(0x5666)+9*11+8]=0x30;
+assert.deepEqual(counts(parseNativeNewGameProfiles(occupied)),{stored:1,free:1,capacity:2});
 assert.equal(profiles.length,6);
 for(const [id,p] of profiles.entries()){
  assert.equal(p.heroId,id);
@@ -319,10 +338,17 @@ assert.equal(actions.filter(a=>Object.hasOwn(a,'load')).length,0);
 key('Escape');assert.equal(scope.viewMode,'new-game-select');
 // The standard handler must show its actual three rows BEFORE the
 // cancellation returns to the town. No activated item has a fallback.
-const {openingMenuRow,openingMenuBox}=await import('../web/native-new-game-harbor.js');
+const {openingMenuRow,openingMenuBox,openingDockMenuBox,openingDockNext}=
+ await import('../web/native-new-game-harbor.js');
 let serviceExits=0;
 Object.assign(scope,{
- newGameHarborMenu:['One','Two','Three'],openingMenuRow,openingMenuBox,
+ newGameHarborMenu:['One','Two','Three'],openingMenuRow,openingMenuBox,openingDockMenuBox,
+ advanceOpeningDock:(_,e,action)=>{
+  const phase=openingDockNext(e.phase,action),back=phase==='harbor-menu',wait=phase==='harbor-dock-wait';
+  return Object.freeze({...e,phase,options:back?scope.newGameHarborMenu:['A','B','C'],
+   disabledMask:back?3:0,title:back?null:'Storage',stored:0,capacity:5,messageId:back?56:wait?283:277,
+   lines:back?['Back']:wait?['Empty']:['Dock','Capacity 5']});
+ },
  advanceVerifiedOpeningHarbor:()=>({phase:'harbor-service',page:1,door:3,stopOffset:112,flags:0,pendingMarker:1}),
  prepareOpeningService:(s,e,menu)=>Object.freeze({...e,phase:'harbor-menu',options:menu,disabledMask:3}),
  prepareOpeningWalk:(stage,event,{visitTicks})=>{
@@ -346,8 +372,26 @@ key('ArrowUp');assert.equal(actions.at(-1).menuCursor,2);
 key('ArrowDown');assert.equal(actions.at(-1).menuCursor,0);
 scope.tap({x:500,y:145});assert.equal(actions.at(-1).menuCursor,1);
 scope.tap({x:500,y:165});assert.equal(actions.at(-1).menuCursor,1);
-scope.tap({x:500,y:169});assert.equal(actions.at(-1).menuCursor,2);
-key('Enter');assert.equal(serviceExits,0);assert.equal(actions.at(-1).phase,'harbor-menu');
+scope.tap({x:500,y:169});
+assert.equal(actions.at(-1).phase,'harbor-dock');
+assert.equal(actions.at(-1).menuIndex,8);assert.equal(actions.at(-1).menuCursor,0);
+assert.deepEqual(messagesPainted.slice(-6),[
+ {text:'Storage',x:496,y:176},{text:'Dock',x:256,y:16},{text:'Capacity 5',x:256,y:40},
+ {text:'A',x:496,y:80},{text:'B',x:496,y:104},{text:'C',x:496,y:128}
+]);
+key('ArrowUp');assert.equal(actions.at(-1).menuCursor,2);
+key('Enter');assert.equal(actions.at(-1).menuCursor,0);
+scope.tap({x:500,y:102});assert.equal(actions.at(-1).menuCursor,0);
+scope.tap({x:500,y:110});assert.equal(actions.at(-1).phase,'harbor-dock-wait');
+assert.deepEqual(messagesPainted.at(-1),{text:'Empty',x:256,y:16});
+key('Escape',true);scope.tap({x:500,y:110});assert.equal(actions.at(-1).phase,'harbor-dock-wait');
+scope.tap({x:329,y:48});assert.equal(actions.at(-1).phase,'harbor-dock');
+key('2');key('1');assert.equal(actions.at(-1).phase,'harbor-dock-wait');
+key('Escape');assert.equal(actions.at(-1).phase,'harbor-dock');
+key('0');assert.equal(actions.at(-1).phase,'harbor-menu');assert.equal(actions.at(-1).menuCursor,0);
+assert.equal(actions.at(-1).messageId,56);assert.equal(actions.at(-1).disabledMask,3);
+key('ArrowUp');key('Enter');assert.equal(actions.at(-1).phase,'harbor-dock');
+key('Escape');assert.equal(serviceExits,0);assert.equal(actions.at(-1).phase,'harbor-menu');
 key('Escape',true);assert.equal(serviceExits,0);
 key('Escape');assert.equal(serviceExits,1);assert.equal(actions.at(-1).phase,'harbor-walk');
 assert.equal(actions.at(-1).mapY,42);assert.equal(actions.at(-1).dateTime.timeTick,34);

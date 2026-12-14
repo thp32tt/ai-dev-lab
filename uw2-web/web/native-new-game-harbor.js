@@ -5,8 +5,8 @@
 import {prepareVerifiedOriginalWebFile} from './native-original-file.js';
 import {sha256Hex} from './native-sha256.js';
 import {canStandAt,PortWalkingRuntime} from './town.js';
-import {parseMenuTable} from './binary.js';
-import {isVerifiedNewGameStage} from './native-new-game-source.js';
+import {parseMenuTable,parseOffsetTextTable} from './binary.js';
+import {isVerifiedNewGameStage,openingDockCounts,KOREAN_MESSAGES_SHA256} from './native-new-game-source.js';
 import {prepareNativeTownBuildingExit,commitNativeTownBuildingExit} from './native-town-building-exit.js';
 
 const files={
@@ -280,15 +280,28 @@ export function openingReturnPosition(stage,assets){
  return Object.freeze({...p,playerY:p.playerY+1,mapY:p.mapY+1});
 }
 
-const verifiedMenus=new WeakSet();
-export async function readVerifiedHarborMenu(buf){
+const verifiedMenus=new WeakSet(),dockSources=new WeakMap();
+export async function readVerifiedHarborMenu(buf,messageBuf){
  if(!(buf instanceof ArrayBuffer)||buf.byteLength!==files['MENU.DAT'][0])return null;
  const copy=buf.slice(0);
  if(!await matches('MENU.DAT',copy))return null;
- const menu=parseMenuTable(copy)[9];
+ const menus=parseMenuTable(copy),menu=menus[9];
  if(menu.width!==6||menu.count!==3||menu.options.length!==3)return null;
  const rows=Object.freeze(menu.options);
  verifiedMenus.add(rows);
+ // A missing or changed message table must never turn a row number into
+ // an invented service. The verified parent menu can still be cancelled.
+ const dock=menus[8];
+ if(dock.width===6&&dock.count===3&&dock.options.length===3&&
+    messageBuf instanceof ArrayBuffer&&messageBuf.byteLength===45384){
+  const messages=messageBuf.slice(0);
+  if(await sha256Hex(new Uint8Array(messages))===KOREAN_MESSAGES_SHA256){
+   const table=parseOffsetTextTable(messages);
+   dockSources.set(rows,Object.freeze({options:Object.freeze(dock.options),
+    title:table[0x45e].text,empty:table[0x115].text,capacity:table[0x116].text,
+    none:table[0x11b].text,back:table[0x38].text}));
+  }
+ }
  return rows;
 }
 
@@ -323,11 +336,74 @@ export function prepareOpeningService(stage,event,options){
 // 2D703..2D70F → 19093 / 18980: (60*8,104), six bytes per row,
 // 16px top inset, 24px pitch, eight-pixel margins around each hit box.
 export const openingMenuBox=Object.freeze({x:480,y:104,w:80,h:96,textX:496,textY:120,rowH:24});
-export function openingMenuRow(point){
- const {x,y}=point??{},b=openingMenuBox;
+export const openingDockMenuBox=Object.freeze({...openingMenuBox,y:64,textY:80});
+export function openingMenuRow(point,b=openingMenuBox){
+ const {x,y}=point??{};
  if(!Number.isFinite(x)||!Number.isFinite(y)||x<b.x+8||x>=b.x+b.w-8||y<b.textY)return null;
  const offset=y-b.textY;
  return offset<3*b.rowH&&offset%b.rowH<16?Math.floor(offset/b.rowH):null;
+}
+
+// E14F starts at column 32, limit 56. 9E43..9E62 tests AFTER printing
+// a single- or double-column glyph. 9D0C ignores LF at the left margin.
+export function openingDockLines(text){
+ const lines=[];
+ let line='',columns=0;
+ for(const ch of text){
+  if(ch!=='\n'){
+   line+=ch;
+   columns+=ch.charCodeAt(0)<128?1:2;
+  }
+  if(line&&(ch==='\n'||columns>24)){
+   lines.push(line);line='';columns=0;
+  }
+ }
+ if(line)lines.push(line);
+ check(lines.length>0&&lines.length<=5);
+ return Object.freeze(lines);
+}
+
+// B6AC[2] → 2D1D2. MENU 8 has no inherited mask (19125). On an
+// empty fleet its first and last handlers return immediately (2CDFD,
+// 2D07E), while B694[1] → 2CF44 → 2D064 waits for acknowledgement.
+// AD99 accepts Enter, Esc or 0; the wait itself does NOT exit the dock.
+export function openingDockNext(phase,action){
+ if(phase==='harbor-menu'&&action===2)return 'harbor-dock';
+ if(phase==='harbor-dock-wait'&&action==='confirm')return 'harbor-dock';
+ if(phase==='harbor-dock'){
+  if(action===0||action===2)return 'harbor-dock';
+  if(action===1)return 'harbor-dock-wait';
+  if(action==='cancel')return 'harbor-menu';
+ }
+ throw new Error('Unsupported opening dock input');
+}
+
+export function advanceOpeningDock(stage,event,action){
+ const proof=verifiedReturns.get(event);
+ check(proof&&proof.stage===stage&&isVerifiedNewGameStage(stage)&&openingHarborAtRest(stage,proof));
+ const service=event.phase==='harbor-menu'?event:proof.service;
+ const source=dockSources.get(service?.options),harbor=stage.session.scenarioSeed.harbor;
+ const counts=openingDockCounts(harbor);
+ // No mutation or reordering at 251BE is possible in this empty branch.
+ // Do not extend it to imported saves, reserved slots or a later fleet.
+ check(source&&service.disabledMask===3&&harbor.activeShips===0&&
+       counts?.stored===0&&counts.free===30&&counts.capacity===5);
+ const phase=openingDockNext(event.phase,action);
+ let next;
+ if(phase==='harbor-menu'){
+  // 2D291..2D2AD returns zero to 2D741 and rebuilds the parent menu.
+  next={...service,messageId:0x38,lines:openingDockLines(source.back)};
+ }else{
+  const wait=phase==='harbor-dock-wait';
+  const text=wait?source.none:source.empty+source.capacity.replace('%d',String(counts.capacity));
+  next={...service,phase,options:source.options,disabledMask:0,title:source.title,
+   stored:counts.stored,capacity:counts.capacity,messageId:wait?0x11b:0x115,
+   lines:openingDockLines(text)};
+ }
+ Object.freeze(next);
+ verifiedReturns.set(next,{...proof,service});
+ verifiedReturns.delete(event);
+ return next;
 }
 
 // MAIN 20500..2050A → A184: one 15-bit draw modulo 3 plus 2.

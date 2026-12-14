@@ -5,10 +5,12 @@
 import {prepareVerifiedOriginalWebFile} from './native-original-file.js';
 import {sha256Hex} from './native-sha256.js';
 import {canStandAt,PortWalkingRuntime} from './town.js';
+import {parseMenuTable} from './binary.js';
 import {isVerifiedNewGameStage} from './native-new-game-source.js';
 import {prepareNativeTownBuildingExit,commitNativeTownBuildingExit} from './native-town-building-exit.js';
 
 const files={
+ 'MENU.DAT':[2579,'32042e809e09399c7a433517e2bf70980af40734f5ab1fc0a2ac632a1ccc9461'],
  'KAO.LZW':[465890,'ffd3fb6660f92fef089861aa42bc7c2a4a50370cb27017f3cd2149361580ef87'],
  'SNR0.DAT':[11224,'d3f536b93775b4613c0bf1912e6a6f4afa7ba78e3f415d51bacddc815438e543'],
  'SNR1.DAT':[15413,'708dca98fde24cb03bf36d4adc87c057e0e82eb071568dcd7aaad9b9a1cbbe00'],
@@ -258,8 +260,7 @@ export function advanceVerifiedOpeningHarbor(stage,page){
  const base={...step,door:3,pendingMarker:page.pendingMarker};
  if(step.phase!=='harbor-next-wait'){
   const result=Object.freeze({...base,page:page.page});
-  if(step.phase==='harbor-return')
-   verifiedReturns.set(result,{stage,portAssets:source.portAssets,portDoors:source.portDoors});
+  verifiedReturns.set(result,{stage,portAssets:source.portAssets,portDoors:source.portDoors});
   return result;
  }
  const text=readOpeningMessage(source.mes,step.messageId,p.scenarioSeed);
@@ -279,6 +280,56 @@ export function openingReturnPosition(stage,assets){
  return Object.freeze({...p,playerY:p.playerY+1,mapY:p.mapY+1});
 }
 
+const verifiedMenus=new WeakSet();
+export async function readVerifiedHarborMenu(buf){
+ if(!(buf instanceof ArrayBuffer)||buf.byteLength!==files['MENU.DAT'][0])return null;
+ const copy=buf.slice(0);
+ if(!await matches('MENU.DAT',copy))return null;
+ const menu=parseMenuTable(copy)[9];
+ if(menu.width!==6||menu.count!==3||menu.options.length!==3)return null;
+ const rows=Object.freeze(menu.options);
+ verifiedMenus.add(rows);
+ return rows;
+}
+
+// 205B0..205B3, 2061D table entry 3 → 2D44B. Admit only the verified
+// daytime branch. No night roll or extra crew question is synthesized.
+// At 17ED3 the hero is considered separately if not listed aboard.
+// Candidates with +43 >= 30 do not reach 2D563. The first roster is empty.
+export function openingServiceEligible(session,event){
+ const seed=session?.scenarioSeed,f=seed?.harbor,t=session?.dateTime?.timeTick;
+ return (session?.heroId===0||session?.heroId===1)&&session.scenario===session.heroId+1&&
+  Number.isInteger(session.port)&&session.port>=0&&session.port<100&&
+  Number.isInteger(t)&&t>18&&t<54&&session.fleet?.count===0&&
+  f?.emptyRoster===true&&(f.heroAboard===true||f.heroAboard===false&&f.condition>=30)&&
+  seed.sharedChapter===0&&Number.isInteger(seed.sharedFlags)&&(seed.sharedFlags&3)===0&&
+  seed.flags===0&&event?.flags===0&&event.door===3&&event.phase==='harbor-service'&&
+  event.pendingMarker===1&&f.capital===true&&f.activeShips===0;
+}
+
+export function prepareOpeningService(stage,event,options){
+ const proof=verifiedReturns.get(event);
+ check(proof&&proof.stage===stage&&isVerifiedNewGameStage(stage)&&verifiedMenus.has(options)&&
+   openingServiceEligible(stage.session,event)&&openingHarborAtRest(stage,proof));
+ // 2D653..2D6E4: MENU #9. Shared CEE low bits are clear and CE8=1
+ // suppresses the extra greeting. 201A6 clears the capital restriction;
+ // 17D74 → 2D6FE masks rows 0 and 1 since there are no active ships.
+ const service=Object.freeze({...event,phase:'harbor-menu',options,disabledMask:3});
+ verifiedReturns.set(service,proof);
+ verifiedReturns.delete(event);
+ return service;
+}
+
+// 2D703..2D70F → 19093 / 18980: (60*8,104), six bytes per row,
+// 16px top inset, 24px pitch, eight-pixel margins around each hit box.
+export const openingMenuBox=Object.freeze({x:480,y:104,w:80,h:96,textX:496,textY:120,rowH:24});
+export function openingMenuRow(point){
+ const {x,y}=point??{},b=openingMenuBox;
+ if(!Number.isFinite(x)||!Number.isFinite(y)||x<b.x+8||x>=b.x+b.w-8||y<b.textY)return null;
+ const offset=y-b.textY;
+ return offset<3*b.rowH&&offset%b.rowH<16?Math.floor(offset/b.rowH):null;
+}
+
 // MAIN 20500..2050A → A184: one 15-bit draw modulo 3 plus 2.
 // The browser supplies entropy; it does not replay a historical random stream.
 export function sampleOpeningVisitTicks(rng=Math.random){
@@ -287,17 +338,20 @@ export function sampleOpeningVisitTicks(rng=Math.random){
  return 2+Math.floor(draw*32768)%3;
 }
 
-// The original 2056C..20582 F8 route bypasses the service. Only after
+// The 2056C..20582 F8 route bypasses service; an actual menu cancel
+// (1907C..1908D → 2D719, 2D73D → 20632) rejoins it. Only after
 // 20639..2064D does the outer loop add the visit ticks (1FFBE). Prepare
 // *one new* in-memory owner: no save slot, no old checkpoint, no departure.
 export function prepareOpeningWalk(stage,event,{portAssets,portDoors,visitTicks}={}){
  const proof=verifiedReturns.get(event);
  check(proof&&proof.stage===stage&&isVerifiedNewGameStage(stage)&&
   proof.portAssets===portAssets&&proof.portDoors===portDoors&&
-  openingHarborAtRest(stage,{portAssets,portDoors})&&
-  event.door===3&&event.phase==='harbor-return'&&event.pendingMarker===null);
+  openingHarborAtRest(stage,{portAssets,portDoors})&&event.door===3);
  const initial=stage.session,seed=initial.scenarioSeed;
- check(initial.heroId>=2&&seed.flags===0&&initial.fleet.count===0&&
+ check(initial.heroId<2
+  ?event.phase==='harbor-menu'&&event.pendingMarker===1&&verifiedMenus.has(event.options)
+  :event.phase==='harbor-return'&&event.pendingMarker===null);
+ check(seed.flags===0&&initial.fleet.count===0&&
   (initial.heroId===4)===Object.hasOwn(event,'bankWord'));
  const session={...initial,scenarioSeed:{...seed,flags:event.flags}};
  if(Object.hasOwn(event,'bankWord'))

@@ -74,6 +74,18 @@ export function parseNativeNewGameProfiles(block){
   requireSource(nation>=6||!(b[at(0x1106)+32*nation+0x12+allegiance]&0x10));
   const ability=at(0x11e6+heroId*14);
   const firstName=text(person,13),lastName=text(person+13,13);
+  // Only the unmodified first two standard harbor visits use this proof.
+  // 17ED3 inspects the separate ten captain fields and the 30-person list;
+  // 17D74 counts active fleet *status* bits, not merely assigned ship IDs.
+  const any=(count,test)=>Array.from({length:count},(_,i)=>i).some(test);
+  const harborProof=heroId<2?{
+   emptyRoster:b.subarray(at(0x2d57),at(0x2d57)+30).every(id=>id===255),
+   heroAboard:any(10,i=>b[at(0x5210)+30*i+27]===heroId),
+   condition:b[person+43],
+   capital:any(6,i=>b[at(0x1106)+32*i+10]===port),
+   activeShips:Array.from({length:10},(_,i)=>b[fleet+43+9*i+8]&0x30)
+     .filter(bits=>bits===0x10).length
+  }:null;
   return {
    heroId,heroName:firstName+' '+lastName,
    // Opening SNR gates use independent shared and personal selectors.
@@ -81,7 +93,7 @@ export function parseNativeNewGameProfiles(block){
    scenarioSeed:{firstName,lastName,enabled:!!(b[0]&0x40),rank:b[ability+13],
     chapter:b[at(0xc60)],section:b[at(0xc61)],flags:v.getUint32(at(0xc62),true),
     sharedChapter:b[at(0xcea)],sharedSection:b[at(0xceb)],
-    bankRemainder:b[at(0x1240)]},
+    bankRemainder:b[at(0x1240)],sharedFlags:b[at(0xcee)],harbor:harborProof},
    age:b[person+42],abilities:Array.from(b.subarray(person+28,person+35)),
    introductionId:50+heroId, // 1B14F..1B15C, DS:AB9A[0..5]
    scenario:heroId+1, // 37574..37594 and 1B52A: SNRn.DAT/MES, EVENTn.DAT

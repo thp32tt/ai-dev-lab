@@ -4,7 +4,8 @@ import {nativeNewGameHeroChoices,nativeNewGameSourceDemo} from "./native-new-gam
 import {readVerifiedNewGameProfiles,stageNativeNewGamePort,
  KOREAN_MESSAGES_SHA256,KOREAN_DOORS_SHA256} from "./native-new-game-source.js";
 import {verifyOpeningGraph,verifyOpeningTerrain,verifyOpeningPortraits,readVerifiedOpeningHarbor,
- advanceVerifiedOpeningHarbor,openingHarborWindow,prepareOpeningWalk,sampleOpeningVisitTicks}
+ advanceVerifiedOpeningHarbor,openingHarborWindow,prepareOpeningWalk,sampleOpeningVisitTicks,
+ readVerifiedHarborMenu,prepareOpeningService,openingMenuBox,openingMenuRow}
  from "./native-new-game-harbor.js";
 import {originalNewGameSelectorRect} from "./native-new-game-layout.js";
 import {nativeCanvasPointerPoint,nativeSystemMenuPointerHit,
@@ -228,6 +229,7 @@ function startTownBuildingRoute(buildingId){
 let systemUi = { mode: "system-menu", cursor: 0, slot: 0, messageId: null };
 let systemReturnMode=null; // Remember live native town/sea for ESC menu return.
 let newGameProfiles=null,newGameMessagesVerified=false,newGameDoorsVerified=false;
+let newGameHarborMenu=null;
 let newGameGraphVerified=false,newGameTerrainVerified=false,newGamePortraitsVerified=false;
 let newGameHeroCursor=0;
 let newGameHeroNotice="";
@@ -753,6 +755,63 @@ function moveOpeningWalk(direction){
   paintOpeningWalk(owner,owner.walk,owner.event);
 }
 
+function paintOpeningMenu(owner,service,cursor){
+  if(owner.event!==service){
+    // 37F90 closes the SNR windows before the normal handler.
+    const p=owner.stage.session,b=UI_LAYOUT.building;
+    drawTownArea({...p.portState,portId:p.port,actors:p.townActors,
+      facing:"up",stepParity:1},p.heroId);
+    drawBuildingImage(buildingImages[service.door],b.x,b.y,b.w,b.h);
+  }
+  const b=openingMenuBox;
+  drawSystemWindow(b);
+  service.options.forEach((label,i)=>{
+    const y=b.textY+b.rowH*i,disabled=service.disabledMask&(1<<i);
+    drawOriginalTextTop(label,b.textX,y,{color:disabled?"#827667":"#24160c"});
+    if(i===cursor){
+      const previous=ctx.strokeStyle;
+      ctx.strokeStyle="#8a2d13";
+      ctx.strokeRect(b.x+8.5,y-1.5,b.w-17,19);
+      ctx.strokeStyle=previous;
+    }
+  });
+  owner.event=service;
+  owner.menuCursor=cursor;
+  const status={...owner.status,phase:service.phase,door:service.door,page:service.page,
+    stopOffset:service.stopOffset,scenarioFlags:service.flags,menuIndex:9,
+    menuCursor:cursor,disabledMask:service.disabledMask};
+  $("runtime-status").textContent="항구 업무 · ↑↓로 선택 · Esc 또는 0으로 마을로 돌아가기";
+  $("debug").textContent=JSON.stringify(status,null,2);
+  publishControllerState(status);
+}
+
+function handleOpeningMenu(key,row=null){
+  const owner=openingHarbor,service=owner?.event;
+  if(!owner||owner.pending||owner.walk||service?.phase!=="harbor-menu")return;
+  const current=owner.menuCursor;
+  if(key==="escape"||key==="0"){
+    owner.pending=true;
+    try{
+      const walk=prepareOpeningWalk(owner.stage,service,
+        {portAssets,portDoors,visitTicks:owner.visitTicks});
+      paintOpeningWalk(owner,walk,service);
+    }catch{
+      $("runtime-status").textContent="원본 항구 복귀를 확인할 수 없습니다.";
+    }finally{owner.pending=false;}
+    return;
+  }
+  // 18F86 / 18F99 include the masked rows in cursor movement. It
+  // is confirmation (1904B..19058), not navigation, that they block.
+  if(["arrowup","w","8"].includes(key))paintOpeningMenu(owner,service,(current+2)%3);
+  else if(["arrowdown","s","2"].includes(key))paintOpeningMenu(owner,service,(current+1)%3);
+  else if(["enter","y","1"].includes(key)){
+    if(row!==null)paintOpeningMenu(owner,service,row);
+    $("runtime-status").textContent=(service.disabledMask&(1<<owner.menuCursor))
+      ?"지금은 선택할 수 없습니다. Esc 또는 0으로 돌아가기"
+      :"이 항구 업무의 다음 단계는 아직 지원하지 않습니다. Esc 또는 0으로 돌아가기";
+  }
+}
+
 function paintOpeningHarbor(owner,event){
   const p=owner.stage.session;
   const status={...owner.status,phase:event.phase,door:event.door,page:event.page};
@@ -801,7 +860,11 @@ function paintOpeningHarbor(owner,event){
         {portAssets,portDoors,visitTicks:owner.visitTicks});
       return paintOpeningWalk(owner,walk,event);
     }else if(event.phase==="harbor-service"){
-      notice="항구 대화 종료 · 다음 항구 업무는 아직 지원하지 않습니다.";
+      if(newGameHarborMenu){
+        const service=prepareOpeningService(owner.stage,event,newGameHarborMenu);
+        return paintOpeningMenu(owner,service,0);
+      }
+      notice="원본 항구 메뉴를 확인할 수 없습니다.";
     }else throw new Error("unsupported harbor state");
     notice+=" 확인 또는 Esc로 돌아가기";
     owner.terminal=true;
@@ -857,6 +920,8 @@ function handleNativeNewGameKey(key,event){
         arrowleft:"left",a:"left","4":"left",arrowright:"right",d:"right","6":"right"};
       if(Object.hasOwn(directions,key))moveOpeningWalk(directions[key]);
       else if(key==="escape"||key==="n"||key==="0")drawNewGameHeroSelect();
+    }else if(viewMode==="new-game-port"&&openingHarbor?.event?.phase==="harbor-menu"){
+      handleOpeningMenu(key);
     }else if(viewMode==="new-game-port"&&["arrowup","w","8"].includes(key)){
       void showOpeningHarbor();
     }else if(key==="escape"||key==="n"||key==="0"){
@@ -1194,6 +1259,9 @@ canvas.addEventListener("click", event => {
   }else if(viewMode==="new-game-port"){
     if(openingHarbor?.walk){
       moveOpeningWalk(nativeTownWalkPointerDirection(point,openingHarbor.walk.session.portState));
+    }else if(openingHarbor?.event?.phase==="harbor-menu"){
+      const row=openingMenuRow(point);
+      if(row!==null)handleOpeningMenu("enter",row);
     }else if(openingHarbor?.event){
       const b=openingHarbor.terminal?UI_LAYOUT.viewport:openingHarborWindow(openingHarbor.event.windowId);
       if(point.x>=b.x&&point.x<b.x+b.w&&point.y>=b.y&&point.y<b.y+b.h)
@@ -1361,6 +1429,7 @@ async function loadTables() {
   ]);
   menus = parseOffsetTextTable(menuBuf);
   menuDefs = parseMenuTable(menuBuf);
+  newGameHarborMenu=await readVerifiedHarborMenu(menuBuf);
   messages = parseOffsetTextTable(msgBuf);
   newGameMessagesVerified=await sha256Hex(new Uint8Array(msgBuf))===KOREAN_MESSAGES_SHA256;
   $("menus").replaceChildren(rows(menus, x => `#${x.index}  ${stripMenuControls(x.text)}`));

@@ -150,3 +150,35 @@ for(const tail of [
 assert.throws(()=>nextHarborRecord(branch,44,0,1));
 assert.throws(()=>advanceVerifiedOpeningHarbor(stage,{...own}));
 console.log('UW2 exact C7 window/portrait, dual flag F8, F2-only service, guarded signed bank amount PASS');
+
+const {openingServiceEligible,readVerifiedHarborMenu,prepareOpeningService,openingMenuRow}=
+ await import('../web/native-new-game-harbor.js');
+assert.equal(typeof openingServiceEligible,'function','F2 must inspect the standard harbor handler');
+const gate={heroId:0,scenario:1,port:9,fleet:{count:0},dateTime:{timeTick:24},
+ scenarioSeed:{sharedChapter:0,sharedFlags:0,flags:0,harbor:{
+ emptyRoster:true,heroAboard:true,condition:0,capital:true,activeShips:0}}};
+const finish={phase:'harbor-service',flags:0,door:3,pendingMarker:1};
+assert.equal(openingServiceEligible(gate,finish),true);
+const testGate=(values={},tick=24)=>openingServiceEligible({...gate,dateTime:{timeTick:tick},
+ scenarioSeed:{...gate.scenarioSeed,harbor:{...gate.scenarioSeed.harbor,...values}}},finish);
+assert.equal(testGate({heroAboard:false,condition:30}),true);
+for(const args of [{emptyRoster:false},{heroAboard:false,condition:29},{capital:false},{activeShips:1}])
+ assert.equal(testGate(args),false);
+for(const t of [18,54,NaN,22.1])assert.equal(testGate({},t),false);
+for(const t of [19,53])assert.equal(testGate({},t),true);
+for(const change of [{pendingMarker:null},{pendingMarker:0},{door:5},{phase:'harbor-return'},{flags:1}])
+ assert.equal(openingServiceEligible(gate,{...finish,...change}),false);
+for(const change of [{sharedFlags:1},{sharedFlags:2},{sharedChapter:1},{flags:1}])
+ assert.equal(openingServiceEligible({...gate,scenarioSeed:{...gate.scenarioSeed,...change}},finish),false);
+assert.equal(openingServiceEligible({...gate,heroId:2,scenario:3},finish),false);
+assert.equal(await readVerifiedHarborMenu(new ArrayBuffer(2579)),null);
+assert.throws(()=>prepareOpeningService(stage,finish,['A','B','C']));
+for(let i=0;i<3;i++){
+ const y=120+i*24;
+ assert.equal(openingMenuRow({x:488,y}),i);
+ assert.equal(openingMenuRow({x:551,y:y+15}),i);
+ for(const point of [{x:487,y},{x:552,y},{x:499,y:y+16},{x:499,y:y-1}])
+  assert.equal(openingMenuRow(point),null);
+}
+assert.equal(openingMenuRow(null),null);
+console.log('UW2 isolated standard F2 mask, exception gates and exact menu row boundaries PASS');

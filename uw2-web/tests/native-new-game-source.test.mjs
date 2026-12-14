@@ -26,6 +26,11 @@ w.setUint32(at(0x123a),1234,true);
 w.setInt16(at(0x123e),-21,true);
 block[at(0x1240)]=77;
 block[at(0xc3c)]=17;
+block.fill(255,at(0x2d57),at(0x2d57)+30);
+block[at(0x1106)+10]=ports[0];
+block[at(0x1242+50)+43]=41;
+block[at(0x2db2)+heroes[1]*133+43+8]=0x10;
+block[at(0xcee)]=4;
 const doorsBuffer=new Uint8Array(2424);
 const maps=Array(101);
 for(let id=0;id<6;id++){
@@ -63,6 +68,11 @@ for(const [id,p] of profiles.entries()){
  assert.equal(p.bankBalance,-2023);
  assert.equal(p.scenarioSeed.bankRemainder,77);
  assert.equal(p.dayFlags,17);
+ assert.equal(p.scenarioSeed.sharedFlags,4);
+ if(id===0)assert.deepEqual(p.scenarioSeed.harbor,
+  {emptyRoster:true,heroAboard:true,condition:0,capital:true,activeShips:0});
+ if(id===1)assert.deepEqual(p.scenarioSeed.harbor,
+  {emptyRoster:true,heroAboard:false,condition:41,capital:false,activeShips:1});
  assert.equal(p.dateTime.year,1523);
  assert.deepEqual([p.dateTime.month,p.dateTime.day,p.dateTime.hour,p.dateTime.minute],[3,9,10,20]);
  assert.equal(p.fleet.count,0);
@@ -133,7 +143,7 @@ const scope=vm.createContext({
  viewMode:'system-menu',newGameMessagesVerified:true,newGameDoorsVerified:true,
  kaoPortraits:Array(6).fill(true),nativeNewGameHeroChoices,nativeNewGameSourceDemo,originalNewGameSelectorRect,
  nativeNewGameHeroPointerHit,nativeYesNoPointerHit,UI_LAYOUT,portAssets,portDoors,
- newGameGraphVerified:false,newGameTerrainVerified:false,
+ newGameGraphVerified:false,newGameTerrainVerified:false,newGameHarborMenu:null,
  readVerifiedOpeningHarbor:async()=>{throw new Error("no source in this fixture");},
  loadBuffer:noop,stageNativeNewGamePort,uiGraph:{yesNo:{}},ctx:{drawImage:noop,strokeRect:noop},
  document:{createElement:()=>({})},drawOriginalGraph:noop,drawIndexedCanvas:noop,
@@ -305,6 +315,42 @@ assert.equal(scope.selected,live);assert.equal(scope.townRuntime.active,true);
 assert.deepEqual(live,{port:91,heroId:3,money:567});
 assert.equal(actions.filter(a=>Object.hasOwn(a,'load')).length,0);
 key('Escape');assert.equal(scope.viewMode,'new-game-select');
+// The standard handler must show its actual three rows BEFORE the
+// cancellation returns to the town. No activated item has a fallback.
+const {openingMenuRow,openingMenuBox}=await import('../web/native-new-game-harbor.js');
+let serviceExits=0;
+Object.assign(scope,{
+ newGameHarborMenu:['One','Two','Three'],openingMenuRow,openingMenuBox,
+ advanceVerifiedOpeningHarbor:()=>({phase:'harbor-service',page:1,door:3,stopOffset:112,flags:0,pendingMarker:1}),
+ prepareOpeningService:(s,e,menu)=>Object.freeze({...e,phase:'harbor-menu',options:menu,disabledMask:3}),
+ prepareOpeningWalk:(stage,event,{visitTicks})=>{
+  assert.equal(event.phase,'harbor-menu');assert.equal(visitTicks,3);
+  serviceExits++;
+  const session=structuredClone(stage.session);
+  session.portState.mapY++;session.portState.playerY++;
+  session.dateTime.timeTick+=visitTicks;
+  return {session,runtime:new PortWalkingRuntime(session,portAssets,portDoors)};
+ }
+});
+scope.newGameHeroCursor=1;
+key('Enter');key('Enter');key('ArrowUp');queries.at(-1).resolve(reply);await afterPaint();
+key('Enter');
+assert.equal(actions.at(-1).phase,'harbor-menu');
+assert.equal(actions.at(-1).menuCursor,0);assert.equal(actions.at(-1).disabledMask,3);
+assert.deepEqual(messagesPainted.slice(-3),[
+ {text:'One',x:496,y:120},{text:'Two',x:496,y:144},{text:'Three',x:496,y:168}]);
+key('Enter');assert.equal(serviceExits,0);
+key('ArrowUp');assert.equal(actions.at(-1).menuCursor,2);
+key('ArrowDown');assert.equal(actions.at(-1).menuCursor,0);
+scope.tap({x:500,y:145});assert.equal(actions.at(-1).menuCursor,1);
+scope.tap({x:500,y:165});assert.equal(actions.at(-1).menuCursor,1);
+scope.tap({x:500,y:169});assert.equal(actions.at(-1).menuCursor,2);
+key('Enter');assert.equal(serviceExits,0);assert.equal(actions.at(-1).phase,'harbor-menu');
+key('Escape',true);assert.equal(serviceExits,0);
+key('Escape');assert.equal(serviceExits,1);assert.equal(actions.at(-1).phase,'harbor-walk');
+assert.equal(actions.at(-1).mapY,42);assert.equal(actions.at(-1).dateTime.timeTick,34);
+key('Escape');assert.equal(serviceExits,1);assert.equal(scope.viewMode,'new-game-select');
+assert.equal(scope.selected,live);assert.equal(scope.townRuntime.active,true);
 scope.newGameHeroCursor=0;
 key('l');assert.equal(actions.filter(a=>Object.hasOwn(a,'load')).length,1);
 assert.equal(actions.at(-1).nativeNewGameDemo,true);

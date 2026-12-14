@@ -114,7 +114,7 @@ function changeSave(delta) {
 function runAction(action) {
   if (action === "start") {
     const mode=controller?.dataset.mode??"";
-    if(["system-menu","new-game-select","load-select","load-confirm","quit-ended"].includes(mode))
+    if(["system-menu","new-game-select","new-game-profile","new-game-port","load-select","load-confirm","quit-ended"].includes(mode))
       emitKey("Enter");
     else document.getElementById("run-button")?.click();
   }
@@ -217,6 +217,8 @@ window.addEventListener("uw2-game-state", event => {
     runtime: "게임",
     preview: "미리보기",
     "new-game-select": "새 게임 · 주인공 선택",
+    "new-game-profile": "새 게임 · 인물 소개",
+    "new-game-port": "새 게임 · 첫 항구",
     "quit-ended": "게임 종료 · 메인 메뉴로 복귀",
   };
   if (modeLabel) modeLabel.textContent = labels[state.mode] || String(state.mode || "게임");
@@ -244,7 +246,8 @@ window.addEventListener("uw2-game-state", event => {
   if(checkpointSaveButton)
     checkpointSaveButton.disabled=!!state.checkpointInFlight||!["town","sea"].includes(state.mode);
   if(checkpointLoadButton)
-    checkpointLoadButton.disabled=!!state.checkpointInFlight||state.mode==="loading"||state.mode==="opening";
+    checkpointLoadButton.disabled=!!state.checkpointInFlight||
+      ["loading","opening","opening-title"].includes(state.mode);
   // Sea has no background time progression except AUTO; a stopped
   // voyage cannot be "resumed" accidentally through the PAUSE control.
   if(pauseButton) pauseButton.disabled=state.mode==="sea"&&!state.autoSail;
@@ -272,7 +275,9 @@ window.addEventListener("uw2-game-state", event => {
 
   const music = state.music;
   if (musicLabel) {
-    if (!music?.loaded) musicLabel.textContent = "BGM 준비";
+    if (state.musicLoadError)
+      musicLabel.textContent = music?.rendered ? "BGM 다시 시도" : "BGM 없음";
+    else if (!music?.loaded) musicLabel.textContent = "BGM 준비";
     else if (!music?.rendered) musicLabel.textContent = "BGM 생성 필요";
     else musicLabel.textContent =
       (music.playing ? "♪" : "×") +

@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const app=fs.readFileSync(new URL('../web/app.js',import.meta.url),'utf8');
+assert.ok(app.includes('readVerifiedOpeningHarbor('),
+ 'New-game Up at a blocked harbor must read the original door scenario, not silently ignore it');
+const {openingHarborAtRest,parseOpeningDoor,readOpeningMessage,firstDoorWait,
+ initialCommonDoorReturns,readVerifiedOpeningHarbor,verifyOpeningTerrain}
+ =await import('../web/native-new-game-harbor.js');
+
+// Entirely synthetic fields and strings; no excerpts from game files.
+function book(entries,tail=64){
+ const chapter=32,base=chapter+6,stop=base+tail;
+ const data=new Uint8Array(stop+18),w=new DataView(data.buffer);
+ w.setUint32(16,chapter);w.setUint32(20,stop+3);w.setUint32(28,0xffffffff);
+ w.setUint16(chapter,6);w.setUint16(chapter+2,6+tail);w.setUint16(chapter+4,65535);
+ entries.forEach(([port,door,offset],i)=>{
+  const p=base+4*i;data[p]=port;data[p+1]=door;w.setUint16(p+2,offset);
+ });
+ data[base+4*entries.length]=255;
+ return {data,w,base,put:(offset,values)=>data.set(values,base+offset)};
+}
+function messages(strings){
+ const chunks=strings.map(t=>new TextEncoder().encode(t+'\0'));
+ let start=chunks.length*4;
+ const data=new Uint8Array(start+chunks.reduce((n,c)=>n+c.length,0)),v=new DataView(data.buffer);
+ chunks.forEach((c,i)=>{v.setUint32(i*4,start);data.set(c,start);start+=c.length;});
+ return data;
+}
+const map=new Uint8Array(96*96),port=14,x=35,y=40;
+const assets={maps:Array(100),chipNo:new Uint8Array(100),walkBounds:[[0,1,2,3]]};
+assets.maps[port]=map;
+const doors=Array(100);
+doors[port]=Array.from({length:12},(_,id)=>({id,x:id===3?x:8+id,y,present:true}));
+const seed={enabled:true,chapter:0,section:0,sharedChapter:0,sharedSection:0,
+ flags:0,rank:0,firstName:'Alex',lastName:'Example'};
+const session={heroId:1,scenario:2,port,portState:{mapX:x,mapY:y,viewX:23,viewY:27,playerX:12,playerY:13},
+ townActors:[],tradeFame:0,pirateFame:0,adventureFame:0,scenarioSeed:seed};
+const stage={ready:true,originalNewGameReady:false,phase:'before-scenario',session};
+const setup={portDoors:doors,portAssets:assets};
+assert.equal(openingHarborAtRest(stage,setup),false,'open up must not pretend to enter a door');
+map[y*96+x]=2;map[(y+1)*96+x-1]=2;map[(y+1)*96+x+2]=1;
+assert.equal(openingHarborAtRest(stage,setup),true);
+for(const i of [y*96+x,(y+1)*96+x-1,(y+1)*96+x+2]){
+ const old=map[i];map[i]=0;assert.equal(openingHarborAtRest(stage,setup),false);map[i]=old;
+}
+for(const change of [{port:15},{heroId:4},{scenario:5},
+ {townActors:[{active:true,x:x+1,y:y-2}]},{portState:{...session.portState,playerX:11}}]){
+ assert.equal(openingHarborAtRest({...stage,session:{...session,...change}},setup),false);
+}
+const first=book([[23,3,20],[port,3,24],[port,255,56]]),{data,base,put}=first;
+put(24,[0xad,0,0,30]); // flag 0 set? no -> skip case
+put(30,[0xac,1,0,46]); // flag 1 clear -> use the first wait
+put(34,[0x0c,63,0,1]);
+put(38,[0xc0,0,0xc8,0,1,0xc7]);put(46,[0xc0,0,0xc8,0,2,0xc7]);
+const blockBefore=data.slice();
+const branch=parseOpeningDoor(data,port,false);
+assert.equal(branch.offset,24);
+assert.equal(firstDoorWait(branch,0).messageId,1);
+assert.equal(firstDoorWait(branch,2).messageId,2);
+assert.throws(()=>firstDoorWait(branch,1),'unknown path must stop');
+assert.equal(parseOpeningDoor(book([[port,255,12],[port,3,16]]).data,port,false).offset,12);
+assert.equal(parseOpeningDoor(book([[163,255,12]]).data,port,true).offset,12);
+assert.throws(()=>parseOpeningDoor(book([[16,3,12]]).data,port,false));
+for(const [where,value] of [[19,255],[33,70],[35,99],[base+7,5],[base+11,100]]){
+ const bad=data.slice();bad[where]=value;assert.throws(()=>parseOpeningDoor(bad,port,false));
+}
+for(const [where,value] of [[27,24],[27,67],[35,62],[39,2],[43,0],[40,0xcb]]){
+ const bad=data.slice();bad[base+where]=value;
+ assert.throws(()=>firstDoorWait(parseOpeningDoor(bad,port,false),0));
+}
+assert.deepEqual(data,blockBefore);
+const mes=messages(['skip','$n and $s\nend','other']);
+assert.equal(readOpeningMessage(mes,1,seed),'Alex and Example\nend');
+for(const id of [-1,3,1.1,'1'])assert.throws(()=>readOpeningMessage(mes,id,seed));
+for(const text of ['$r11','\x01A','\0',''])assert.throws(()=>readOpeningMessage(messages([text]),0,seed));
+for(const [at,v] of [[3,2],[7,3],[11,0],[mes.length-1,99]]){
+ const bad=mes.slice();bad[at]=v;assert.throws(()=>readOpeningMessage(bad,2,seed));
+}
+const shared=book([[163,255,8]],210);
+shared.put(8+126,[0xad,16,0,195]);shared.put(195,[0xf2]);
+const common=parseOpeningDoor(shared.data,port,true);
+assert.equal(initialCommonDoorReturns(common,session),true);
+for(const change of [{tradeFame:1000},{scenarioSeed:{...seed,rank:8}}]){
+ assert.equal(initialCommonDoorReturns(common,{...session,...change}),false);
+}
+shared.put(195,[0xf8]);
+assert.equal(initialCommonDoorReturns(parseOpeningDoor(shared.data,port,true),session),false);
+assert.equal(await verifyOpeningTerrain(new ArrayBuffer(10),new ArrayBuffer(8),new ArrayBuffer(24)),false);
+const requested=[];
+const loadBuffer=async name=>{requested.push(name);return new ArrayBuffer(40);};
+await assert.rejects(readVerifiedOpeningHarbor(stage,{...setup,loadBuffer,assetsVerified:false}));
+assert.deepEqual(requested,[]);
+await assert.rejects(readVerifiedOpeningHarbor(stage,{...setup,loadBuffer,assetsVerified:true}),/SHA-256|mismatch/);
+assert.deepEqual(requested.sort(),['SNR0.DAT','SNR2.DAT','SNR2.MES']);
+console.log('UW2 blocked harbor → conditional shared return → original scenario name substitution at first wait PASS');

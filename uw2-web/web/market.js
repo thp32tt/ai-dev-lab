@@ -34,8 +34,12 @@ export function ordinaryGoodsPrice(base,rate) {
 }
 
 export function decodeMarketAssets(data1Buffer) {
-  const archive=decodeLS11(data1Buffer);
-  const raw=archive.decoded[15]?.data;
+  return parseMarketChunk(decodeLS11(data1Buffer,16).decoded[15]?.data);
+}
+
+// Shared with the original new-game seed. Do not decompress DATA1 twice
+// for its markets and starting profiles.
+export function parseMarketChunk(raw) {
   if (!raw) throw new Error("DATA1.LZW part 15 missing");
   if (MARKET_TABLE + MARKET_COUNT*0x80 > raw.length) {
     throw new Error("DATA1 market table outside part 15");

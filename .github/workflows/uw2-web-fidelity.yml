@@ -2,7 +2,7 @@ name: UW2 Web Fidelity Static Gate
 
 on:
   push:
-    branches: [uw2-web-port]
+    branches: [uw2-web-port, uw2-web-dec14-native-start]
     paths:
       - 'uw2-web/**'
       - '.github/workflows/uw2-web-fidelity.yml'
@@ -223,6 +223,9 @@ jobs:
           node uw2-web/tests/native-browser-boot-visibility.test.mjs
           node uw2-web/tests/native-browser-post-opening-fatal.test.mjs
           node uw2-web/tests/native-new-game-hero.test.mjs
+          node uw2-web/tests/native-new-game-source.test.mjs
+          node --check uw2-web/web/native-new-game-harbor.js
+          node uw2-web/tests/native-new-game-harbor.test.mjs
           node uw2-web/tests/native-original-hero-roster.test.mjs
           node uw2-web/tests/original-new-game-init-proof.test.mjs
           node uw2-web/tests/original-new-game-call-ledger.test.mjs

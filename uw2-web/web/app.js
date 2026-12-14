@@ -1,6 +1,10 @@
 import { parseOffsetTextTable, parseMenuTable, parseSaveSlots, parseKoreanPortTable, stripMenuControls, stripUw2MessageControls } from "./binary.js";
 import { classifyNativeSaveEntry } from "./native-save-entry.js";
 import {nativeNewGameHeroChoices,nativeNewGameSourceDemo} from "./native-new-game-hero.js";
+import {readVerifiedNewGameProfiles,stageNativeNewGamePort,
+ KOREAN_MESSAGES_SHA256,KOREAN_DOORS_SHA256} from "./native-new-game-source.js";
+import {verifyOpeningGraph,verifyOpeningTerrain,readVerifiedOpeningHarbor}
+ from "./native-new-game-harbor.js";
 import {originalNewGameSelectorRect} from "./native-new-game-layout.js";
 import {nativeCanvasPointerPoint,nativeSystemMenuPointerHit,
  nativeLoadSlotPointerHit,nativeNewGameHeroPointerHit,
@@ -62,7 +66,7 @@ import { D2MusicPlayer } from "./music.js";
 import {NativeD2OpeningPlayer} from "./native-d2-opening-audio.js";
 import {sha256Hex} from "./native-sha256.js";
 import {UW2_EVIDENCE_FILES} from "./reverse-evidence.js";
-import { parseUw2Fonts, drawUw2Text } from "./font.js";
+import { parseUw2Fonts, drawUw2Text, measureUw2Text } from "./font.js";
 import { UI_LAYOUT, UI_GRAPH_RECORD, buildingGraphRecordForPort } from "./ui-layout.js";
 import { originalTownHudEntries } from "./native-town-hud.js";
 import { nativeSeaDayCount } from "./native-sea-hud.js";
@@ -82,7 +86,7 @@ import {
 } from "./pub.js";
 import {
   GOODS_CATEGORY_NAMES,
-  decodeMarketAssets,
+  parseMarketChunk,
   currentPortMarket,
   buyGoods,
   sellGoods,
@@ -222,6 +226,8 @@ function startTownBuildingRoute(buildingId){
 
 let systemUi = { mode: "system-menu", cursor: 0, slot: 0, messageId: null };
 let systemReturnMode=null; // Remember live native town/sea for ESC menu return.
+let newGameProfiles=null,newGameMessagesVerified=false,newGameDoorsVerified=false;
+let newGameGraphVerified=false,newGameTerrainVerified=false;
 let newGameHeroCursor=0;
 let newGameHeroNotice="";
 let systemMenuPending = false;
@@ -600,12 +606,13 @@ function enterSystemMenu(cursor = 0) {
 
 
 function drawNewGameHeroSelect(){
+  openingHarbor=null;
   // A distinct visible MAIN menu route, not a reused Load Data list.
   // Six portrait indices come directly from the original KAO source.
   const heroes=nativeNewGameHeroChoices(slots,originalHeroNames);
   drawSystemBase();
   drawSystemWindow({x:44,y:12,w:552,h:375});
-  drawOriginalTextTop("Start New Game · 주인공 선택",126,24,{color:"#24160c"});
+  drawOriginalTextTop("새 게임   주인공 선택",216,24,{color:"#24160c"});
   // The original Korean selector is NOT a 3x2 grid. All six hit-boxes
   // derive from MAIN.EXE DS:AB6E and the 64x80 selector extent.
   for(const hero of heroes){
@@ -624,25 +631,154 @@ function drawNewGameHeroSelect(){
   const active=heroes[newGameHeroCursor];
   // Text belongs outside the source rectangles: the original UI uses
   // those precise areas to select characters, not save preview rows.
-  drawOriginalTextTop(active.label.slice(0,18),56,366,
+  drawOriginalTextTop((newGameProfiles?.[active.id]?.heroName??active.label).slice(0,18),56,366,
     {color:"#24160c"});
-  drawOriginalTextTop(active.sourceSlot===null?"새 게임 초기 상태 미복원":
-    `원본 저장 ${active.sourceSlot+1} · 저장 시점 체험`,328,366,
+  drawOriginalTextTop(active.sourceSlot===null?"Enter : 인물 소개":
+    `L : 기존 저장 ${active.sourceSlot+1} 체험`,328,366,
     {color:"#24160c"});
   viewMode="new-game-select";
   const hero=heroes[newGameHeroCursor];
   $("runtime-status").textContent=newGameHeroNotice||
-    (hero.sourceSlot===null
-      ?"새 게임 초기 데이터 미확인 · 이 주인공의 시작은 보류"
-      :"새 게임 초기 데이터 미확인 · Enter는 기존 원본 저장 시점부터 체험");
+    "방향키로 선택 · Enter 또는 초상화로 인물 소개 · Esc로 돌아가기";
   publishControllerState({newGameHero:hero.id,
     originalNewGameReady:false,sourceSnapshotSlot:hero.sourceSlot});
 }
 function enterNativeNewGameSelect(){
   newGameHeroCursor=0;newGameHeroNotice="";
   drawNewGameHeroSelect();
+  renderSlots();
 }
+
+// MAIN 1B02D..1B15C reads the selected person's age and seven attributes
+// plus a hero-specific MESSAGE record. Do not substitute a progressed save.
+function drawNewGameProfile(profile){
+  drawSystemBase();
+  drawSystemWindow({x:48,y:20,w:544,h:302});
+  const portrait=document.createElement("canvas");
+  drawIndexedCanvas(portrait,kaoPortraits[profile.heroId],64,80,1);
+  ctx.drawImage(portrait,72,44);
+  drawOriginalTextTop(profile.heroName,160,42,{color:"#8a2d13"});
+  drawOriginalTextTop(formattedMessage(939,[profile.age]),446,42);
+  // The pinned MESSAGE rows contain the two left-hand headings as well
+  // as the seven attribute labels. Strip display spacing, not story text.
+  const [a,b,c,d]=[935,936,937,938].map(id=>formattedMessage(id).replace(/[^가-힣]/gu,""));
+  const labels=[a.slice(2,5),a.slice(5),b.slice(0,2),b.slice(2),c.slice(2,4),c.slice(4),d];
+  profile.abilities.forEach((value,i)=>{
+    const x=160+(i%3)*139,y=70+Math.floor(i/3)*21;
+    drawOriginalTextTop(labels[i],x,y);
+    drawOriginalTextTop(String(value),x+76,y,{color:"#8a2d13"});
+  });
+  drawOriginalTextTop("시작항  "+profile.portName,299,112);
+  const bio=formattedMessage(profile.introductionId);
+  let line="",y=148;
+  for(const ch of bio){
+    if(ch==="\n"||measureUw2Text(fontAssets,line+ch)>488){
+      drawOriginalTextTop(line,72,y);
+      line="";y+=19;
+    }
+    if(ch!=="\n")line+=ch;
+  }
+  drawOriginalTextTop(line,72,y);
+  drawOriginalTextTop(formattedMessage(947),72,281,{color:"#8a2d13"});
+  drawOriginalTextTop("Enter : 확인     Esc : 취소",270,281);
+  const yn=UI_LAYOUT.yesNo;
+  drawOriginalGraph(uiGraph.yesNo,yn.x,yn.y,yn.w,yn.h);
+  viewMode="new-game-profile";
+  $("runtime-status").textContent=profile.heroName+" · "+profile.portName+
+    " · 원래 이름으로 첫 항구 보기";
+  publishControllerState({newGameHero:profile.heroId,originalNewGameReady:false});
+}
+
+// One temporary owner per visit. A late asset response must not paint
+// over another hero, the same hero on retry, or a restored checkpoint.
+let openingHarbor=null;
+function drawNewGamePort(){
+  const stage=stageNativeNewGamePort(newGameProfiles,newGameHeroCursor,{portAssets,portDoors});
+  if(!stage.ready){
+    newGameHeroNotice="시작항의 원본 위치를 확인할 수 없습니다.";
+    drawNewGameHeroSelect();return;
+  }
+  // Keep selected, live town/sea and their checkpoint owner intact. At this
+  // boundary the event has NOT yet granted a ship or released town control.
+  const p=stage.session;
+  drawOriginalSceneFrame("town");
+  for(const line of originalTownHudEntries(p))
+    drawOriginalPanelText(line.text,line.x,line.y+14,{scale:line.scale});
+  drawTownArea({...p.portState,portId:p.port,actors:p.townActors,
+    facing:"down",stepParity:0},p.heroId);
+  drawSystemWindow({x:104,y:16,w:368,h:58});
+  drawOriginalTextTop(p.portName+"   "+p.heroName,120,27,{color:"#8a2d13"});
+  drawOriginalTextTop("위쪽 : 항구 대화   Esc : 돌아가기",120,46);
+  viewMode="new-game-port";
+  const status={mode:viewMode,phase:stage.phase,heroId:p.heroId,hero:p.heroName,
+    port:p.port,portName:p.portName,...p.portState,dateTime:p.dateTime,
+    money:p.money,fleet:p.fleet,scenario:p.scenario,originalNewGameReady:false};
+  $("debug").textContent=JSON.stringify(status,null,2);
+  openingHarbor={stage,status,pending:false,shown:false};
+  $("runtime-status").textContent=p.portName+
+    " · ↑ 또는 인물 위쪽을 눌러 항구 대화 · Esc로 돌아가기 · 이동과 저장은 아직 지원하지 않습니다.";
+  publishControllerState(status);
+}
+
+async function showOpeningHarbor(){
+  const owner=openingHarbor;
+  if(!owner||owner.pending||owner.shown||viewMode!=="new-game-port")return;
+  const current=()=>viewMode==="new-game-port"&&openingHarbor===owner;
+  owner.pending=true;
+  $("runtime-status").textContent="항구 대화를 읽고 있습니다. Esc로 돌아가기";
+  try{
+    const event=await readVerifiedOpeningHarbor(owner.stage,{portDoors,portAssets,loadBuffer,
+      assetsVerified:newGameGraphVerified&&newGameTerrainVerified&&newGameDoorsVerified});
+    if(!current())return;
+    const image=buildingImages[event.door];
+    if(!image)throw new Error("original harbor portrait unavailable");
+    // MAIN 3675E, 36787, 367F5: window 0 at 30 text cells, 8 px;
+    // start text at cell 32 within a 26-cell area. Keep source newlines.
+    const lines=[];
+    let row="";
+    for(const ch of event.text){
+      if(ch==="\n"||measureUw2Text(fontAssets,row+ch)>26*8){
+        lines.push(row);row="";
+      }
+      if(ch!=="\n")row+=ch;
+    }
+    lines.push(row);
+    if(lines.length>7)throw new Error("original window overflow");
+    const p=owner.stage.session;
+    drawTownArea({...p.portState,portId:p.port,actors:p.townActors,
+      facing:"up",stepParity:1},p.heroId);
+    const b=UI_LAYOUT.building;
+    drawBuildingImage(image,b.x,b.y,b.w,b.h);
+    drawSystemWindow({x:240,y:8,w:240,h:128});
+    lines.forEach((line,i)=>drawOriginalTextTop(line,256,16+i*16));
+    owner.shown=true;
+    const status={...owner.status,phase:event.phase,door:event.door,
+      messageId:event.messageId,waitOffset:event.waitOffset};
+    $("debug").textContent=JSON.stringify(status,null,2);
+    $("runtime-status").textContent="항구 첫 대사 · 이후 진행은 아직 지원하지 않습니다. 확인 또는 Esc로 돌아가기";
+    publishControllerState(status);
+  }catch{
+    if(current())$("runtime-status").textContent=
+      "원본 항구 대화를 확인할 수 없습니다. ↑로 재시도 · Esc로 돌아가기";
+  }finally{
+    owner.pending=false;
+  }
+}
+
 function handleNativeNewGameKey(key,event){
+  if(viewMode==="new-game-profile"||viewMode==="new-game-port"){
+    event.preventDefault();
+    if(event.repeat)return true;
+    if(viewMode==="new-game-port"&&["arrowup","w","8"].includes(key)){
+      void showOpeningHarbor();
+    }else if(key==="escape"||key==="n"||key==="0"){
+      drawNewGameHeroSelect();
+    }else if(key==="enter"||key==="y"||key==="1"){
+      if(viewMode==="new-game-profile")drawNewGamePort();
+      else drawNewGameHeroSelect();
+    }
+    return true;
+  }
   const move={arrowleft:-1,a:-1,"4":-1,arrowright:1,d:1,"6":1,
     arrowup:-3,w:-3,"8":-3,arrowdown:3,s:3,"2":3};
   if(Object.hasOwn(move,key)){
@@ -656,20 +792,31 @@ function handleNativeNewGameKey(key,event){
   }
   if(key==="enter"){
     event.preventDefault();
+    if(event.repeat)return true;
+    const p=newGameProfiles?.[newGameHeroCursor];
+    if(!p||!newGameMessagesVerified||!newGameDoorsVerified||!kaoPortraits[p.heroId]){
+      newGameHeroNotice="새 게임 원본 데이터를 확인할 수 없습니다. 기존 저장은 불러오지 않았습니다.";
+      drawNewGameHeroSelect();return true;
+    }
+    drawNewGameProfile(p);return true;
+  }
+  // Legacy, explicit saved-game sample. Enter and portrait taps NEVER
+  // reach this branch, whether a particular hero has a save or not.
+  if(key==="l"){
+    event.preventDefault();
     const demo=nativeNewGameSourceDemo(
       nativeNewGameHeroChoices(slots,originalHeroNames),newGameHeroCursor,slots);
     if(demo.allowed){
       const started=selectLoadedSlot(demo.slotIndex);
       if(started){
         $("runtime-status").textContent=
-          "원본 저장 시점 체험 · 실제 Start New Game 초기화는 미구현";
+          "원본 저장 시점 체험 · 시나리오를 포함한 실제 Start New Game 초기화는 미구현";
         publishControllerState({nativeNewGameDemo:true});
         return true;
       }
       newGameHeroNotice="원본 저장 위치 검증 실패 · 다른 주인공을 선택하세요";
     }else{
-      newGameHeroNotice=
-        "실제 새 게임의 초기 선단·날짜·항구·스토리 미복원 · 시작 보류";
+      newGameHeroNotice="이 주인공의 기존 저장이 없습니다.";
     }
     drawNewGameHeroSelect();return true;
   }
@@ -769,7 +916,8 @@ function selectLoadedSlot(index) {
 
 function handleSystemKey(event) {
   const key = event.key.toLowerCase();
-  if(viewMode==="new-game-select")return handleNativeNewGameKey(key,event);
+  if(viewMode==="new-game-select"||viewMode==="new-game-profile"||viewMode==="new-game-port")
+    return handleNativeNewGameKey(key,event);
   if(viewMode==="quit-ended"){
     if(!["shift","control","alt","meta"].includes(key)){
       event.preventDefault();
@@ -952,6 +1100,17 @@ canvas.addEventListener("click", event => {
     newGameHeroCursor=hit;
     newGameHeroNotice="";
     handleSystemKey({key:"Enter",preventDefault(){}});
+  }else if(viewMode==="new-game-profile"){
+    const hit=nativeYesNoPointerHit(point);
+    if(hit!==null)handleSystemKey({key:hit==="yes"?"Enter":"Escape",preventDefault(){}});
+  }else if(viewMode==="new-game-port"){
+    if(openingHarbor?.shown){
+      if(point.x>=240&&point.x<480&&point.y>=8&&point.y<136)
+        handleSystemKey({key:"Escape",preventDefault(){}});
+    }else if(point.x>=104&&point.x<472&&point.y>=16&&point.y<74){
+      handleSystemKey({key:point.y>=43&&point.x<300?"ArrowUp":"Escape",preventDefault(){}});
+    }else if(nativeTownWalkPointerDirection(point,openingHarbor?.stage.session.portState)==="up")
+      handleSystemKey({key:"ArrowUp",preventDefault(){}});
   }else if(viewMode==="load-select"){
     const hit=nativeLoadSlotPointerHit(point);
     if(hit===null)return;
@@ -1112,6 +1271,7 @@ async function loadTables() {
   menus = parseOffsetTextTable(menuBuf);
   menuDefs = parseMenuTable(menuBuf);
   messages = parseOffsetTextTable(msgBuf);
+  newGameMessagesVerified=await sha256Hex(new Uint8Array(msgBuf))===KOREAN_MESSAGES_SHA256;
   $("menus").replaceChildren(rows(menus, x => `#${x.index}  ${stripMenuControls(x.text)}`));
   $("messages").replaceChildren(rows(messages.slice(0, 120), x => `#${x.index}  ${x.text.replace(/\n/g, " / ")}`));
 }
@@ -1196,7 +1356,12 @@ async function loadWorldSupport() {
     loadBuffer("WINDCUR.DAT"),
   ]);
   worldAssets = decodeWorldAssets(worldBuf, data1Buf);
-  marketAssets = decodeMarketAssets(data1Buf);
+  const block=decodeLS11(data1Buf,16).decoded[15]?.data;
+  marketAssets=parseMarketChunk(block);
+  // A different DATA1 revision must not be treated as a fresh campaign,
+  // or deny the existing, independently verified Load Data path.
+  try{newGameProfiles=await readVerifiedNewGameProfiles(block);}
+  catch{newGameProfiles=null;}
   windCur = parseWindCur(windBuf);
 }
 
@@ -1206,6 +1371,8 @@ async function loadTownSupport() {
     loadBuffer("GRAPH.DAT"),
   ]);
   portDoors = parsePortDoors(zaBuf);
+  newGameDoorsVerified=await sha256Hex(new Uint8Array(zaBuf))===KOREAN_DOORS_SHA256;
+  newGameGraphVerified=await verifyOpeningGraph(graphBuf);
   const records = readGraphRecords(new Uint8Array(graphBuf));
   // Keep #6..#21: normal building records are id+6, and MAIN.EXE can
   // substitute #20 for building id 10 when CHIP_NO[currentPort] == 2.
@@ -1226,6 +1393,7 @@ async function loadPortMaps() {
     loadBuffer("CHIP_NO.DAT"),
   ]);
   portAssets = decodePortAssets(chipBuf, mapBuf, chipNoBuf);
+  newGameTerrainVerified=await verifyOpeningTerrain(chipBuf,mapBuf,chipNoBuf);
   $("portmap-status").textContent =
     `7 tile banks × 240 tiles · PORTMAP ${portAssets.maps.length}개 · CHIP_NO ${portAssets.chipNo.length}개`;
   renderSelectedPortMap();
@@ -1242,7 +1410,7 @@ function renderSlots() {
     // session or bypass an asynchronous browser checkpoint transaction.
     const previewAdmission=()=>canPreviewNativeOriginalSaveSlot(slot,{
       liveTown:townRuntime,liveSea:seaRuntime,checkpointInFlight,
-      bootReady:bootGate.canShowSystemMenu()
+      bootReady:bootGate.canShowSystemMenu()&&!viewMode.startsWith("new-game-")
     });
     btn.disabled = !previewAdmission();
     btn.textContent = slot.empty
@@ -1352,6 +1520,8 @@ function drawPreview(slot) {
 function drawOpeningTitleHold(reason = "complete") {
   if (!openingTitle) return;
   viewMode = "opening-title";
+  // The intro no longer owns audio, even if required MAIN data is still pending.
+  musicPlayer?.pause();
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   drawOpeningFit(ctx, openingTitle, 0, 0, canvas.width, canvas.height, { noUpscale: true });
@@ -2370,6 +2540,21 @@ function drawTownDialogue(talk) {
   );
   drawOriginalPanelText("▼", x + Math.floor((w - 16) / 2), y + h - 12, { color: "#6e431b" });
 }
+function drawTownArea(st,heroId){
+  renderTownView(ctx, portAssets, st.portId, st, UI_VIEW_X, UI_VIEW_Y, !charAssets);
+  if (charAssets) {
+    const fixedParity = st.stepParity & 1;
+    for (const actor of st.actors ?? []) {
+      if (!actor.active) continue;
+      const sx = actor.x - st.viewX;
+      const sy = actor.y - st.viewY;
+      if (sx < -1 || sy < -1 || sx > 22 || sy > 22) continue;
+      const frame = folkFrameIndex(actor, fixedParity);
+      drawFolkSprite(ctx, charAssets, frame, sx, sy, UI_VIEW_X, UI_VIEW_Y);
+    }
+    drawHeroSprite(ctx, charAssets, heroId, st, UI_VIEW_X, UI_VIEW_Y);
+  }
+}
 function renderTownScreen() {
   if (!townRuntime || !portAssets) return;
   const st = townRuntime.snapshot();
@@ -2396,19 +2581,7 @@ function renderTownScreen() {
     }
     renderBuildingInterface(st);
   } else {
-    renderTownView(ctx, portAssets, st.portId, st, UI_VIEW_X, UI_VIEW_Y, !charAssets);
-    if (charAssets) {
-      const fixedParity = st.stepParity & 1;
-      for (const actor of st.actors ?? []) {
-        if (!actor.active) continue;
-        const sx = actor.x - st.viewX;
-        const sy = actor.y - st.viewY;
-        if (sx < -1 || sy < -1 || sx > 22 || sy > 22) continue;
-        const frame = folkFrameIndex(actor, fixedParity);
-        drawFolkSprite(ctx, charAssets, frame, sx, sy, UI_VIEW_X, UI_VIEW_Y);
-      }
-      drawHeroSprite(ctx, charAssets, selected?.heroId ?? 0, st, UI_VIEW_X, UI_VIEW_Y);
-    }
+    drawTownArea(st,selected?.heroId ?? 0);
     $("runtime-status").textContent = `항구 · ${st.portName}`;
     if (st.talk) {
       drawTownDialogue(st.talk);
@@ -2549,9 +2722,12 @@ $("opening-button").addEventListener("click", startOpeningPlayback);
 $("opening-audio-enable").addEventListener("click",()=>{
   if(viewMode!=="opening"||!musicPlayer?.rendered)return;
   musicAutostartPending=false;
-  musicPlayer.play(0).then(publishControllerState).catch(err=>{
-    $("runtime-status").textContent="오프닝 BGM 활성화 오류: "+err.message;
-    publishControllerState();
+  const player = musicPlayer;
+  player.play(0).then(publishControllerState).catch(err=>{
+    // Only required data failures belong in the boot watchdog's status.
+    if (viewMode !== "opening" || musicPlayer !== player) return;
+    player.pause();
+    publishControllerState({ musicLoadError: String(err?.message ?? err) });
   });
 });
 
@@ -2594,7 +2770,7 @@ $("run-button").addEventListener("click", () => {
   // source-backed MAIN Load Data menu, even via a scripted DOM click.
   if(!canPreviewNativeOriginalSaveSlot(slots[selected?.index],{
     liveTown:townRuntime,liveSea:seaRuntime,checkpointInFlight,
-    bootReady:bootGate.canShowSystemMenu()
+    bootReady:bootGate.canShowSystemMenu()&&!viewMode.startsWith("new-game-")
   }))return;
   startSelectedGame();
 });
@@ -2901,13 +3077,6 @@ const gameBoot = Promise.allSettled([
   loadWorldSupport(),
   loadCharacterSupport(),
   loadFontSupport(),
-  // Audio is optional to the original save/scene boot. A decoder or
-  // autoplay failure must never hold MAIN or discard playable resources.
-  loadMusicSupport().catch(err=>{
-    musicPlayer=null;
-    publishControllerState({musicLoadError:String(err?.message??err)});
-    return null;
-  }),
 ]).then(results => {
   const failed = results.filter(r => r.status === "rejected");
   if (failed.length) {
@@ -2919,6 +3088,14 @@ const gameBoot = Promise.allSettled([
     return; // Do not treat rejected original data as MAIN.EXE boot readiness.
   }
   if (bootGate.settleGameResources()) enterSystemMenu(0);
+});
+
+// An optional audio fetch (including the generated manifest) can remain
+// pending indefinitely. It must neither gate MAIN nor mask required failures.
+// loadMusicSupport uses the current viewMode when the audio finally arrives.
+void loadMusicSupport().catch(err => {
+  musicPlayer = null;
+  publishControllerState({ musicLoadError: String(err?.message ?? err) });
 });
 
 Promise.allSettled([openingBoot, gameBoot]);

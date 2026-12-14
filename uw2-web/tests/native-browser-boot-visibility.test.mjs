@@ -65,3 +65,15 @@ const hang=runBoot();hang.timeout();
 assert.equal(hang.diagnostics().failed,true);
 assert.match(hang.diagnostics().message,/화면이 시작되지 않았습니다/);
 console.log('UW2 browser boot paints before modules; startup errors visible/retry; no stale static cache: PASS');
+
+// Firefox at 320x568 clipped the last column; at 844x390 the U and AUTO
+// centres were outside the 390px controller. Both layouts need two flexible
+// utility columns, even when the outer landscape viewport exceeds 680px.
+const style = fs.readFileSync(new URL('../web/style.css',import.meta.url),'utf8');
+const phone = style.slice(style.indexOf('@media(max-width:390px)'),
+  style.indexOf('@media(orientation:landscape)'));
+const landscape = style.slice(style.indexOf('@media(orientation:landscape)'));
+for(const scope of [phone,landscape])
+  assert.match(scope,/\.utility-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+assert.match(phone,/\.action-pad\s*\{[^}]*grid-template-columns:\s*min\(100px,\s*48%\)/);
+console.log('UW2 narrow portrait and fixed-width landscape control bounds policy PASS');

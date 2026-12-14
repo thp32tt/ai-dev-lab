@@ -3,7 +3,8 @@ import { classifyNativeSaveEntry } from "./native-save-entry.js";
 import {nativeNewGameHeroChoices,nativeNewGameSourceDemo} from "./native-new-game-hero.js";
 import {readVerifiedNewGameProfiles,stageNativeNewGamePort,
  KOREAN_MESSAGES_SHA256,KOREAN_DOORS_SHA256} from "./native-new-game-source.js";
-import {verifyOpeningGraph,verifyOpeningTerrain,readVerifiedOpeningHarbor}
+import {verifyOpeningGraph,verifyOpeningTerrain,verifyOpeningPortraits,readVerifiedOpeningHarbor,
+ advanceVerifiedOpeningHarbor,openingHarborWindow,prepareOpeningWalk,sampleOpeningVisitTicks}
  from "./native-new-game-harbor.js";
 import {originalNewGameSelectorRect} from "./native-new-game-layout.js";
 import {nativeCanvasPointerPoint,nativeSystemMenuPointerHit,
@@ -227,7 +228,7 @@ function startTownBuildingRoute(buildingId){
 let systemUi = { mode: "system-menu", cursor: 0, slot: 0, messageId: null };
 let systemReturnMode=null; // Remember live native town/sea for ESC menu return.
 let newGameProfiles=null,newGameMessagesVerified=false,newGameDoorsVerified=false;
-let newGameGraphVerified=false,newGameTerrainVerified=false;
+let newGameGraphVerified=false,newGameTerrainVerified=false,newGamePortraitsVerified=false;
 let newGameHeroCursor=0;
 let newGameHeroNotice="";
 let systemMenuPending = false;
@@ -712,28 +713,54 @@ function drawNewGamePort(){
   viewMode="new-game-port";
   const status={mode:viewMode,phase:stage.phase,heroId:p.heroId,hero:p.heroName,
     port:p.port,portName:p.portName,...p.portState,dateTime:p.dateTime,
-    money:p.money,fleet:p.fleet,scenario:p.scenario,originalNewGameReady:false};
+    money:p.money,bankBalance:p.bankBalance,fleet:p.fleet,scenario:p.scenario,originalNewGameReady:false};
   $("debug").textContent=JSON.stringify(status,null,2);
-  openingHarbor={stage,status,pending:false,shown:false};
+  openingHarbor={stage,status,pending:false,event:null,terminal:false,walk:null,visitTicks:null};
   $("runtime-status").textContent=p.portName+
     " · ↑ 또는 인물 위쪽을 눌러 항구 대화 · Esc로 돌아가기 · 이동과 저장은 아직 지원하지 않습니다.";
   publishControllerState(status);
 }
 
-async function showOpeningHarbor(){
+function paintOpeningWalk(owner,walk,event){
+  const {session:p,runtime}=walk;
+  const status={...owner.status,...p.portState,phase:"harbor-walk",door:event.door,
+    page:event.page,stopOffset:event.stopOffset,scenarioFlags:p.scenarioSeed.flags,
+    dateTime:{...p.dateTime},money:p.money,bankBalance:p.bankBalance};
+  drawOriginalSceneFrame("town");
+  for(const line of originalTownHudEntries(p))
+    drawOriginalPanelText(line.text,line.x,line.y+14,{scale:line.scale});
+  drawTownArea(runtime.snapshot(),p.heroId);
+  owner.walk=walk;
+  owner.event=event;
+  $("debug").textContent=JSON.stringify(status,null,2);
+  $("runtime-status").textContent=p.portName+
+    " · 방향키나 지도로 걷기 · 건물·주민 대화와 저장은 아직 지원하지 않습니다. Esc로 돌아가기";
+  publishControllerState(status);
+}
+
+function moveOpeningWalk(direction){
   const owner=openingHarbor;
-  if(!owner||owner.pending||owner.shown||viewMode!=="new-game-port")return;
-  const current=()=>viewMode==="new-game-port"&&openingHarbor===owner;
-  owner.pending=true;
-  $("runtime-status").textContent="항구 대화를 읽고 있습니다. Esc로 돌아가기";
-  try{
-    const event=await readVerifiedOpeningHarbor(owner.stage,{portDoors,portAssets,loadBuffer,
-      assetsVerified:newGameGraphVerified&&newGameTerrainVerified&&newGameDoorsVerified});
-    if(!current())return;
+  if(viewMode!=="new-game-port"||!owner?.walk||owner.pending||!direction)return;
+  const {session,runtime}=owner.walk;
+  const step=prepareNativeTownMovement({session,runtime,assets:portAssets,direction});
+  // A door needs the corresponding SNR checks, not a generic save menu.
+  // Keep the player on the preceding tile. Never enter an unproved event.
+  if(!step.allowed||step.fields.insideBuilding||step.fields.talk||step.fields.dialogueActor||
+     step.movement.unverifiedMessage||!commitNativeTownMovement(step)){
+    $("runtime-status").textContent="건물 방문과 주민 대화는 아직 지원하지 않습니다. 다른 방향으로 이동하거나 Esc로 돌아가세요.";
+    return;
+  }
+  paintOpeningWalk(owner,owner.walk,owner.event);
+}
+
+function paintOpeningHarbor(owner,event){
+  const p=owner.stage.session;
+  const status={...owner.status,phase:event.phase,door:event.door,page:event.page};
+  let notice;
+  if(event.phase==="harbor-first-wait"||event.phase==="harbor-next-wait"){
     const image=buildingImages[event.door];
     if(!image)throw new Error("original harbor portrait unavailable");
-    // MAIN 3675E, 36787, 367F5: window 0 at 30 text cells, 8 px;
-    // start text at cell 32 within a 26-cell area. Keep source newlines.
+    const win=openingHarborWindow(event.windowId);
     const lines=[];
     let row="";
     for(const ch of event.text){
@@ -744,22 +771,78 @@ async function showOpeningHarbor(){
     }
     lines.push(row);
     if(lines.length>7)throw new Error("original window overflow");
-    const p=owner.stage.session;
-    drawTownArea({...p.portState,portId:p.port,actors:p.townActors,
-      facing:"up",stepParity:1},p.heroId);
-    const b=UI_LAYOUT.building;
-    drawBuildingImage(image,b.x,b.y,b.w,b.h);
-    drawSystemWindow({x:240,y:8,w:240,h:128});
-    lines.forEach((line,i)=>drawOriginalTextTop(line,256,16+i*16));
-    owner.shown=true;
-    const status={...owner.status,phase:event.phase,door:event.door,
-      messageId:event.messageId,waitOffset:event.waitOffset};
-    $("debug").textContent=JSON.stringify(status,null,2);
-    $("runtime-status").textContent="항구 첫 대사 · 이후 진행은 아직 지원하지 않습니다. 확인 또는 Esc로 돌아가기";
-    publishControllerState(status);
+    let portrait=null;
+    if(event.portrait!==null){
+      if(!newGamePortraitsVerified||!kaoPortraits[event.portrait])
+        throw new Error("original portrait unavailable");
+      portrait=document.createElement("canvas");
+      drawIndexedCanvas(portrait,kaoPortraits[event.portrait],64,80,1);
+    }
+    if(event.page===1){
+      drawTownArea({...p.portState,portId:p.port,actors:p.townActors,
+        facing:"up",stepParity:1},p.heroId);
+      const b=UI_LAYOUT.building;
+      drawBuildingImage(image,b.x,b.y,b.w,b.h);
+    }
+    // Preserve the other speaker's window on a handoff.
+    drawSystemWindow(win);
+    if(portrait)ctx.drawImage(portrait,win.portraitX,win.portraitY);
+    lines.forEach((line,i)=>drawOriginalTextTop(line,win.textX,win.textY+i*16));
+    Object.assign(status,{windowId:event.windowId,portrait:event.portrait,
+      messageId:event.messageId,waitOffset:event.waitOffset});
+    notice="항구 대화 · 확인 또는 대화창을 눌러 계속 · Esc로 돌아가기";
+  }else{
+    // 2056C distinguishes normal building service from a skipped handler.
+    // A normal service result never skips to the town exit.
+    status.stopOffset=event.stopOffset;
+    status.scenarioFlags=event.flags;
+    if(event.phase==="harbor-return"){
+      const walk=prepareOpeningWalk(owner.stage,event,
+        {portAssets,portDoors,visitTicks:owner.visitTicks});
+      return paintOpeningWalk(owner,walk,event);
+    }else if(event.phase==="harbor-service"){
+      notice="항구 대화 종료 · 다음 항구 업무는 아직 지원하지 않습니다.";
+    }else throw new Error("unsupported harbor state");
+    notice+=" 확인 또는 Esc로 돌아가기";
+    owner.terminal=true;
+  }
+  owner.event=event;
+  $("debug").textContent=JSON.stringify(status,null,2);
+  $("runtime-status").textContent=notice;
+  publishControllerState(status);
+}
+
+async function showOpeningHarbor(){
+  const owner=openingHarbor;
+  if(!owner||owner.pending||owner.event||viewMode!=="new-game-port")return;
+  const current=()=>viewMode==="new-game-port"&&openingHarbor===owner;
+  owner.pending=true;
+  $("runtime-status").textContent="항구 대화를 읽고 있습니다. Esc로 돌아가기";
+  try{
+    const event=await readVerifiedOpeningHarbor(owner.stage,{portDoors,portAssets,loadBuffer,
+      assetsVerified:newGameGraphVerified&&newGameTerrainVerified&&newGameDoorsVerified});
+    if(current()){
+      owner.visitTicks=sampleOpeningVisitTicks();
+      paintOpeningHarbor(owner,event);
+    }
   }catch{
     if(current())$("runtime-status").textContent=
       "원본 항구 대화를 확인할 수 없습니다. ↑로 재시도 · Esc로 돌아가기";
+  }finally{
+    owner.pending=false;
+  }
+}
+
+function confirmOpeningHarbor(){
+  const owner=openingHarbor;
+  if(!owner||owner.pending||owner.walk)return;
+  if(!owner.event||owner.terminal){drawNewGameHeroSelect();return;}
+  owner.pending=true;
+  try{
+    const next=advanceVerifiedOpeningHarbor(owner.stage,owner.event);
+    paintOpeningHarbor(owner,next);
+  }catch{
+    $("runtime-status").textContent="원본 다음 분기를 확인할 수 없습니다. Esc로 돌아가기";
   }finally{
     owner.pending=false;
   }
@@ -769,13 +852,18 @@ function handleNativeNewGameKey(key,event){
   if(viewMode==="new-game-profile"||viewMode==="new-game-port"){
     event.preventDefault();
     if(event.repeat)return true;
-    if(viewMode==="new-game-port"&&["arrowup","w","8"].includes(key)){
+    if(viewMode==="new-game-port"&&openingHarbor?.walk){
+      const directions={arrowup:"up",w:"up","8":"up",arrowdown:"down",s:"down","2":"down",
+        arrowleft:"left",a:"left","4":"left",arrowright:"right",d:"right","6":"right"};
+      if(Object.hasOwn(directions,key))moveOpeningWalk(directions[key]);
+      else if(key==="escape"||key==="n"||key==="0")drawNewGameHeroSelect();
+    }else if(viewMode==="new-game-port"&&["arrowup","w","8"].includes(key)){
       void showOpeningHarbor();
     }else if(key==="escape"||key==="n"||key==="0"){
       drawNewGameHeroSelect();
     }else if(key==="enter"||key==="y"||key==="1"){
       if(viewMode==="new-game-profile")drawNewGamePort();
-      else drawNewGameHeroSelect();
+      else confirmOpeningHarbor();
     }
     return true;
   }
@@ -1104,9 +1192,12 @@ canvas.addEventListener("click", event => {
     const hit=nativeYesNoPointerHit(point);
     if(hit!==null)handleSystemKey({key:hit==="yes"?"Enter":"Escape",preventDefault(){}});
   }else if(viewMode==="new-game-port"){
-    if(openingHarbor?.shown){
-      if(point.x>=240&&point.x<480&&point.y>=8&&point.y<136)
-        handleSystemKey({key:"Escape",preventDefault(){}});
+    if(openingHarbor?.walk){
+      moveOpeningWalk(nativeTownWalkPointerDirection(point,openingHarbor.walk.session.portState));
+    }else if(openingHarbor?.event){
+      const b=openingHarbor.terminal?UI_LAYOUT.viewport:openingHarborWindow(openingHarbor.event.windowId);
+      if(point.x>=b.x&&point.x<b.x+b.w&&point.y>=b.y&&point.y<b.y+b.h)
+        handleSystemKey({key:"Enter",preventDefault(){}});
     }else if(point.x>=104&&point.x<472&&point.y>=16&&point.y<74){
       handleSystemKey({key:point.y>=43&&point.x<300?"ArrowUp":"Escape",preventDefault(){}});
     }else if(nativeTownWalkPointerDirection(point,openingHarbor?.stage.session.portState)==="up")
@@ -1435,6 +1526,7 @@ function renderSlots() {
 
 async function loadPortraits() {
   const buf = await loadBuffer("KAO.LZW");
+  newGamePortraitsVerified=await verifyOpeningPortraits(buf);
   const decoded = decodeLS11(buf, 16);
   const root = $("portraits");
   root.replaceChildren();

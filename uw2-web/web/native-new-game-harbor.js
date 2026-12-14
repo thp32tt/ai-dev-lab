@@ -4,9 +4,12 @@
 // original records when the player actually tries to enter the harbor.
 import {prepareVerifiedOriginalWebFile} from './native-original-file.js';
 import {sha256Hex} from './native-sha256.js';
-import {canStandAt} from './town.js';
+import {canStandAt,PortWalkingRuntime} from './town.js';
+import {isVerifiedNewGameStage} from './native-new-game-source.js';
+import {prepareNativeTownBuildingExit,commitNativeTownBuildingExit} from './native-town-building-exit.js';
 
 const files={
+ 'KAO.LZW':[465890,'ffd3fb6660f92fef089861aa42bc7c2a4a50370cb27017f3cd2149361580ef87'],
  'SNR0.DAT':[11224,'d3f536b93775b4613c0bf1912e6a6f4afa7ba78e3f415d51bacddc815438e543'],
  'SNR1.DAT':[15413,'708dca98fde24cb03bf36d4adc87c057e0e82eb071568dcd7aaad9b9a1cbbe00'],
  'SNR1.MES':[65350,'8bc8d7a71e75624eb2f59f4e5bcf9a2634df376822dd1cab2673cb8c60412bfd'],
@@ -27,6 +30,7 @@ const files={
 };
 const matches=async (name,buf)=>buf instanceof ArrayBuffer&&
  buf.byteLength===files[name][0]&&await sha256Hex(new Uint8Array(buf))===files[name][1];
+export const verifyOpeningPortraits=buf=>matches('KAO.LZW',buf);
 export const verifyOpeningGraph=buf=>matches('GRAPH.DAT',buf);
 export async function verifyOpeningTerrain(chips,map,banks){
  return await matches('PORTCHIP.LZW',chips)&&await matches('PORTMAP.LZW',map)&&
@@ -102,9 +106,8 @@ export function initialCommonDoorReturns({section,offset,limit},session){
  return target>=at+4&&target<limit&&section[target]===0xf2;
 }
 
-// Only the side-effect-free path to the FIRST wait is supported. Stop
-// on an unknown record rather than skipping one or scanning for dialogue.
-export function firstDoorWait({section,offset,limit},flags){
+// Stop on an unknown record rather than scanning for a dialogue.
+function followOpeningFlags({section,offset,limit},flags){
  check(Number.isSafeInteger(flags)&&flags>=0&&flags<=0xffffffff);
  const v=view(section);
  let i=offset;
@@ -116,6 +119,12 @@ export function firstDoorWait({section,offset,limit},flags){
   check(target>=i+4&&target<limit);
   i=((flags>>>section[i+1])&1)===(section[i]&1)?i+4:target;
  }
+ return i;
+}
+
+export function firstDoorWait(branch,flags){
+ const {section,limit}=branch,v=view(section);
+ let i=followOpeningFlags(branch,flags);
  // 378AC..37945: 16-bit local assignment. Slot 63 is CE8. Remember
  // the pending value, but do not write it into a live session or save.
  let pendingMarker=null;
@@ -165,7 +174,141 @@ export async function readVerifiedOpeningHarbor(stage,options){
   fetchSource('SNR0.DAT'),fetchSource(stem+'.DAT'),fetchSource(stem+'.MES')
  ]);
  check(initialCommonDoorReturns(parseOpeningDoor(shared,s.port,true),s));
- const event=firstDoorWait(parseOpeningDoor(story,s.port,false),seed.flags);
+ const branch=parseOpeningDoor(story,s.port,false);
+ const event=firstDoorWait(branch,seed.flags);
  const text=readOpeningMessage(mes,event.messageId,seed);
- return Object.freeze({...event,text,door:3,phase:'harbor-first-wait'});
+ const page=Object.freeze({...event,text,door:3,phase:'harbor-first-wait',
+  page:1,windowId:0,portrait:null,flags:seed.flags});
+ readers.set(page,{stage,branch,mes,portAssets:options.portAssets,portDoors:options.portDoors});
+ return page;
+}
+
+// The retained original sources are private, tied to the exact staging
+// object, and released with the last displayed page. Never put the
+// scripts, text or a mutable stream offset in a checkpoint or DOM event.
+const readers=new WeakMap(),verifiedReturns=new WeakMap();
+const windows=Object.freeze([
+ Object.freeze({x:240,y:8,w:240,h:128,textX:256,textY:16}),
+ null,
+ Object.freeze({x:160,y:176,w:312,h:144,textX:248,textY:192,portraitX:176,portraitY:192})
+]);
+export function openingHarborWindow(id){
+ // 3675E, 36787, 367F5: BBBA + 24*id, horizontal units of eight.
+ check(id===0||id===2);
+ return windows[id];
+}
+
+export function nextHarborRecord(branch,waitOffset,flags,heroId){
+ const {section,offset,limit}=branch;
+ check(section instanceof Uint8Array&&Number.isInteger(waitOffset)&&
+  Number.isInteger(heroId)&&heroId>=0&&heroId<6&&
+  waitOffset>=offset&&waitOffset<limit&&limit<=section.length&&section[waitOffset]===0xc7);
+ const v=view(section);
+ let i=followOpeningFlags({...branch,offset:waitOffset+1},flags);
+ check(i<limit);
+ if(section[i]===0xc0){
+  check(i+2<limit);
+  const windowId=section[i+1];
+  openingHarborWindow(windowId);
+  i+=2;
+  let portrait=null;
+  // 37D77 → 369A6 → CF7D: the picture index is a BE16 operand,
+  // NOT the page number. Only the proven self-portrait path is allowed.
+  if(windowId===2){
+   check(i+3<=limit&&section[i]===0xcc);
+   portrait=v.getUint16(i+1);
+   check(portrait===heroId);
+   i+=3;
+  }
+  check(i+4<=limit&&section[i]===0xc8&&section[i+3]===0xc7);
+  return Object.freeze({phase:'harbor-next-wait',windowId,portrait,
+   messageId:v.getUint16(i+1),waitOffset:i+3,flags});
+ }
+ // 37D9B→369E0, 36A4E / 36B83: direct domain 2 + 4 is the
+ // bank word (123E), NOT cash (123A). Accept only this binding, its
+ // signed BE16 store (378AC..37945), bit 0 set and F8/F2 together.
+ const changes={};
+ if(section[i]===0xdc){
+  check(heroId===4&&i+14<=limit&&section[i+1]===0&&section[i+2]===2&&
+   section[i+3]===0&&section[i+4]===4&&section[i+5]===0x1c&&section[i+6]===0&&
+   section[i+9]===0x2c&&section[i+10]===0&&section[i+11]===1);
+  changes.bankWord=v.getInt16(i+7);
+  i+=9;
+ }
+ // 3791A..37945: project only the verified local bit update. Do not
+ // publish this candidate until its following return is also verified.
+ if(section[i]===0x2c){
+  check(i+5<=limit&&section[i+1]<32&&section[i+2]<=1&&section[i+3]===0xf8);
+  const mask=1<<section[i+1];
+  flags=(section[i+2]?flags|mask:flags&~mask)>>>0;
+  i+=3;
+ }
+ // 37ED1 clears the result; F8 is NOT a stop. 37CDC ends the
+ // interaction. Only result 0 can bypass the normal building handler.
+ const skipService=section[i]===0xf8;
+ if(skipService)i++;
+ check(i<limit&&section[i]===0xf2);
+ return Object.freeze({phase:skipService?'harbor-return':'harbor-service',stopOffset:i,flags,...changes});
+}
+
+export function advanceVerifiedOpeningHarbor(stage,page){
+ const source=readers.get(page);
+ check(source&&source.stage===stage);
+ const p=stage.session,step=nextHarborRecord(source.branch,page.waitOffset,page.flags,p.heroId);
+ const base={...step,door:3,pendingMarker:page.pendingMarker};
+ if(step.phase!=='harbor-next-wait'){
+  const result=Object.freeze({...base,page:page.page});
+  if(step.phase==='harbor-return')
+   verifiedReturns.set(result,{stage,portAssets:source.portAssets,portDoors:source.portDoors});
+  return result;
+ }
+ const text=readOpeningMessage(source.mes,step.messageId,p.scenarioSeed);
+ const next=Object.freeze({...base,text,page:page.page+1});
+ readers.set(next,source);
+ return next;
+}
+
+// MAIN 2052B increases the local Y once before the scripts. After an
+// F8 skip, 20639..2063F redraws that position without another step.
+// Do not advance a clock or an existing saved-game session here.
+export function openingReturnPosition(stage,assets){
+ const s=stage.session,p=s.portState;
+ check(stage.phase==='before-scenario'&&p.playerY>=0&&p.playerY<22&&
+       p.viewY+p.playerY===p.mapY&&p.viewX+p.playerX===p.mapX&&
+       canStandAt(assets,s.port,p.mapX,p.mapY+1));
+ return Object.freeze({...p,playerY:p.playerY+1,mapY:p.mapY+1});
+}
+
+// MAIN 20500..2050A → A184: one 15-bit draw modulo 3 plus 2.
+// The browser supplies entropy; it does not replay a historical random stream.
+export function sampleOpeningVisitTicks(rng=Math.random){
+ const draw=rng();
+ check(Number.isFinite(draw)&&draw>=0&&draw<1);
+ return 2+Math.floor(draw*32768)%3;
+}
+
+// The original 2056C..20582 F8 route bypasses the service. Only after
+// 20639..2064D does the outer loop add the visit ticks (1FFBE). Prepare
+// *one new* in-memory owner: no save slot, no old checkpoint, no departure.
+export function prepareOpeningWalk(stage,event,{portAssets,portDoors,visitTicks}={}){
+ const proof=verifiedReturns.get(event);
+ check(proof&&proof.stage===stage&&isVerifiedNewGameStage(stage)&&
+  proof.portAssets===portAssets&&proof.portDoors===portDoors&&
+  openingHarborAtRest(stage,{portAssets,portDoors})&&
+  event.door===3&&event.phase==='harbor-return'&&event.pendingMarker===null);
+ const initial=stage.session,seed=initial.scenarioSeed;
+ check(initial.heroId>=2&&seed.flags===0&&initial.fleet.count===0&&
+  (initial.heroId===4)===Object.hasOwn(event,'bankWord'));
+ const session={...initial,scenarioSeed:{...seed,flags:event.flags}};
+ if(Object.hasOwn(event,'bankWord'))
+  session.bankBalance=100*event.bankWord+seed.bankRemainder;
+ const expected=openingReturnPosition(stage,portAssets);
+ const runtime=new PortWalkingRuntime(session,portAssets,portDoors);
+ runtime.insideBuilding=runtime.doors[3];
+ runtime.stepParity=1;
+ const exit=prepareNativeTownBuildingExit({session,runtime,assets:portAssets,kind:'visit',ticks:visitTicks});
+ check(exit.allowed&&Object.keys(expected).every(k=>expected[k]===exit.updates.portState[k])&&
+       commitNativeTownBuildingExit(exit));
+ verifiedReturns.delete(event);
+ return {session,runtime};
 }

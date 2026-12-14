@@ -13,11 +13,16 @@ export const KOREAN_SEED_SHA256='18be9b40b22e9d3ced17437482b024a6fc61c5d6effbf75
 export const KOREAN_DOORS_SHA256='6760ebc1cdb7356b3f6a66c67fed1a3e29eb3e357a9958ff698b4598774ad92a';
 export const KOREAN_MESSAGES_SHA256='7003f3224195b791ff226999bd55c01e5ee95398aaedfbf1fa8f2ac8edcb6a2d';
 
+const verifiedProfiles=new WeakSet(),verifiedStages=new WeakSet();
+export const isVerifiedNewGameStage=stage=>verifiedStages.has(stage);
+
 export async function readVerifiedNewGameProfiles(block){
  const source=await prepareVerifiedOriginalWebFile(block,{
   expectedSha256:KOREAN_SEED_SHA256,maxBytes:SIZE
  });
- return parseNativeNewGameProfiles(source.copyBytes());
+ const profiles=parseNativeNewGameProfiles(source.copyBytes());
+ verifiedProfiles.add(profiles);
+ return profiles;
 }
 
 function requireSource(valid){
@@ -75,7 +80,8 @@ export function parseNativeNewGameProfiles(block){
    // Keep both original name fields for the scenario formatter.
    scenarioSeed:{firstName,lastName,enabled:!!(b[0]&0x40),rank:b[ability+13],
     chapter:b[at(0xc60)],section:b[at(0xc61)],flags:v.getUint32(at(0xc62),true),
-    sharedChapter:b[at(0xcea)],sharedSection:b[at(0xceb)]},
+    sharedChapter:b[at(0xcea)],sharedSection:b[at(0xceb)],
+    bankRemainder:b[at(0x1240)]},
    age:b[person+42],abilities:Array.from(b.subarray(person+28,person+35)),
    introductionId:50+heroId, // 1B14F..1B15C, DS:AB9A[0..5]
    scenario:heroId+1, // 37574..37594 and 1B52A: SNRn.DAT/MES, EVENTn.DAT
@@ -85,7 +91,9 @@ export function parseNativeNewGameProfiles(block){
    fleetId,fleetFlags:b[fleet+41]|1, // 1B632..1B636
    fleetWorld:{x:word(fleet),y:word(fleet+2)},camera,
    fleet:{count:0,totalCrew:0,ships:[]},
-   dateTime,money:v.getUint32(at(0x123a),true),
+   dateTime,dayFlags:b[at(0xc3c)],money:v.getUint32(at(0x123a),true),
+   // 1C6E9 / 2DC63: signed hundreds and an independent remainder.
+   bankBalance:v.getInt16(at(0x123e),true)*100+b[at(0x1240)],
    tradeFame:word(ability),pirateFame:word(ability+2),adventureFame:word(ability+4)
   };
  }));
@@ -121,6 +129,8 @@ export function stageNativeNewGamePort(profiles,heroId,{portAssets,portDoors}={}
  }
  // This is the initial town paint, not permission to skip the unresolved
  // SNR prologue, spend money, move, or overwrite an active web checkpoint.
- return freezeRecord({ready:true,phase:'before-scenario',originalNewGameReady:false,
+ const stage=freezeRecord({ready:true,phase:'before-scenario',originalNewGameReady:false,
   session:{...profile,portState,townActors}});
+ if(verifiedProfiles.has(profiles))verifiedStages.add(stage);
+ return stage;
 }

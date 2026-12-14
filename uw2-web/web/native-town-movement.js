@@ -7,7 +7,7 @@ import {nativeTownCommitWitness} from './native-town-commit-witness.js';
 // active browser game. Original KOUKAI2 bytes and source slots stay immutable.
 const coords=['viewX','viewY','playerX','playerY','mapX','mapY'];
 const mutable=['viewX','viewY','playerX','playerY','facing','stepParity',
-               'talkCounter','lastEvent','insideBuilding','talk','dialogueActor'];
+               'talkCounter','lastEvent','insideBuilding','talk','dialogueActor','actors'];
 const refuse=reason=>({allowed:false,reason});
 export function prepareNativeTownMovement({session,runtime,assets,direction,rng}={}){
  if(!(runtime instanceof PortWalkingRuntime)||runtime.slot!==session||

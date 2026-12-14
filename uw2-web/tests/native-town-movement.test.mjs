@@ -25,6 +25,20 @@ assert.equal(s.session.portState.mapX,23);
 assert.equal(s.runtime.slot,s.session);
 assert.deepEqual(s.session.townActors,s.runtime.actors);
 assert.equal(s.runtime.stepParity,1);
+// Moving NPCs must not be overwritten by the old runtime on the next
+// render, nor make the second step fail the owner drift check.
+const walking=setup();
+const side=prepareNativeTownMovement({...walking,direction:'down',rng:()=>0.2});
+assert.equal(side.allowed,true,side.reason);
+assert.equal(commitNativeTownMovement(side),true);
+assert.equal(walking.session.townActors[0].x,51);
+assert.deepEqual(walking.runtime.actors,walking.session.townActors);
+assert.notEqual(walking.runtime.actors,walking.session.townActors);
+assert.notEqual(walking.runtime.actors[0],walking.session.townActors[0]);
+const second=prepareNativeTownMovement({...walking,direction:'up',rng:()=>0.2});
+assert.equal(second.allowed,true,second.reason);
+assert.equal(commitNativeTownMovement(second),true);
+assert.equal(walking.runtime.actors[0].x,52);
 // One source NPC message may be scheduled without moving, and only after
 // a complete transaction is the talk/dialogue state published.
 const npc=setup();

@@ -93,3 +93,60 @@ assert.deepEqual(requested,[]);
 await assert.rejects(readVerifiedOpeningHarbor(stage,{...setup,loadBuffer,assetsVerified:true}),/SHA-256|mismatch/);
 assert.deepEqual(requested.sort(),['SNR0.DAT','SNR2.DAT','SNR2.MES']);
 console.log('UW2 blocked harbor → conditional shared return → original scenario name substitution at first wait PASS');
+
+// C7 is an input boundary. A new record must be read from that point,
+// not from a consecutive message number, an arbitrary scan or another hero.
+const {nextHarborRecord,openingHarborWindow,advanceVerifiedOpeningHarbor}=
+ await import('../web/native-new-game-harbor.js');
+assert.equal(typeof nextHarborRecord,'function','real C7 input must advance the source scenario');
+assert.deepEqual(openingHarborWindow(2),
+ {x:160,y:176,w:312,h:144,textX:248,textY:192,portraitX:176,portraitY:192});
+assert.ok(Object.isFrozen(openingHarborWindow(0)));
+assert.throws(()=>openingHarborWindow(1));
+const record=(tail,flags=0,hero=4)=>{
+ const section=Uint8Array.of(0,0,0,0,0xc7,...tail);
+ return nextHarborRecord({section,offset:4,limit:section.length},4,flags,hero);
+};
+const same=record([0xc0,0,0xc8,1,1,0xc7]);
+assert.equal(same.messageId,257);
+assert.equal(same.windowId,0);
+assert.equal(same.portrait,null);
+assert.equal(same.waitOffset,10);
+const own=record([0xc0,2,0xcc,0,4,0xc8,0,2,0xc7]);
+assert.equal(own.messageId,2);
+assert.equal(own.windowId,2);
+assert.equal(own.portrait,4);
+assert.equal(own.waitOffset,13);
+const skip=[0xad,1,0,10,0xf2,0xad,2,0,15,0xf2,0xf8,0xf2];
+assert.equal(record(skip).phase,'harbor-return');
+assert.equal(record(skip).stopOffset,16);
+assert.equal(record(skip,2).phase,'harbor-service');
+assert.equal(record(skip,4).phase,'harbor-service');
+assert.equal(record([0x2c,5,1,0xf8,0xf2],8).flags,40);
+assert.equal(record([0x2c,5,0,0xf8,0xf2],40).flags,8);
+// Synthetic 16-bit bank change, not the actual scenario amount.
+const bank=[0xdc,0,2,0,4,0x1c,0,0xff,0xeb,0x2c,0,1,0xf8,0xf2];
+assert.equal(record(bank).phase,'harbor-return');
+assert.equal(record(bank).bankWord,-21);
+assert.equal(record(bank).flags,1);
+assert.equal(record(bank).stopOffset,18);
+assert.throws(()=>record(bank,0,3));
+assert.equal(Object.hasOwn(record(skip),'bankWord'),false);
+for(const [at,value] of [[1,2],[2,1],[3,1],[4,0],[5,0xc],[6,1],[9,0x1c],[10,2],[11,0],[12,0xf2],[13,0x00]]){
+ const bad=bank.slice();bad[at]=value;assert.throws(()=>record(bad));
+}
+for(let n=1;n<bank.length;n++)assert.throws(()=>record(bank.slice(0,n)));
+const {prepareOpeningWalk,sampleOpeningVisitTicks}=await import('../web/native-new-game-harbor.js');
+assert.throws(()=>prepareOpeningWalk(stage,record(bank),{...setup,visitTicks:2}),'synthetic return cannot release control');
+for(const [sample,ticks] of [[0,2],[1,3],[2,4],[3,2],[32767,3]])
+ assert.equal(sampleOpeningVisitTicks(()=>sample/32768),ticks);
+for(const sample of [NaN,-1,1,2,undefined])assert.throws(()=>sampleOpeningVisitTicks(()=>sample));
+for(const tail of [
+ [0xc0,2,0xcc,0,5,0xc8,0,2,0xc7],[0xc0,2,0xc8,0,2,0xc7],
+ [0xc0,0,0xc8,0,1],[0xc0,0,0xc8,0,1,0xf2],
+ [0xc0,1,0xc8,0,1,0xc7],[0xf8],[0xf8,0xc7],[0xad,1,0,5],
+ [0x2c,1,2,0xf8,0xf2],[0x2c,32,0,0xf8,0xf2],[0x2c,1,1,0xf2],[0xee,0,0xf2]
+])assert.throws(()=>record(tail));
+assert.throws(()=>nextHarborRecord(branch,44,0,1));
+assert.throws(()=>advanceVerifiedOpeningHarbor(stage,{...own}));
+console.log('UW2 exact C7 window/portrait, dual flag F8, F2-only service, guarded signed bank amount PASS');

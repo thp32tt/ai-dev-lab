@@ -23,6 +23,9 @@ const heroes=[3,2,5,0,1,4];
 const ports=[12,23,37,44,57,63];
 block.set([22,2,8,31,255,255],6);
 w.setUint32(at(0x123a),1234,true);
+w.setInt16(at(0x123e),-21,true);
+block[at(0x1240)]=77;
+block[at(0xc3c)]=17;
 const doorsBuffer=new Uint8Array(2424);
 const maps=Array(101);
 for(let id=0;id<6;id++){
@@ -57,6 +60,9 @@ for(const [id,p] of profiles.entries()){
  assert.equal(p.port,ports[id]);
  assert.equal(p.portName,'Port'+id);
  assert.equal(p.money,1234);
+ assert.equal(p.bankBalance,-2023);
+ assert.equal(p.scenarioSeed.bankRemainder,77);
+ assert.equal(p.dayFlags,17);
  assert.equal(p.dateTime.year,1523);
  assert.deepEqual([p.dateTime.month,p.dateTime.day,p.dateTime.hour,p.dateTime.minute],[3,9,10,20]);
  assert.equal(p.fleet.count,0);
@@ -184,15 +190,26 @@ assert.equal(paint.length,6);
 // The actual UI must request the dialogue only for Up, once per visit.
 // A late result must not paint into a later visit to the SAME character
 // or into a restored web checkpoint. Use artificial English test data.
-const messagesPainted=[],queries=[];
+const {openingHarborWindow}=await import('../web/native-new-game-harbor.js');
+const messagesPainted=[],queries=[],portraits=[];
+let visits=0;
+scope.sampleOpeningVisitTicks=()=>{visits++;return 3;};
 const {nativeTownWalkPointerDirection}=await import('../web/native-canvas-pointer.js');
 Object.assign(scope,{nativeTownWalkPointerDirection,newGameGraphVerified:true,newGameTerrainVerified:true,
+ openingHarborWindow,newGamePortraitsVerified:true,
+ ctx:{drawImage:(_,x,y)=>portraits.push([x,y]),strokeRect:noop},
+ advanceVerifiedOpeningHarbor:(stage,page)=>{
+   assert.equal(stage.session.heroId,1);
+   if(page.page===1)return {phase:'harbor-next-wait',page:2,windowId:2,
+    portrait:1,text:'Reply',door:3,waitOffset:71,messageId:15};
+   return {phase:'harbor-service',page:2,stopOffset:72,door:3,flags:0};
+ },
  buildingImages:[null,null,null,{}],drawBuildingImage:noop,fontAssets:{},
  drawOriginalTextTop:(text,x,y)=>messagesPainted.push({text,x,y}),measureUw2Text:(_,s)=>s.length*8,
  readVerifiedOpeningHarbor:(stage,opts)=>new Promise((resolve,reject)=>{
    assert.equal(opts.assetsVerified,true);queries.push({resolve,reject,stage});
  })});
-const reply={phase:'harbor-first-wait',door:3,messageId:10,waitOffset:45,text:'Sample\ntext'};
+const reply={phase:'harbor-first-wait',page:1,windowId:0,portrait:null,door:3,messageId:10,waitOffset:45,text:'Sample\ntext'};
 const afterPaint=()=>new Promise(resolve=>setImmediate(resolve));
 scope.newGameHeroCursor=1;
 key('Enter');key('Enter');
@@ -201,6 +218,7 @@ key('ArrowDown');key('ArrowUp',true);
 assert.equal(queries.length,0);
 key('ArrowUp');key('ArrowUp');
 assert.equal(queries.length,1);
+key('Enter');assert.equal(scope.viewMode,'new-game-port');
 key('Escape');key('Enter');key('Enter');
 assert.equal(scope.viewMode,'new-game-port');
 queries[0].resolve(reply);await afterPaint();
@@ -221,7 +239,19 @@ assert.deepEqual(messagesPainted.slice(-2),[{text:'Sample',x:256,y:16},{text:'te
 key('ArrowUp');key('l');
 assert.equal(queries.length,3);
 assert.equal(scope.selected,live);
-scope.tap({x:336,y:48});assert.equal(scope.viewMode,'new-game-select');
+key('Enter',true);assert.equal(actions.at(-1).page,1);
+scope.newGamePortraitsVerified=false;
+key('Enter');assert.equal(actions.at(-1).page,1);
+scope.newGamePortraitsVerified=true;
+scope.tap({x:336,y:48});assert.equal(scope.viewMode,'new-game-port');
+assert.equal(actions.at(-1).page,2);
+assert.deepEqual(messagesPainted.at(-1),{text:'Reply',x:248,y:192});
+assert.deepEqual(portraits.at(-1),[176,192]);
+scope.tap({x:336,y:48});assert.equal(actions.at(-1).phase,'harbor-next-wait');
+scope.tap({x:336,y:216});assert.equal(actions.at(-1).phase,'harbor-service');
+assert.equal(queries.length,3);
+assert.equal(scope.selected,live);
+key('Escape');assert.equal(scope.viewMode,'new-game-select');
 key('Enter');key('Enter');key('ArrowUp');
 const painted=messagesPainted.length;
 scope.viewMode='town';
@@ -229,7 +259,53 @@ queries[3].resolve(reply);await afterPaint();
 assert.equal(messagesPainted.length,painted);
 assert.deepEqual(live,{port:91,heroId:3,money:567});
 assert.equal(actions.filter(a=>Object.hasOwn(a,'load')).length,0);
-scope.enterNativeNewGameSelect();
+// A verified F8 result alone releases walking. Synthetic dialogue
+// admission here isolates the application; the shipped move transaction,
+// pointer and in-memory runtime run unmodified.
+assert.equal(visits,1,'only a prompt actually presented reserves visit time');
+const {PortWalkingRuntime}=await import('../web/town.js');
+const {prepareNativeTownMovement,commitNativeTownMovement}=await import('../web/native-town-movement.js');
+let released=0;
+Object.assign(scope,{
+ prepareNativeTownMovement:opts=>prepareNativeTownMovement({...opts,rng:()=>0.2}),
+ commitNativeTownMovement,
+ advanceVerifiedOpeningHarbor:()=>({phase:'harbor-return',page:1,door:3,stopOffset:100,flags:1}),
+ prepareOpeningWalk:(stage,event,{visitTicks})=>{
+  assert.equal(visitTicks,3);assert.equal(stage.session.heroId,3);released++;
+  const session=structuredClone(stage.session);
+  session.portState.mapY++;session.portState.playerY++;
+  session.scenarioSeed.flags=event.flags;
+  session.dateTime.timeTick+=visitTicks;
+  return {session,runtime:new PortWalkingRuntime(session,portAssets,portDoors)};
+ }
+});
+scope.enterNativeNewGameSelect();scope.newGameHeroCursor=3;
+key('Enter');key('Enter');key('ArrowUp');
+queries[4].resolve(reply);await afterPaint();
+assert.equal(visits,2);key('Enter',true);assert.equal(released,0);
+key('Escape');assert.equal(released,0);
+key('Enter');key('Enter');key('ArrowUp');
+queries[5].resolve(reply);await afterPaint();
+key('Enter');
+assert.equal(released,1);
+const landed=actions.at(-1);
+assert.equal(landed.phase,'harbor-walk');assert.equal(landed.mapY,44);
+assert.equal(landed.scenarioFlags,1);
+assert.equal(landed.dateTime.timeTick,34);
+assert.equal(landed.originalNewGameReady,false);
+key('ArrowUp');assert.equal(actions.at(-1).mapY,44,'door held before action');
+key('ArrowDown',true);assert.equal(actions.at(-1).mapY,44);
+key('ArrowDown');assert.equal(actions.at(-1).mapY,45);
+scope.tap({x:295,y:161});assert.equal(actions.at(-1).mapY,44);
+assert.equal(actions.at(-1).dateTime.timeTick,34);
+key('Enter');key('l');
+assert.equal(visits,3);assert.equal(released,1);assert.equal(queries.length,6);
+assert.equal(scope.viewMode,'new-game-port');
+assert.equal(scope.selected,live);assert.equal(scope.townRuntime.active,true);
+assert.deepEqual(live,{port:91,heroId:3,money:567});
+assert.equal(actions.filter(a=>Object.hasOwn(a,'load')).length,0);
+key('Escape');assert.equal(scope.viewMode,'new-game-select');
+scope.newGameHeroCursor=0;
 key('l');assert.equal(actions.filter(a=>Object.hasOwn(a,'load')).length,1);
 assert.equal(actions.at(-1).nativeNewGameDemo,true);
 console.log('UW2 six DATA1 profile -> original harbor pre-scenario frame; no save load, no premature gameplay PASS');

@@ -1,0 +1,14 @@
+# Copy to settings.yaml and edit the absolute paths for your PC.
+source_dir: "E:/DCIM"
+archive_dir: "D:/TravelArchive"
+google_drive:
+  enabled: false
+  # Must be a real folder that Google Drive for desktop is configured to sync.
+  sync_dir: "G:/My Drive/AI-Travel-Video-Editor"
+watch:
+  poll_seconds: 10
+  stable_checks: 3
+  stable_interval_seconds: 3
+media:
+  extensions: [".mp4", ".mov", ".m4v"]
+  ffprobe_path: "ffprobe"

@@ -30,7 +30,7 @@ Osmo Action 6 records MP4/HEVC and supports microSD. The ingest pipeline treats 
 cd projects/ai-travel-video-editor
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -e ".[dev]"
 Copy-Item config\settings.example.yaml config\settings.yaml
 notepad config\settings.yaml
 ```

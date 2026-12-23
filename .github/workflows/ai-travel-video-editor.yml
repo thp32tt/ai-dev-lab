@@ -1,0 +1,25 @@
+name: AI Travel Video Editor tests
+
+on:
+  push:
+    paths:
+      - "projects/ai-travel-video-editor/**"
+      - ".github/workflows/ai-travel-video-editor.yml"
+  pull_request:
+    paths:
+      - "projects/ai-travel-video-editor/**"
+      - ".github/workflows/ai-travel-video-editor.yml"
+
+jobs:
+  test-ingestion:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/ai-travel-video-editor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - run: pytest -q

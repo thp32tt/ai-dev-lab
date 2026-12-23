@@ -1,0 +1,7 @@
+config/settings.yaml
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite3
+*.partial

@@ -1,3 +1,11 @@
+## AI 1 Osmo Action 6 family travel video editor M1 ingestion foundation (2026-12-24 KST)
+
+- **Unique TASK_ID / RUN_KEY:** `AI-TRAVEL-EDITOR-M1-20261224`; one distinct implementation outcome.
+- **Source:** `thp32tt/ai-dev-lab` branch `feature/ai-travel-video-editor-bootstrap`, project `projects/ai-travel-video-editor/`; M1 SD-card ingestion foundation for DJI Osmo Action 6 footage: stable-file detection, immutable SSD archive copy, SHA-256 verification/deduplication, SQLite manifest, optional verified copy into a Google Drive for desktop sync folder, FFprobe metadata hook, configuration and setup documentation.
+- **Validation:** GitHub Actions workflow `AI Travel Video Editor tests`, run `51453359915`, exact task commit `79fd07379f61c65034a1c01a015ba98cdc5893e6`, test job SUCCESS. AI highlight selection, story assembly, final rendering, Windows PC deployment and cloud-side sync completion are NOT claimed; those remain future milestones.
+- **Scoring:** one new committed and CI-verified M1 implementation achievement **+1**. No extra score for multiple files, follow-up configuration fixes, or CI retries/status checks.
+- **Calculation:** AI 1 previous confirmed **1666** + this distinct M1 implementation **+1** = AI 1 cumulative **1667**. AI 2 unchanged at its latest confirmed **3098**.
+
 ## AI 2 OutRun v0.03 field hotfix candidate (2026-12-11 KST)
 
 - **Unique RUN_KEY:** `QUEST-V003-FIELD-HOTFIX-20261211`; one coherent source/CI/package achievement. Superseded first candidate, CI repair, packaging and ledger are not separate scores.

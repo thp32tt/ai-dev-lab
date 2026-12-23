@@ -39,12 +39,19 @@ def run_scan(config: dict) -> int:
             "Create/configure it in Google Drive for desktop before enabling cloud backup."
         )
 
+    watch = config.get("watch", {})
+    stable_checks = max(1, int(watch.get("stable_checks", 3)))
+    stable_interval = max(0.5, float(watch.get("stable_interval_seconds", 3)))
+
     imported = 0
     for source in sorted(source_root.rglob("*")):
         if not source.is_file() or source.suffix.lower() not in extensions:
             continue
         try:
-            record = ingest_file(source, archive_root, db_path, ffprobe_path, cloud_root)
+            record = ingest_file(
+                source, archive_root, db_path, ffprobe_path, cloud_root,
+                stable_checks=stable_checks, stable_interval=stable_interval,
+            )
             if record:
                 imported += 1
                 print(f"IMPORTED {record.sha256[:12]} {record.archive_path}")

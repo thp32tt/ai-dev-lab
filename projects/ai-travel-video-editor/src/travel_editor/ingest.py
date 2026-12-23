@@ -103,13 +103,15 @@ def ingest_file(
     db_path: Path,
     ffprobe_path: str = "ffprobe",
     cloud_root: Path | None = None,
+    stable_checks: int = 3,
+    stable_interval: float = 3.0,
 ) -> MediaRecord | None:
     source = source.resolve()
     archive_root = archive_root.resolve()
     if not source.is_file() or archive_root == source or archive_root in source.parents:
         return None
 
-    if not wait_until_stable(source):
+    if not wait_until_stable(source, checks=stable_checks, interval=stable_interval):
         raise TimeoutError(f"File did not become stable: {source}")
 
     source_hash = sha256_file(source)
@@ -153,7 +155,14 @@ def ingest_file(
     manifest = asdict(record)
     manifest["cloud_copy_path"] = str(cloud_path) if cloud_path else None
     manifest["cloud_copy_verified"] = bool(cloud_verified)
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2)
+    manifest_path.write_text(manifest_text, encoding="utf-8")
+    if cloud_root is not None:
+        cloud_manifest_dir = cloud_root / "manifests"
+        cloud_manifest_dir.mkdir(parents=True, exist_ok=True)
+        (cloud_manifest_dir / manifest_path.name).write_text(
+            manifest_text, encoding="utf-8"
+        )
 
     with sqlite3.connect(db_path) as connection:
         connection.execute("""

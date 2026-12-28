@@ -1,0 +1,14 @@
+**
+!server/
+!server/*.py
+server/test*.py
+!server/templates/
+!server/templates/**
+!server/static/
+!server/static/**
+!packaging/
+!packaging/ops/
+!packaging/ops/db_snapshot.py
+!packaging/requirements.lock
+!packaging/wheels/
+!packaging/wheels/*.whl

@@ -1,0 +1,38 @@
+name: pcoff-pilot
+services:
+  server:
+    build:
+      context: ../..
+      dockerfile: packaging/docker/Dockerfile
+    image: pcoff-pilot:local
+    restart: unless-stopped
+    init: true
+    user: "10001:10001"
+    environment:
+      PCOFF_DB: "/data/${PCOFF_DB_FILENAME:-pcoff.sqlite3}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; import json; assert json.load(urlopen('http://127.0.0.1:8080/healthz',timeout=3)).get('enforce') is False"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    ports:
+      - "127.0.0.1:17820:8080"
+    volumes:
+      - db:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 256m
+    pids_limit: 80
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  db: {}

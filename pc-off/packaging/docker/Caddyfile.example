@@ -1,0 +1,13 @@
+# Optional template for an existing host-level reverse proxy; use your internal
+# DNS name and certificate chain/key. Contains no private key. Do not expose to WAN.
+pcoff.corp.example {
+    tls /etc/pcoff/tls/fullchain.pem /etc/pcoff/tls/privkey.pem
+    request_body {
+        max_size 64KiB
+    }
+    reverse_proxy 127.0.0.1:17820 {
+        header_up -X-Forwarded-For
+        header_up -X-Forwarded-Proto
+        header_up -X-Forwarded-Host
+    }
+}
